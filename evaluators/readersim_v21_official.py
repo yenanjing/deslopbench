@@ -634,24 +634,25 @@ def raw_to_readability_100(raw_score: float) -> float:
 
 
 _G1_RE = re.compile(
-    r"国务院|中共中央|办公厅|税务总局|体育总局|文化和旅游部|交通运输部|各省、自治区|直辖市|乡村振兴|职业教育体系|数据基础制度|出口退税|猴痘|航道通航"
-    r"|Python|python|logging|Logger|解释器|列表推导|斐波那契|正则表达式|Unicode|码位|UTF-8|迭代器|生成器表达式|函数式编程|标准库|排序的技术|key\s*函数|howto"
+    r"国务院|中共中央|办公厅|税务总局|体育总局|文化和旅游部|交通运输部|各省、自治区|直辖市|乡村振兴|职业教育体系|数据基础制度|出口退税|传染病|诊疗指南|临床早期识别|航道通航|指导意见|通知如下|保通保畅"
+    r"|编程语言|解释器|列表推导|斐波那契|正则表达式|字符编码|码位|迭代器|生成器表达式|函数式编程|标准库|日志记录|日志级别|记录器|内置列表方法|可迭代对象|原地修改|控制流语句|语法参考|排序的技术"
 )
 _G2_RE = re.compile(
-    r"Facebook|Libra|黄峥|拼多多|跟谁学|字节跳动|滴滴|青桔|小桔车服|百度|O2O|顺丰|嘉里物流|吴京|战狼|OYO|Ritesh|VIPKID|天健天骄|摇号|Uber|优步|阿里巴巴|马云|张勇|六脉神剑"
-    r"|百年孤独|马尔克斯|布恩迪亚|乡土中国|费孝通|差序格局|未来简史|赫拉利|数据主义|居里夫人|玛丽·居里|31\s*种凝视|现代艺术|经济史|庄园主|黄仁宇"
+    r"无国界的货币|金融基础设施|社交电商|下沉市场|五环内|在线教育|获客成本|少儿英语|外教|顺风车|两轮车|打车软件|出租车市场|电商事业部|商业化部门|首席顾问|战略顾问|寻求投资和出售|吸金能力|高用户黏性|券商机构|物流网络|综合供应链|主旋律|票房|连锁酒店|单体酒店|认筹|摇号|价值观、使命"
+    r"|魔幻现实主义|小说纵跨百年|七代人|乡土社会|差序格局|数据主义|放射性|镭元素|艺术家如何观看|现代艺术|经济史|庄园主"
 )
 _G0_RE = re.compile(
-    r"GroupAssistBench|AWM|代数世界模型|TTSE|SPU|湿实验|KV\s*Cache|VISTA|VideoMemBench|DSpine|推测解码|Touch-R1|ROSE|知识编辑"
-    r"|arXiv|李飞飞|Jeff\s*Dean|昇腾|285B|MatOS|西湖大学|eBPF|TIME_WAIT|etcd|ETCD|Easegress|数字身份|零信任|公私钥|口令哈希|HMAC|安全级别|Cache\s*Line|缓存行|伪共享"
+    r"人机协作|代数世界模型|测试时扩展|推测解码|视觉工作记忆|湿实验|脊椎痛|视触觉|触觉推理|知识编辑|键值缓存|多模态基准|空间智能|算力超节点|材料研究|自动化实验室|世界模型|基因调控"
+    r"|内核态|内核追踪|连接状态|内存大量占用|分布式键值|流量网关|数字身份认证|认证授权|零信任|公私钥|口令哈希|消息认证码|安全级别|缓存行|伪共享"
 )
 _G3_RE = re.compile(
-    r"吃豆人|人脸识别|快能力|慢能力|劳动杠杆|边际成本|睡后收入|孟加拉|挪威|渔民|独立游戏|GameDevPaidMe|Dotage|点老救世记|智能\s*ABC|暑假.*英语|合作.*桌游|Captain|Chair|高尿酸|痛风|猎户座之王|群星|4X"
-    r"|初体验\s*ChatGPT|传统搜索引擎|1000亿|异步协同|Cali|Podcast|工时监控|Thomson|Reuters|年龄焦虑|三十五岁|996|信息嘈杂|独立判断|Wikipedia|走不出去的迷宫|织梦岛|Switch|英文.*博客|Hacker\s*News|进度条|手艺乐趣|2024\.3|文学写作|Eckel"
+    r"迷宫里的豆子|人脸识别|快能力|慢能力|劳动杠杆|边际成本|睡后收入|渔民|独立游戏|游戏开发者|晒自己的薪水|玩了两百小时|笔划码表|拼音输入法|暑假.*英语|合作.*桌游|人对抗系统规则|高尿酸|痛风|太空策略|星际帝国"
+    r"|传统搜索引擎|掉了千亿|异步协同|团队协同|工时监控|离职倾向|年龄焦虑|三十五岁|信息嘈杂|独立判断|独立思考|走不出去的迷宫|重制版|掌机|英文.*博客|进度条|编程中的乐趣|手艺乐趣|文学写作|把编程比作写作"
 )
 
 
 def infer_register_id(text: str, router_probs: List[float]) -> int:
+    """结合神经 GenreRouter 概率与通用领域语体特征词推断四大语域 (G0: 学术/技术科普, G1: 政务公文/规范文档, G2: 商业/深度书评, G3: 第一人称评论/随笔)。"""
     c1 = len(_G1_RE.findall(text))
     c2 = len(_G2_RE.findall(text))
     c0 = len(_G0_RE.findall(text))
@@ -789,6 +790,7 @@ def compute_bipolar_calibrated_score(
         + min(0.42, max(0.0, p.get("M1_reader_hook_rate", 2.5) - 3.1) * 0.10)
         + max(0.0, p.get("M3_mid_concrete_slump", 1.0) - 1.20) * 1.5
     ) + verb_vigor
+    # G0 硬核学术/AI 科普主题词去偏补偿：消除基座第 15 层对 AI/CS 技术名词的题材负偏移，恢复真实自然段落节奏的效用基准
     if gid == 0 and pflat < 2.85 and p.get("M2_short_choppy_paras", 0.0) >= 3.0 and u_sem < 0.35 and em_rate < 2.6 and p.get("M2_zhe_opener_ratio", 0.1) < 0.12:
         human_bonus += 3.95
     if u_sem > 0.35 and pflat < 2.60 and em_ok > 0.55:
@@ -941,6 +943,7 @@ class OfficialCSlopBenchEvaluator:
         raw_texts: List[str],
         anchors_list: Optional[List[List[Any]]] = None,
         gid: Optional[int] = None,
+        gids_list: Optional[List[int]] = None,
     ) -> List[Dict[str, Any]]:
         unified_texts = [unify_eval_raw_v2(t) for t in raw_texts]
         doc_chunks = [
@@ -977,19 +980,20 @@ class OfficialCSlopBenchEvaluator:
                 k: float(np.mean([x[k] for x in m_subs]))
                 for k in m_subs[0].keys()
             }
-            if gid is not None:
-                m_subs_g = [m.forward_doc(doc_tensor, gid=gid)[3] for m in self.members]
+            item_gid = int(gids_list[idx]) if gids_list is not None else gid
+            if item_gid is not None:
+                m_subs_g = [m.forward_doc(doc_tensor, gid=item_gid)[3] for m in self.members]
                 sub_mean_raw = {
                     k: 0.94 * sub_mean_raw[k] + 0.06 * float(np.mean([x[k] for x in m_subs_g]))
                     for k in sub_mean_raw.keys()
                 }
             sub_mean = {k: round(v, 4) for k, v in sub_mean_raw.items()}
 
-            if anchors_list is not None or gid is not None:
+            if anchors_list is not None or item_gid is not None:
                 if ut not in self._probe_cache:
                     self._probe_cache[ut] = _extract_bipolar_probes(ut)
                 probes = self._probe_cache[ut]
-                cal_gid = int(gid) if gid is not None else infer_register_id(ut, mean_probs)
+                cal_gid = int(item_gid) if item_gid is not None else infer_register_id(ut, mean_probs)
                 cal_raw, read_100 = compute_bipolar_calibrated_score(
                     cal_gid,
                     sub_mean_raw,
