@@ -180,9 +180,10 @@ GLOSS_ANCHOR_RE = re.compile(
 )
 
 TRANSLATIONESE_WORDS = (
-    "受控重放", "失败信号", "起始程序", "未改程序", "未改源码", "未改动源码", "正确候选",
+    "受控重放", "失败信号", "起始程序", "未改程序", "未改源码", "未改动源码", "无改动源码重跑", "正确候选",
     "无效变体", "参照验证解", "有界化", "全因子实验", "私有输入", "私有工作负载",
     "参测", "计算契约", "得到了完整保留", "被压到了合理区间", "软件工程 Agent", "编码 Agent",
+    "工具框架", "外层框架", "代理框架", "智能体框架",
     "旗舰款", "顶配款", "满血版", "第一点是", "第二点是", "第三点是", "另外一方面",
     "噪声带", "误差边界", "放大到了六份负载", "构建描述文件", "27 点模板", "正弦基",
     "算子对角化", "融合乘加收缩", "相对场误差", "场误差", "非单调变化", "并不单调", "变异系数中位数",
@@ -192,6 +193,8 @@ TRANSLATIONESE_WORDS = (
     "在统计上分不出来", "这两种拆分都还没有做", "版本之间也不能混着看",
     "要跑的那套计算", "由应用和它要跑的那套计算定义", "原始代码计算", "相对题目自带的",
     "未见输入", "没见过的输入", "换上没见过的输入", "计时范围", "并不存在这种相关性",
+    "评测同档", "题目带着一份", "逐字节一致", "没兑现的改动", "不可达的对照", "没有可测贡献",
+    "输出一个正常文件", "对着公开数据调参",
 )
 
 AI_CLICHE_PHRASES = (
@@ -202,12 +205,49 @@ AI_CLICHE_PHRASES = (
     "交出了", "正确答卷", "交卷", "白捡来的", "白捡", "白忙活", "混不过去",
     "绑架整张榜单", "抠出", "实操经验很明确", "实操经验", "工程启示", "对于正在使用",
     "规则换了一套", "测量本身也会晃", "收益全在设置里", "互相定价", "吃到了题目结构的红利",
-    "结构的红利", "跑对只是入场券", "只是入场券", "边界写得很清楚", "全由 Agent 自己拿主意",
+    "结构的红利", "跑对只是入场券", "只是入场券", "成了入场券", "边界写得很清楚", "全由 Agent 自己拿主意",
     "全交给 Agent 判断", "优化点自己找", "摸到 1.25", "判定用的那份代码始终不公开",
     "最弱一位", "最强一位", "测得最多的一位", "最差那个", "最好那个", "十四家",
     "这一点在看排名时要记住", "在看排名时要记住", "并没有缺位", "缺任何一半都不成立",
     "计分规则只有一条公式", "三个失败案例指向同一件事", "指向同一件事",
     "只管结果与计时范围", "公开测试给方向", "摆在每个系统面前", "摆在面前", "真正的分水岭",
+    "最后就落在榜单的下半段", "两个指标不能互相替代", "换个方向，强弱也会变",
+    "写代码只是第一步", "别把变慢的版本当成进步", "先钉死正确性再比较速度",
+)
+
+REVIEWER_DISCLAIMER_RE = re.compile(
+    r"统计上(?:都|并)?不(?:算稳|显著)"
+    r"|只能说明[^，。！？\n]{1,20}相关"
+    r"|(?:单看|光看)[^，。！？\n]{1,18}(?:收益|贡献|影响)?(?:没法|无法|不能)单独(?:算|拆|分)"
+    r"|同一次提交还改了[^，。！？\n]{1,15}，(?:单看|所以)"
+    r"|不可达的对照|没有可测贡献|在这批样本上成立|为了看清配合"
+    r"|这里说的[^，。！？\n]{1,8}，指|未必完全阻断"
+    r"|(?:下面的|这个|上述)比例是估计值|不是全部运行都标了"
+    r"|不能当成[^，。！？\n]{2,12}分级"
+    r"|(?:分数|结果|版本)不能放在一起比较|v1\.0\s*(?:与|和|跟)\s*v1\.1|在\s*v1\.0\s*那一版"
+    r"|要留一点余地|没有一对能分开|还有[一二三四五六七八九十\d]+处要交代"
+)
+
+CHART_OR_DICT_GLOSS_RE = re.compile(
+    r"读表时先认|表里还有一列|单独列出"
+    r"|是一张雷达图|各占一个扇区|线条越往外扩"
+    r"|从左到右按[^，。]{1,12}排开|柱子一根比一根高|两侧合起来说明"
+    r"|(?:^|[。！？\n])\s*Score@1\s*是总分|(?:^|[。！？\n])\s*满分是\s*100\s*分|按单题满分\s*1\s*分算"
+    r"|(?:^|[。！？；\n])\s*[a-zA-Z]\s*指(?:题目|提交的程序)|分别是原始程序与提交程序的耗时"
+    r"|在后面的评测里会反复出现|原始程序指题目自带[^。]+提交程序指"
+    r"|算例就是一组|方向考的是[^。]{1,18}怎么移动|要做的是把[^，。]{2,12}删边简化"
+)
+
+TRUISM_CLOSER_RE = re.compile(
+    r"既要能?[^，。]{2,22}，也要能?[^，。]{2,25}"
+    r"|先钉死[^，。]{2,10}再[^，。]{2,10}，避免[^。]+"
+    r"|正确性因此成了入场券|成了入场券，名次由[^。]+决定"
+    r"|程序能跑对却没有变快，最后就落在榜单的下半段"
+    r"|两个指标不能互相替代|换个方向，强弱也会变"
+    r"|收益方向能看，具体到[^。]+还要看题目本身"
+    r"|改完最好当场重测一遍，别把[^。]+当成进步"
+    r"|结果还说明，[^。]{2,22}必须一起验证"
+    r"|写代码只是第一步，难的是[^。]+"
 )
 
 CAUSAL_SCAFFOLD_RE = re.compile(
@@ -285,7 +325,9 @@ def extract_compensatory_probes(raw: str) -> Dict[str, float]:
     )
     single_filler_max_rate = (max_filler_cnt / n * 1000.0) if max_filler_cnt >= 4 else 0.0
     zhe_opener_cnt = sum(1 for s in sents if s.strip().startswith("这"))
-    micro_sent_cnt = sum(1 for s in sents if len(s.strip()) < 16)
+    full_sents = [s.strip() for p_b in t.split("\n\n") if not is_structural_or_meta_para(p_b) for s in re.split(r"[。！？!?]+", p_b) if len(s.strip()) >= 4]
+    micro_sent_cnt = sum(1 for s in full_sents if len(s) < 16)
+    short24_sent_cnt = sum(1 for s in full_sents if len(s) <= 24)
 
     # 2. 翻译腔黑话、句法压缩饼干、公文简写（参测/赛题泛滥）、贴标签赘词、戏剧化套话与拔高金句检测
     trans_hits = sum(t.count(w) for w in TRANSLATIONESE_WORDS)
@@ -312,11 +354,14 @@ def extract_compensatory_probes(raw: str) -> Dict[str, float]:
         redundant_prefix_hits += (len(yonglai_templates) - 1)
     stiff_prep_hits = len(STIFF_PREP_FRAME_RE.findall(t))
     grandstanding_hits = len(GRANDSTANDING_RE.findall(t))
+    disclaimer_hits = len(REVIEWER_DISCLAIMER_RE.findall(t))
+    chart_gloss_hits = len(CHART_OR_DICT_GLOSS_RE.findall(t))
+    truism_closer_hits = len(TRUISM_CLOSER_RE.findall(t))
     # 疑问词/选择疑问压缩饼干（如「算什么、要多快、能改哪里」「优化点在哪、怎么改」「改哪里、要不要动构建配置」）
     compressed_wh = len(re.findall(r"(?:[^，。！？\n]{1,7}(?:什么|哪[里个些一]|多[少快久大]|怎么\S{0,3}|要不要\S{0,4}|从哪到哪)[，、]\s*(?:[^，。！？\n]{1,8}(?:什么|哪[里个些一]|多[少快久大]|怎么\S{0,3}|要不要\S{0,4}|从哪到哪)))", t))
     # 论文内部单字母/编号代号直接做主语（如 R1 打开... R2 叠加... R3 把... / B 是... R 是... L 是...）
     internal_codes = len(re.findall(r"(?<![A-Za-z0-9])(?:R[123]\s*(?:打开|叠加|把|改坏|最快)|[BRL]\s*(?:代表|是把|是复用|是延迟|打开|关掉))", t))
-    # 句法级直译模式（在…这一端、重跑…未公开输入、A、B，以及 C、并不单调、版本之间不能混、由一个模型…另一个模型、机械审稿免责补丁、抽检/回合/跨零区间核账）
+    # 句法级直译模式（在…这一端、重跑…未公开输入、A、B，以及 C、并不单调、版本之间不能混、由一个模型…另一个模型、机械审稿免责补丁、抽检/回合/跨零区间核账、在…题目做到、一逗双却）
     calque_syntax_hits = len(
         re.findall(
             r"在[^，。！？\n]{1,8}(?:这|那)一端"
@@ -337,7 +382,10 @@ def extract_compensatory_probes(raw: str) -> Dict[str, float]:
             r"|区间(?:还)?跨过(?:了)?\s*[0零]"
             r"|(?:代价|压力|难题|问题|负担)落在另一头"
             r"|换(?:成|上)[^，。！？\n]{0,10}(?:同类|隐藏|未公开|私有)[^，。！？\n]{0,6}输入再跑|同类的(?:隐藏|未公开|私有)?输入"
-            r"|被放弃(?:的|那)(?:一)?(?:候选|版)[^。]*(?:私有验证器|重放)",
+            r"|被放弃(?:的|那)(?:一)?(?:候选|版)[^。]*(?:私有验证器|重放)"
+            r"|在\s*\d+\s*(?:到\s*\d+\s*)?道(?:以上)?(?:题目|题上)做到"
+            r"|只能防住[^，。]{2,15}，却防不住[^。]{2,20}却"
+            r"|(?:^|[。！？\n])\s*它有[一二三四五六七八九十\d]+道题",
             t,
         )
     )
@@ -350,6 +398,9 @@ def extract_compensatory_probes(raw: str) -> Dict[str, float]:
         + compressed_wh * 3.0
         + internal_codes * 2.5
         + calque_syntax_hits * 2.5
+        + disclaimer_hits * 2.5
+        + chart_gloss_hits * 2.2
+        + truism_closer_hits * 2.2
     ) / n * 1000.0
 
     # 3. 段落级扫描：单段大写缩写倾倒、专业术语首次出场裸奔、查账式数字倾倒、半截疑问/谜语小标题、单句残段与超长墙段、第二代电报拼贴特征
@@ -455,6 +506,13 @@ def extract_compensatory_probes(raw: str) -> Dict[str, float]:
         if not p.startswith("## ") and not is_structural_or_meta_para(p)
         and not p.startswith("**一句话讲清楚") and len(p) < 110
     )
+    # 检查论文元信息块与第一个 ## 二级标题之间是否缺少开篇导语段
+    first_h2_idx = next((idx for idx, p in enumerate(paras) if p.startswith("## ")), -1)
+    intro_paras_before_h2 = sum(
+        1 for p in (paras[:first_h2_idx] if first_h2_idx != -1 else [])
+        if not is_structural_or_meta_para(p) and not p.startswith("**一句话讲清楚")
+    )
+    missing_opening_intro = 1.0 if (first_h2_idx != -1 and intro_paras_before_h2 < 1) else 0.0
 
     return {
         "M2_overlong_sent_ratio": round(overlong_cnt / len(sents), 3),
@@ -462,15 +520,20 @@ def extract_compensatory_probes(raw: str) -> Dict[str, float]:
         "M2_zhe_opener_ratio": round(zhe_opener_cnt / len(sents), 3),
         "M2_ta_opener_ratio": round(ta_opener_cnt / len(sents), 3),
         "M2_micro_sent_ratio": round(micro_sent_cnt / len(sents), 3),
+        "M2_short24_sent_ratio": round(short24_sent_cnt / len(sents), 3),
         "M2_short_choppy_paras": float(short_choppy_paras),
         "M1_reportese_rate": round(rep_rate, 3),
         "M1_reader_hook_rate": round(hook_hits / n * 1000.0, 3),
         "M1_single_filler_max_rate": round(single_filler_max_rate, 3),
         "M1_translationese_rate": round(translationese_rate, 3),
+        "M1_disclaimer_patch_count": float(disclaimer_hits),
+        "M2_chart_gloss_patch_count": float(chart_gloss_hits),
+        "M2_truism_closer_count": float(truism_closer_hits),
         "M2_acronym_dump_paras": float(acronym_dump_paras),
         "M2_unexplained_jargon_paras": float(unexplained_jargon_paras),
         "M2_numeric_overload_paras": float(numeric_overload_paras),
         "M3_riddle_heading_count": float(riddle_heading_count),
+        "M3_missing_opening_intro": float(missing_opening_intro),
         "M2_causal_scaffold_deficit": round(causal_scaffold_deficit, 3),
         "M2_cold_aphorism_opener_ratio": round(cold_opener_paras / max(1, body_para_cnt), 3),
         "M2_bare_comma_stack_ratio": round(bare_comma_stack_ratio, 3),
@@ -506,17 +569,19 @@ def score_four_dims(
     coupling = 0.6 * max(0.0, z_coh - 0.3) * max(0.0, z_onset - 0.5)
     d2 = statistics.mean([z_onset, z_wave, z_coh, z_o2n, z_chop]) + coupling
 
-    # 长文生成代偿防刷锁（Lock 1 气口赤字/单口语词刷分/汇报腔/直译压缩 + Lock 2b 左防剁碎微句与「这/它」起手刷分、右防粘连长句/缩写倾倒/术语裸奔/数字查账/因果脚手架赤字/冷判词起手/无连词裸逗拼贴锁）
+    # 长文生成代偿防刷锁（Lock 1 气口赤字/单口语词刷分/汇报腔/直译压缩 + Lock 2b 左防剁碎微句与「这/它」起手刷分、右防粘连长句/缩写倾倒/术语裸奔/数字查账/因果脚手架赤字/冷判词起手/无连词裸逗拼贴锁/审稿免责补丁/看图认表旁白/段末说教口号）
     if compensatory_lock or "M2_overlong_sent_ratio" in feats:
         z_buf_def = max(0.0, (feats.get("M1_buffer_deficit", 1.0) - 2.0) / 1.2)
         z_rep = max(0.0, (feats.get("M1_reportese_rate", 0.0) - 0.90) / 0.65)
         z_filler_spam = max(0.0, (feats.get("M1_single_filler_max_rate", 0.0) - 0.85) / 0.35)
         z_trans = max(0.0, (feats.get("M1_translationese_rate", 0.0) - 0.60) / 0.50)
-        d1 = d1 + (z_buf_def * 0.45 + z_rep * 0.40 + z_filler_spam * 0.85 + z_trans * 0.75) / 2.8
+        z_disclaimer = feats.get("M1_disclaimer_patch_count", 0.0) * 0.65
+        d1 = d1 + (z_buf_def * 0.45 + z_rep * 0.40 + z_filler_spam * 0.85 + z_trans * 0.75 + z_disclaimer) / 2.8
         z_overlong = max(0.0, (feats.get("M2_overlong_sent_ratio", 0.0) - 0.18) / 0.07)
         mslen = feats.get("M2_mean_sent_len", 46.0)
-        z_mslen = max(0.0, (mslen - 56.0) / 5.5) + max(0.0, (41.0 - mslen) / 2.5)
-        z_micro = max(0.0, (feats.get("M2_micro_sent_ratio", 0.0) - 0.05) / 0.03)
+        z_mslen = max(0.0, (mslen - 56.0) / 5.5) + max(0.0, (43.5 - mslen) / 1.5)
+        z_micro = max(0.0, (feats.get("M2_micro_sent_ratio", 0.0) - 0.04) / 0.025)
+        z_short24 = max(0.0, (feats.get("M2_short24_sent_ratio", 0.0) - 0.12) / 0.02)
         z_zhe_spam = max(0.0, (feats.get("M2_zhe_opener_ratio", 0.0) - 0.10) / 0.03)
         z_ta_spam = max(0.0, (feats.get("M2_ta_opener_ratio", 0.0) - 0.04) / 0.02)
         z_choppy_p = max(0.0, (feats.get("M2_short_choppy_paras", 0.0) - 2.0) / 2.0) * 0.45
@@ -526,11 +591,14 @@ def score_four_dims(
         z_scaf_def = feats.get("M2_causal_scaffold_deficit", 0.0) * 0.85
         z_cold_open = max(0.0, (feats.get("M2_cold_aphorism_opener_ratio", 0.0) - 0.08) / 0.05) * 0.55
         z_bare_stack = max(0.0, (feats.get("M2_bare_comma_stack_ratio", 0.0) - 0.10) / 0.03) * 0.50
+        z_chart_gloss = feats.get("M2_chart_gloss_patch_count", 0.0) * 0.45
+        z_truism_end = feats.get("M2_truism_closer_count", 0.0) * 0.45
         d2 = (
             d2
             + 0.35 * z_overlong
-            + 0.25 * z_mslen
+            + 0.35 * z_mslen
             + 0.45 * z_micro
+            + 0.50 * z_short24
             + 0.45 * z_zhe_spam
             + 0.40 * z_ta_spam
             + z_choppy_p
@@ -540,9 +608,11 @@ def score_four_dims(
             + z_scaf_def
             + z_cold_open
             + z_bare_stack
+            + z_chart_gloss
+            + z_truism_end
         )
 
-    # D3 句式骨架：滑动窗口段首起手同质化 + 段落字数均匀度（容忍自然均衡段落 para_cv in [0.20, 0.80]，严禁靠切碎单句短段刷 CV）+ 词汇多样性双边带 + 谜语小标题/单句残段惩罚 + 图文脱节惩罚
+    # D3 句式骨架：滑动窗口段首起手同质化 + 段落字数均匀度（容忍自然均衡段落 para_cv in [0.20, 0.80]，严禁靠切碎单句短段刷 CV）+ 词汇多样性双边带 + 谜语小标题/单句残段惩罚 + 图文脱节惩罚 + 缺开篇导语惩罚
     pf = feats["M2_para_flatness"]
     if 1.10 <= pf <= 3.30:
         z_para_flat = 0.12 * abs(pf - 2.10) / 0.65
@@ -558,6 +628,7 @@ def score_four_dims(
         ])
         + feats.get("M3_riddle_heading_count", 0.0) * 0.35
         + feats.get("M3_unanchored_figure_count", 0.0) * 0.18
+        + feats.get("M3_missing_opening_intro", 0.0) * 0.85
     )
 
     # D4 宏观：跨段远距回环复述 + 远距回声均值
@@ -650,11 +721,22 @@ def generate_prescriptions(raw: str, include_compensatory: bool = True) -> List[
     seen_gloss_en: Dict[str, int] = {}
     saiti_running = 0
     yonglai_running = 0
+    body_para_seen = 0
+    first_h2_checked = False
     for p_idx, p in enumerate(paras):
-        # 优先检查小标题是否命中「半截疑问/谜语式 AI 小标题」或翻译腔/AI 套话
+        # 优先检查小标题是否命中「半截疑问/谜语式 AI 小标题」或翻译腔/AI 套话/缺开篇导语段
         if p.startswith("## ") and include_compensatory:
             hd = p[3:].strip()
             hd_issues = []
+            if not first_h2_checked:
+                first_h2_checked = True
+                if body_para_seen < 1:
+                    hd_issues.append({
+                        "type": "MISSING_OPENING_INTRO_BEFORE_H2",
+                        "sent_idx": 0,
+                        "evidence": f"[[论文元信息下直接硬顶首个二级标题: {p}]]",
+                        "instruction": "消除『论文元信息下直接硬顶首个二级标题』的结构突兀感：在论文链接与第一个 `##` 二级标题之间，必须先写 2 段自然的开篇导语（第 1 段从工程痛点切入，第 2 段对比旧基准局限并自然引出本文发布机构与核心规模，附上总览图 1），再进入第一个 `##` 章节。",
+                    })
             if (
                 re.search(r"(?:能.{1,6}多少|能读出什么|意味着什么|说明了什么|没有失败信号|有几个层次|一份合同|它能用到哪|谁排在前面|分数怎么算|怎么互相牵制|反而最少|再判一次|只管结果与计时范围)$", hd)
                 and "：" not in hd and ":" not in hd
@@ -715,6 +797,8 @@ def generate_prescriptions(raw: str, include_compensatory: bool = True) -> List[
             continue
         if is_structural_or_meta_para(p):
             continue
+        if not p.startswith("**一句话讲清楚"):
+            body_para_seen += 1
         sents = split_sentences(p)
         issues = []
         if "——" in p:
@@ -793,20 +877,24 @@ def generate_prescriptions(raw: str, include_compensatory: bool = True) -> List[
                             "evidence": f"[[全篇第 {filler_counts[fw]} 次出现『{fw}』: {p[:36]}...]]",
                             "instruction": f"消除单一缓冲词/连接词『{fw}』高频复读刷分（全篇已累计 {filler_counts[fw]} 次，上限 <{limit} 次）：直接删掉『{fw}』，改用自然因果对比衔接。",
                         })
-            # 代偿病灶 3b：单段连续『这…』指代起手刷分或剁碎微句（<16 字）
-            zhe_in_p = [s for s in sents if s.strip().startswith("这")]
-            micro_in_p = [s for s in sents if len(s.strip()) < 16]
-            if len(zhe_in_p) >= 2 or len(micro_in_p) >= 2:
+            # 代偿病灶 3b：单段连续『这…』指代起手刷分或剁碎微句（<16 字或单段 >=2 个 <=22 字短句）
+            full_sents_p = [s.strip() for s in re.split(r"[。！？!?]+", p) if len(s.strip()) >= 4]
+            zhe_in_p = [s for s in full_sents_p if s.startswith("这")]
+            micro_in_p = [s for s in full_sents_p if len(s) < 16]
+            short22_in_p = [s for s in full_sents_p if len(s) <= 22]
+            if len(zhe_in_p) >= 2 or len(micro_in_p) >= 1 or len(short22_in_p) >= 2:
                 ev_parts = []
                 if len(zhe_in_p) >= 2:
                     ev_parts.append(f"单段 {len(zhe_in_p)} 句以『这』开头({', '.join(s[:10] for s in zhe_in_p[:3])})")
-                if len(micro_in_p) >= 2:
+                if len(micro_in_p) >= 1:
                     ev_parts.append(f"单段 {len(micro_in_p)} 个<16字碎句({', '.join(micro_in_p[:3])})")
+                elif len(short22_in_p) >= 2:
+                    ev_parts.append(f"单段 {len(short22_in_p)} 个<=22字点读机短句({', '.join(short22_in_p[:3])})")
                 issues.append({
                     "type": "CHOPPY_FRAGMENT_OR_ZHE_SPAM",
                     "sent_idx": 0,
                     "evidence": f"[[{'; '.join(ev_parts)}]]",
-                    "instruction": "消除为刷低句首惊奇度而制造的『这…』指代泛滥与剁碎微句：每段最多允许 1 句以『这』字起手，其余句子直接写具体主语或动作；严禁把完整语义剁成 <16 字的碎句，将相邻碎句用逗号自然合并为 30–50 字的复句。",
+                    "instruction": "消除为刷低句长而制造的『点读机碎短句』与『这…』指代泛滥：每段最多允许 1 句以『这』字起手；严禁把完整语义剁成 <16 字的微句或单段堆砌多个 <=22 字短句，将相邻碎句用逗号/因果连词自然合并为 40–65 字的流畅复句。",
                 })
             # 代偿病灶 4：单段陌生大写英文缩写倾倒（Info-Dumping，排除熟知 AI 模型名与基础词）
             acronyms = sorted({
@@ -898,7 +986,10 @@ def generate_prescriptions(raw: str, include_compensatory: bool = True) -> List[
                 r"|区间(?:还)?跨过(?:了)?\s*[0零]"
                 r"|(?:代价|压力|难题|问题|负担)落在另一头"
                 r"|换(?:成|上)[^，。！？\n]{0,10}(?:同类|隐藏|未公开|私有)[^，。！？\n]{0,6}输入再跑|同类的(?:隐藏|未公开|私有)?输入"
-                r"|被放弃(?:的|那)(?:一)?(?:候选|版)[^。]*(?:私有验证器|重放)",
+                r"|被放弃(?:的|那)(?:一)?(?:候选|版)[^。]*(?:私有验证器|重放)"
+                r"|在\s*\d+\s*(?:到\s*\d+\s*)?道(?:以上)?(?:题目|题上)做到"
+                r"|只能防住[^，。]{2,15}，却防不住[^。]{2,20}却"
+                r"|(?:^|[。！？\n])\s*它有[一二三四五六七八九十\d]+道题",
                 p,
             )
             if hit_trans or hit_wh or hit_codes or hit_calque_syn:
@@ -907,7 +998,34 @@ def generate_prescriptions(raw: str, include_compensatory: bool = True) -> List[
                     "type": "TRANSLATIONESE_COMPRESSION",
                     "sent_idx": 0,
                     "evidence": f"[[生硬简写/语病/模糊代称/翻译腔: {', '.join(ev_parts[:4])}]]",
-                    "instruction": "消除公文生造简写、句法直译与方法论流水账：『在…这一端』改为自然动作切入，『重跑…未公开输入』改为『用不公开的隐藏测试数据重新运行程序』，『A、B，以及 C』改为自然动词分句，『并不单调』改为人话『并不是改得越多就越快』，删掉内部版本切割与标注员分工细节。",
+                    "instruction": "消除公文生造简写、句法直译与方法论流水账：『在…道题上做到』改为『在…道题里跑出了至少两倍加速』，『工具框架』直接写『harness』，『无改动源码重跑』改为『一行代码不改重新运行』，『逐字节一致』改为『输出结果完全一致』，删掉内部版本切割与标注员分工细节。",
+                })
+            # 代偿病灶 8c：审稿免责补丁腔（被迫添加的统计学不显著/无法单独算收益/不可达对照/版本不可比免责补丁）
+            hit_disclaimer = REVIEWER_DISCLAIMER_RE.findall(p)
+            if hit_disclaimer:
+                issues.append({
+                    "type": "REVIEWER_DISCLAIMER_PATCH",
+                    "sent_idx": 0,
+                    "evidence": f"[[审稿免责补丁腔: {', '.join(hit_disclaimer[:4])}]]",
+                    "instruction": "消除审稿人免责补丁腔（如『统计上都不算稳/只能说明…相关/单看这一处改动的收益没法单独算出来/不可达的对照/未必完全阻断/下面的比例是估计值/分数不能放在一起比较/要留一点余地』）：直接整句删除这类统计学或方法论免责声明，只讲核心工程事实与机制结论。",
+                })
+            # 代偿病灶 8d：看图认表旁白与小学生词典定义补丁
+            hit_chart_gloss = CHART_OR_DICT_GLOSS_RE.findall(p)
+            if hit_chart_gloss:
+                issues.append({
+                    "type": "CHART_NARRATION_OR_DICTIONARY_GLOSS",
+                    "sent_idx": 0,
+                    "evidence": f"[[看图认表旁白/词典定义补丁: {', '.join(hit_chart_gloss[:4])}]]",
+                    "instruction": "消除 PPT 看图认表旁白与小学生词典定义补丁（如『读表时先认…四列/Score@1 是总分/满分是 100 分/是一张雷达图，各占一个扇区/柱子一根比一根高/算例就是一组…/输运方向考的是…怎么移动』）：删掉解释表头和图表形状的废话，也不要给常识词下词典定义，直接用图表里的结论和数字说话。",
+                })
+            # 代偿病灶 8e：段末说教口号癖与正确的废话收尾
+            hit_truism = TRUISM_CLOSER_RE.findall(p)
+            if hit_truism:
+                issues.append({
+                    "type": "PARAGRAPH_END_TRUISM_CLOSER",
+                    "sent_idx": 0,
+                    "evidence": f"[[段末说教口号/废话收尾: {', '.join(hit_truism[:3])}]]",
+                    "instruction": "消除段末说教格言癖与正确的废话收尾（如『既要…也要…/先钉死…再…，避免…/正确性因此成了入场券，名次由加速决定/程序能跑对却没有变快，最后就落在榜单的下半段/两个指标不能互相替代/同一个 Agent 换个方向，强弱也会变/改完最好当场重测一遍/写代码只是第一步，难的是…』）：直接删掉段尾总结陈词式的说教句，让段落自然收束在具体事实、数据或机制因果上。",
                 })
             # 代偿病灶 8b：同段车轱辘话同义复读（防为凑够段长把同一句话颠倒复述两遍）
             clauses_p = [c.strip() for c in re.split(r"[，；。！？!?]", p) if len(c.strip()) >= 8]

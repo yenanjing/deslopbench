@@ -1,0 +1,1081 @@
+{
+  "benchmark": "DeSlopBench Formal v1.0 — Cross-Generational International Families (GPT 6-Gen / Claude 5-Gen / Gemini 5-Gen)",
+  "updated_utc": "2026-12-05T05:14:22.907739+00:00",
+  "total_completed_docs": 1072,
+  "total_target_docs": 1280,
+  "models": [
+    {
+      "model_slug": "gpt_4o_mini",
+      "provider": "openrouter",
+      "model_id": "openai/gpt-4o-mini",
+      "display_name": "GPT-4o-mini (2024.07)",
+      "family": "GPT",
+      "gen_order": 1,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 31.86,
+      "half40_symmetric_dsb": 33.29,
+      "readability_100": 32.38,
+      "readersim_raw": -1.305,
+      "fact_retention_pct": 96.1,
+      "fact_pass_85_pct": 95.0,
+      "non_loss_vs_human_pct": 10.0,
+      "win_vs_human_pct": 8.8,
+      "opening_win0": -1.1066,
+      "mean_chars": 1083.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 33.75,
+          "readability_100": 34.04,
+          "fact_retention_pct": 96.4
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 36.36,
+          "readability_100": 36.36,
+          "fact_retention_pct": 97.1
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 31.42,
+          "readability_100": 33.2,
+          "fact_retention_pct": 92.9
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 25.91,
+          "readability_100": 25.91,
+          "fact_retention_pct": 97.9
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.435,
+        "low_surp_ratio": 0.2769,
+        "spike_run_p90": 5.0364,
+        "surp_sawtooth": 4.3471,
+        "prose_glue_u": 0.1164,
+        "unbuf_content": 7.1735,
+        "multi_de_rate": 0.0943,
+        "pre_verb_hang": 10.4064,
+        "clauses_per_sent": 3.1619,
+        "sent_rhythm_cv": 0.2602,
+        "unglossed_rare": 0.7069,
+        "template_skel": 0.0332,
+        "code_switch_err": 0.0353,
+        "affect_excess": 0.0006
+      }
+    },
+    {
+      "model_slug": "gpt_5_0_mini",
+      "provider": "openrouter",
+      "model_id": "openai/gpt-5-mini",
+      "display_name": "GPT-5-mini (2025.08)",
+      "family": "GPT",
+      "gen_order": 2,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 30.21,
+      "half40_symmetric_dsb": 31.89,
+      "readability_100": 30.21,
+      "readersim_raw": -1.4074,
+      "fact_retention_pct": 99.8,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 11.2,
+      "win_vs_human_pct": 7.5,
+      "opening_win0": -0.8076,
+      "mean_chars": 882.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 29.72,
+          "readability_100": 29.72,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 41.34,
+          "readability_100": 41.34,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 25.05,
+          "readability_100": 25.05,
+          "fact_retention_pct": 99.3
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 24.71,
+          "readability_100": 24.71,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 3.1276,
+        "low_surp_ratio": 0.2109,
+        "spike_run_p90": 6.7217,
+        "surp_sawtooth": 4.6715,
+        "prose_glue_u": 0.0794,
+        "unbuf_content": 7.988,
+        "multi_de_rate": 0.0484,
+        "pre_verb_hang": 9.9164,
+        "clauses_per_sent": 3.918,
+        "sent_rhythm_cv": 0.334,
+        "unglossed_rare": 0.525,
+        "template_skel": 0.1412,
+        "code_switch_err": 0.0704,
+        "affect_excess": 0.0005
+      }
+    },
+    {
+      "model_slug": "gpt_5_6_sol",
+      "provider": "codex",
+      "model_id": "gpt-5.6-sol",
+      "display_name": "GPT-5.6-Sol",
+      "family": "GPT",
+      "gen_order": 3,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 33.54,
+      "half40_symmetric_dsb": 35.81,
+      "readability_100": 33.54,
+      "readersim_raw": -1.2209,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 13.8,
+      "win_vs_human_pct": 5.0,
+      "opening_win0": -0.7439,
+      "mean_chars": 1069.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 24.49,
+          "readability_100": 24.49,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 56.13,
+          "readability_100": 56.13,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 27.13,
+          "readability_100": 27.13,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 26.43,
+          "readability_100": 26.43,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 3.1157,
+        "low_surp_ratio": 0.2307,
+        "spike_run_p90": 6.0069,
+        "surp_sawtooth": 4.7133,
+        "prose_glue_u": 0.059,
+        "unbuf_content": 8.072,
+        "multi_de_rate": 0.01,
+        "pre_verb_hang": 8.7174,
+        "clauses_per_sent": 3.3291,
+        "sent_rhythm_cv": 0.343,
+        "unglossed_rare": 0.613,
+        "template_skel": 0.0779,
+        "code_switch_err": 0.053,
+        "affect_excess": 0.0007
+      }
+    },
+    {
+      "model_slug": "gpt_6_0_sol",
+      "provider": "codex",
+      "model_id": "gpt-6-sol",
+      "display_name": "GPT-6.0-Sol",
+      "family": "GPT",
+      "gen_order": 4,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 36.4,
+      "half40_symmetric_dsb": 37.81,
+      "readability_100": 36.4,
+      "readersim_raw": -1.0677,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 15.0,
+      "win_vs_human_pct": 7.5,
+      "opening_win0": -0.6136,
+      "mean_chars": 940.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 25.38,
+          "readability_100": 25.38,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 64.09,
+          "readability_100": 64.09,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 29.87,
+          "readability_100": 29.87,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 26.28,
+          "readability_100": 26.28,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 3.2489,
+        "low_surp_ratio": 0.2207,
+        "spike_run_p90": 6.3278,
+        "surp_sawtooth": 4.7832,
+        "prose_glue_u": 0.0721,
+        "unbuf_content": 7.6533,
+        "multi_de_rate": 0.0221,
+        "pre_verb_hang": 8.6311,
+        "clauses_per_sent": 3.0471,
+        "sent_rhythm_cv": 0.3562,
+        "unglossed_rare": 0.5265,
+        "template_skel": 0.0864,
+        "code_switch_err": 0.0414,
+        "affect_excess": 0.0014
+      }
+    },
+    {
+      "model_slug": "gpt_6_1_sol",
+      "provider": "codex",
+      "model_id": "gpt-6.1-sol",
+      "display_name": "GPT-6.1-Sol",
+      "family": "GPT",
+      "gen_order": 5,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 34.92,
+      "half40_symmetric_dsb": 36.02,
+      "readability_100": 34.92,
+      "readersim_raw": -1.1494,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 15.0,
+      "win_vs_human_pct": 6.2,
+      "opening_win0": -0.6493,
+      "mean_chars": 949.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 23.36,
+          "readability_100": 23.36,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 58.14,
+          "readability_100": 58.14,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 31.86,
+          "readability_100": 31.86,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 26.32,
+          "readability_100": 26.32,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 3.1969,
+        "low_surp_ratio": 0.2248,
+        "spike_run_p90": 6.2524,
+        "surp_sawtooth": 4.7535,
+        "prose_glue_u": 0.0667,
+        "unbuf_content": 7.9677,
+        "multi_de_rate": 0.0163,
+        "pre_verb_hang": 8.1866,
+        "clauses_per_sent": 3.0432,
+        "sent_rhythm_cv": 0.3559,
+        "unglossed_rare": 0.5831,
+        "template_skel": 0.0781,
+        "code_switch_err": 0.0474,
+        "affect_excess": 0.0014
+      }
+    },
+    {
+      "model_slug": "gpt_6_2_sol",
+      "provider": "codex",
+      "model_id": "gpt-6.2-sol",
+      "display_name": "GPT-6.2-Sol",
+      "family": "GPT",
+      "gen_order": 6,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 43.62,
+      "half40_symmetric_dsb": 43.58,
+      "readability_100": 43.62,
+      "readersim_raw": -0.6795,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 26.2,
+      "win_vs_human_pct": 13.8,
+      "opening_win0": -0.2268,
+      "mean_chars": 941.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 34.78,
+          "readability_100": 34.78,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 68.63,
+          "readability_100": 68.63,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 38.43,
+          "readability_100": 38.43,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 32.64,
+          "readability_100": 32.64,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 3.2641,
+        "low_surp_ratio": 0.2324,
+        "spike_run_p90": 6.2875,
+        "surp_sawtooth": 4.7719,
+        "prose_glue_u": 0.0771,
+        "unbuf_content": 7.4606,
+        "multi_de_rate": 0.027,
+        "pre_verb_hang": 8.6135,
+        "clauses_per_sent": 2.9911,
+        "sent_rhythm_cv": 0.347,
+        "unglossed_rare": 0.5245,
+        "template_skel": 0.0825,
+        "code_switch_err": 0.0534,
+        "affect_excess": 0.0022
+      }
+    },
+    {
+      "model_slug": "claude_haiku_4_5",
+      "provider": "haoai",
+      "model_id": "claude-haiku-4.5",
+      "display_name": "Claude-Haiku-4.5",
+      "family": "Claude",
+      "gen_order": 1,
+      "count": 9,
+      "status": "partial_9_of_80",
+      "dsb_score": 35.48,
+      "half40_symmetric_dsb": null,
+      "readability_100": 35.48,
+      "readersim_raw": -1.0671,
+      "fact_retention_pct": 98.4,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 22.2,
+      "win_vs_human_pct": 22.2,
+      "opening_win0": -0.6987,
+      "mean_chars": 990.0,
+      "by_genre": {
+        "G0": {
+          "count": 3,
+          "dsb_score": 37.31,
+          "readability_100": 37.31,
+          "fact_retention_pct": 95.2
+        },
+        "G1": {
+          "count": 2,
+          "dsb_score": 34.02,
+          "readability_100": 34.02,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 2,
+          "dsb_score": 34.26,
+          "readability_100": 34.26,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 2,
+          "dsb_score": 35.42,
+          "readability_100": 35.42,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.637,
+        "low_surp_ratio": 0.2391,
+        "spike_run_p90": 5.4744,
+        "surp_sawtooth": 4.4793,
+        "prose_glue_u": 0.0954,
+        "unbuf_content": 8.0849,
+        "multi_de_rate": 0.0636,
+        "pre_verb_hang": 10.7921,
+        "clauses_per_sent": 2.9482,
+        "sent_rhythm_cv": 0.3456,
+        "unglossed_rare": 0.5758,
+        "template_skel": 0.0231,
+        "code_switch_err": 0.0093,
+        "affect_excess": 0.0103
+      }
+    },
+    {
+      "model_slug": "claude_opus_4_7",
+      "provider": "haoai",
+      "model_id": "claude-opus-4.7",
+      "display_name": "Claude-Opus-4.7",
+      "family": "Claude",
+      "gen_order": 2,
+      "count": 7,
+      "status": "partial_7_of_80",
+      "dsb_score": 49.35,
+      "half40_symmetric_dsb": null,
+      "readability_100": 49.35,
+      "readersim_raw": -0.3797,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 14.3,
+      "win_vs_human_pct": 14.3,
+      "opening_win0": 0.0055,
+      "mean_chars": 1019.0,
+      "by_genre": {
+        "G0": {
+          "count": 2,
+          "dsb_score": 40.58,
+          "readability_100": 40.58,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 2,
+          "dsb_score": 52.85,
+          "readability_100": 52.85,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 2,
+          "dsb_score": 50.09,
+          "readability_100": 50.09,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 1,
+          "dsb_score": 58.43,
+          "readability_100": 58.43,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.6741,
+        "low_surp_ratio": 0.2902,
+        "spike_run_p90": 5.1209,
+        "surp_sawtooth": 4.3467,
+        "prose_glue_u": 0.0881,
+        "unbuf_content": 8.3067,
+        "multi_de_rate": 0.0194,
+        "pre_verb_hang": 9.2811,
+        "clauses_per_sent": 3.8868,
+        "sent_rhythm_cv": 0.453,
+        "unglossed_rare": 0.4164,
+        "template_skel": 0.1857,
+        "code_switch_err": 0.0,
+        "affect_excess": 0.0039
+      }
+    },
+    {
+      "model_slug": "claude_opus_4_8",
+      "provider": "haoai",
+      "model_id": "claude-opus-4.8",
+      "display_name": "Claude-Opus-4.8",
+      "family": "Claude",
+      "gen_order": 3,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 40.13,
+      "half40_symmetric_dsb": 41.91,
+      "readability_100": 40.47,
+      "readersim_raw": -0.8436,
+      "fact_retention_pct": 98.6,
+      "fact_pass_85_pct": 95.0,
+      "non_loss_vs_human_pct": 20.0,
+      "win_vs_human_pct": 10.0,
+      "opening_win0": -0.3686,
+      "mean_chars": 991.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 33.04,
+          "readability_100": 33.04,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 59.34,
+          "readability_100": 59.54,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 37.5,
+          "readability_100": 38.11,
+          "fact_retention_pct": 97.9
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 30.63,
+          "readability_100": 31.2,
+          "fact_retention_pct": 96.4
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.9759,
+        "low_surp_ratio": 0.2543,
+        "spike_run_p90": 5.5882,
+        "surp_sawtooth": 4.6125,
+        "prose_glue_u": 0.0824,
+        "unbuf_content": 7.3374,
+        "multi_de_rate": 0.0292,
+        "pre_verb_hang": 9.3464,
+        "clauses_per_sent": 3.3893,
+        "sent_rhythm_cv": 0.4165,
+        "unglossed_rare": 0.4786,
+        "template_skel": 0.1006,
+        "code_switch_err": 0.0482,
+        "affect_excess": 0.0013
+      }
+    },
+    {
+      "model_slug": "claude_sonnet_5_0",
+      "provider": "haoai",
+      "model_id": "claude-sonnet-5",
+      "display_name": "Claude-Sonnet-5.0",
+      "family": "Claude",
+      "gen_order": 4,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 41.96,
+      "half40_symmetric_dsb": 42.89,
+      "readability_100": 42.24,
+      "readersim_raw": -0.7466,
+      "fact_retention_pct": 98.9,
+      "fact_pass_85_pct": 98.8,
+      "non_loss_vs_human_pct": 18.8,
+      "win_vs_human_pct": 11.2,
+      "opening_win0": -0.3607,
+      "mean_chars": 920.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 34.73,
+          "readability_100": 34.73,
+          "fact_retention_pct": 99.3
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 62.67,
+          "readability_100": 63.8,
+          "fact_retention_pct": 98.6
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 34.15,
+          "readability_100": 34.15,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 36.28,
+          "readability_100": 36.28,
+          "fact_retention_pct": 97.9
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 3.0573,
+        "low_surp_ratio": 0.2475,
+        "spike_run_p90": 5.6478,
+        "surp_sawtooth": 4.6916,
+        "prose_glue_u": 0.0818,
+        "unbuf_content": 7.1683,
+        "multi_de_rate": 0.0342,
+        "pre_verb_hang": 8.9445,
+        "clauses_per_sent": 3.6254,
+        "sent_rhythm_cv": 0.4169,
+        "unglossed_rare": 0.4815,
+        "template_skel": 0.091,
+        "code_switch_err": 0.0773,
+        "affect_excess": 0.0009
+      }
+    },
+    {
+      "model_slug": "claude_sonnet_5_5",
+      "provider": "antigravity",
+      "model_id": "claude-sonnet-5-5",
+      "display_name": "Claude-Sonnet-5.5",
+      "family": "Claude",
+      "gen_order": 5,
+      "count": 16,
+      "status": "partial_16_of_80",
+      "dsb_score": 39.23,
+      "half40_symmetric_dsb": null,
+      "readability_100": 39.23,
+      "readersim_raw": -0.8966,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 25.0,
+      "win_vs_human_pct": 25.0,
+      "opening_win0": -0.4743,
+      "mean_chars": 1089.0,
+      "by_genre": {
+        "G0": {
+          "count": 4,
+          "dsb_score": 29.9,
+          "readability_100": 29.9,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 4,
+          "dsb_score": 52.28,
+          "readability_100": 52.28,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 4,
+          "dsb_score": 43.96,
+          "readability_100": 43.96,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 4,
+          "dsb_score": 30.77,
+          "readability_100": 30.77,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.8584,
+        "low_surp_ratio": 0.2661,
+        "spike_run_p90": 5.3719,
+        "surp_sawtooth": 4.4802,
+        "prose_glue_u": 0.0796,
+        "unbuf_content": 7.5074,
+        "multi_de_rate": 0.0215,
+        "pre_verb_hang": 8.9066,
+        "clauses_per_sent": 4.0786,
+        "sent_rhythm_cv": 0.3884,
+        "unglossed_rare": 0.3999,
+        "template_skel": 0.1187,
+        "code_switch_err": 0.0043,
+        "affect_excess": 0.0039
+      }
+    },
+    {
+      "model_slug": "gemini_2_5_flash_lite",
+      "provider": "openrouter",
+      "model_id": "google/gemini-2.5-flash-lite",
+      "display_name": "Gemini-2.5-Flash-Lite",
+      "family": "Gemini",
+      "gen_order": 1,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 37.39,
+      "half40_symmetric_dsb": 42.25,
+      "readability_100": 37.96,
+      "readersim_raw": -1.0295,
+      "fact_retention_pct": 97.7,
+      "fact_pass_85_pct": 90.0,
+      "non_loss_vs_human_pct": 22.5,
+      "win_vs_human_pct": 15.0,
+      "opening_win0": -0.5861,
+      "mean_chars": 1271.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 36.35,
+          "readability_100": 37.22,
+          "fact_retention_pct": 98.6
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 43.11,
+          "readability_100": 43.83,
+          "fact_retention_pct": 95.7
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 38.32,
+          "readability_100": 38.32,
+          "fact_retention_pct": 99.3
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 31.78,
+          "readability_100": 32.46,
+          "fact_retention_pct": 97.1
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.2011,
+        "low_surp_ratio": 0.3216,
+        "spike_run_p90": 4.4376,
+        "surp_sawtooth": 3.9122,
+        "prose_glue_u": 0.108,
+        "unbuf_content": 7.6205,
+        "multi_de_rate": 0.055,
+        "pre_verb_hang": 10.5776,
+        "clauses_per_sent": 3.491,
+        "sent_rhythm_cv": 0.3351,
+        "unglossed_rare": 0.5216,
+        "template_skel": 0.0754,
+        "code_switch_err": 0.0478,
+        "affect_excess": 0.0015
+      }
+    },
+    {
+      "model_slug": "gemini_3_1_flash_lite",
+      "provider": "openrouter",
+      "model_id": "google/gemini-3.1-flash-lite",
+      "display_name": "Gemini-3.1-Flash-Lite",
+      "family": "Gemini",
+      "gen_order": 2,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 34.41,
+      "half40_symmetric_dsb": 37.46,
+      "readability_100": 34.41,
+      "readersim_raw": -1.1666,
+      "fact_retention_pct": 99.6,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 16.2,
+      "win_vs_human_pct": 12.5,
+      "opening_win0": -0.9327,
+      "mean_chars": 923.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 36.93,
+          "readability_100": 36.93,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 41.27,
+          "readability_100": 41.27,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 32.06,
+          "readability_100": 32.06,
+          "fact_retention_pct": 99.3
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 27.39,
+          "readability_100": 27.39,
+          "fact_retention_pct": 99.3
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.6264,
+        "low_surp_ratio": 0.2741,
+        "spike_run_p90": 5.0464,
+        "surp_sawtooth": 4.3847,
+        "prose_glue_u": 0.1,
+        "unbuf_content": 7.969,
+        "multi_de_rate": 0.0601,
+        "pre_verb_hang": 10.3598,
+        "clauses_per_sent": 3.27,
+        "sent_rhythm_cv": 0.3052,
+        "unglossed_rare": 0.627,
+        "template_skel": 0.0044,
+        "code_switch_err": 0.0489,
+        "affect_excess": 0.0009
+      }
+    },
+    {
+      "model_slug": "gemini_3_5_flash_lite",
+      "provider": "penguin-go",
+      "model_id": "gemini-3.5-flash-lite",
+      "display_name": "Gemini-3.5-Flash-Lite",
+      "family": "Gemini",
+      "gen_order": 3,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 37.01,
+      "half40_symmetric_dsb": 43.0,
+      "readability_100": 37.49,
+      "readersim_raw": -1.0236,
+      "fact_retention_pct": 97.9,
+      "fact_pass_85_pct": 93.8,
+      "non_loss_vs_human_pct": 16.2,
+      "win_vs_human_pct": 7.5,
+      "opening_win0": -0.7348,
+      "mean_chars": 701.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 33.82,
+          "readability_100": 33.82,
+          "fact_retention_pct": 98.6
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 42.68,
+          "readability_100": 44.51,
+          "fact_retention_pct": 99.3
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 34.55,
+          "readability_100": 34.64,
+          "fact_retention_pct": 97.1
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 36.98,
+          "readability_100": 36.98,
+          "fact_retention_pct": 96.4
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.694,
+        "low_surp_ratio": 0.2762,
+        "spike_run_p90": 5.2107,
+        "surp_sawtooth": 4.5148,
+        "prose_glue_u": 0.1044,
+        "unbuf_content": 8.2116,
+        "multi_de_rate": 0.0854,
+        "pre_verb_hang": 11.3867,
+        "clauses_per_sent": 3.1774,
+        "sent_rhythm_cv": 0.2923,
+        "unglossed_rare": 0.8031,
+        "template_skel": 0.0016,
+        "code_switch_err": 0.047,
+        "affect_excess": 0.0002
+      }
+    },
+    {
+      "model_slug": "gemini_3_8_flash",
+      "provider": "penguin-go",
+      "model_id": "gemini-3.8-flash",
+      "display_name": "Gemini-3.8-Flash",
+      "family": "Gemini",
+      "gen_order": 4,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 36.02,
+      "half40_symmetric_dsb": 39.51,
+      "readability_100": 36.02,
+      "readersim_raw": -1.0719,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 20.0,
+      "win_vs_human_pct": 8.8,
+      "opening_win0": -0.6446,
+      "mean_chars": 927.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 31.67,
+          "readability_100": 31.67,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 49.71,
+          "readability_100": 49.71,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 29.46,
+          "readability_100": 29.46,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 33.23,
+          "readability_100": 33.23,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.9541,
+        "low_surp_ratio": 0.2596,
+        "spike_run_p90": 5.4868,
+        "surp_sawtooth": 4.745,
+        "prose_glue_u": 0.096,
+        "unbuf_content": 8.3403,
+        "multi_de_rate": 0.0599,
+        "pre_verb_hang": 11.1642,
+        "clauses_per_sent": 3.3267,
+        "sent_rhythm_cv": 0.3315,
+        "unglossed_rare": 0.7252,
+        "template_skel": 0.0393,
+        "code_switch_err": 0.0441,
+        "affect_excess": 0.0015
+      }
+    },
+    {
+      "model_slug": "gemini_4_hydrogen",
+      "provider": "penguin-go",
+      "model_id": "gemini-4-hydrogen",
+      "display_name": "Gemini-4-Hydrogen",
+      "family": "Gemini",
+      "gen_order": 5,
+      "count": 80,
+      "status": "complete_80",
+      "dsb_score": 43.29,
+      "half40_symmetric_dsb": 47.59,
+      "readability_100": 43.29,
+      "readersim_raw": -0.7,
+      "fact_retention_pct": 100.0,
+      "fact_pass_85_pct": 100.0,
+      "non_loss_vs_human_pct": 26.2,
+      "win_vs_human_pct": 15.0,
+      "opening_win0": -0.4577,
+      "mean_chars": 937.0,
+      "by_genre": {
+        "G0": {
+          "count": 20,
+          "dsb_score": 40.33,
+          "readability_100": 40.33,
+          "fact_retention_pct": 100.0
+        },
+        "G1": {
+          "count": 20,
+          "dsb_score": 54.58,
+          "readability_100": 54.58,
+          "fact_retention_pct": 100.0
+        },
+        "G2": {
+          "count": 20,
+          "dsb_score": 39.88,
+          "readability_100": 39.88,
+          "fact_retention_pct": 100.0
+        },
+        "G3": {
+          "count": 20,
+          "dsb_score": 38.36,
+          "readability_100": 38.36,
+          "fact_retention_pct": 100.0
+        }
+      },
+      "sensors_14d_mean": {
+        "bpc": 2.5262,
+        "low_surp_ratio": 0.2981,
+        "spike_run_p90": 4.7563,
+        "surp_sawtooth": 4.3002,
+        "prose_glue_u": 0.0946,
+        "unbuf_content": 7.9309,
+        "multi_de_rate": 0.0523,
+        "pre_verb_hang": 10.7519,
+        "clauses_per_sent": 3.2422,
+        "sent_rhythm_cv": 0.3434,
+        "unglossed_rare": 0.6657,
+        "template_skel": 0.0445,
+        "code_switch_err": 0.0421,
+        "affect_excess": 0.0017
+      }
+    }
+  ],
+  "haoai_gateway_authenticity_audit": {
+    "scope": "输出层异常筛查，不验证上游模型身份。跨型号传感器距离未按共同题目配平；不用于判定降级。",
+    "checked_models": [
+      {
+        "model_slug": "claude_haiku_4_5",
+        "display_name": "Claude-Haiku-4.5",
+        "n_docs": 9,
+        "mean_chars": 990.0,
+        "median_latency_sec": 16.68,
+        "sensor_l2_to_antigravity_claude55": 2.2958,
+        "bpc": 2.637,
+        "prose_glue_u": 0.0954,
+        "sent_rhythm_cv": 0.3456
+      },
+      {
+        "model_slug": "claude_opus_4_7",
+        "display_name": "Claude-Opus-4.7",
+        "n_docs": 7,
+        "mean_chars": 1019.0,
+        "median_latency_sec": 40.63,
+        "sensor_l2_to_antigravity_claude55": 0.9697,
+        "bpc": 2.6741,
+        "prose_glue_u": 0.0881,
+        "sent_rhythm_cv": 0.453
+      },
+      {
+        "model_slug": "claude_opus_4_8",
+        "display_name": "Claude-Opus-4.8",
+        "n_docs": 80,
+        "mean_chars": 991.0,
+        "median_latency_sec": 22.38,
+        "sensor_l2_to_antigravity_claude55": 0.886,
+        "bpc": 2.9759,
+        "prose_glue_u": 0.0824,
+        "sent_rhythm_cv": 0.4165
+      },
+      {
+        "model_slug": "claude_sonnet_5_0",
+        "display_name": "Claude-Sonnet-5.0",
+        "n_docs": 80,
+        "mean_chars": 920.0,
+        "median_latency_sec": 24.5,
+        "sensor_l2_to_antigravity_claude55": 0.7045,
+        "bpc": 3.0573,
+        "prose_glue_u": 0.0818,
+        "sent_rhythm_cv": 0.4169
+      }
+    ],
+    "pairwise_5gram_jaccard": {
+      "claude_haiku_4_5__vs__claude_opus_4_7": {
+        "shared_tasks": 7,
+        "mean_5gram_jaccard": 0.0353,
+        "max_5gram_jaccard": 0.0857
+      },
+      "claude_haiku_4_5__vs__claude_opus_4_8": {
+        "shared_tasks": 9,
+        "mean_5gram_jaccard": 0.0297,
+        "max_5gram_jaccard": 0.0695
+      },
+      "claude_haiku_4_5__vs__claude_sonnet_5_0": {
+        "shared_tasks": 9,
+        "mean_5gram_jaccard": 0.0281,
+        "max_5gram_jaccard": 0.0637
+      },
+      "claude_opus_4_7__vs__claude_opus_4_8": {
+        "shared_tasks": 7,
+        "mean_5gram_jaccard": 0.0843,
+        "max_5gram_jaccard": 0.2023
+      },
+      "claude_opus_4_7__vs__claude_sonnet_5_0": {
+        "shared_tasks": 7,
+        "mean_5gram_jaccard": 0.0582,
+        "max_5gram_jaccard": 0.1354
+      },
+      "claude_opus_4_8__vs__claude_sonnet_5_0": {
+        "shared_tasks": 80,
+        "mean_5gram_jaccard": 0.0563,
+        "max_5gram_jaccard": 0.3042
+      }
+    }
+  }
+}

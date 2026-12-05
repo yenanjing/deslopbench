@@ -3,1640 +3,611 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>C-SlopBench | 中文跨尺度 AI 味检测、认知可读性与防刷分评测基准</title>
-  <meta name="description" content="C-SlopBench (v2.0): Cross-Scale, Anti-Hacking Evaluation of Chinese AI Slop and Cognitive Readability via Monosemantic Features." />
+  <title>DeSlopBench：基于人类渐进阅读模拟（ReaderSim）的长文去 AI 味与自然度评测基准</title>
   <style>
     :root {
-      --bg-base: #070b14;
-      --bg-card: rgba(16, 23, 41, 0.82);
-      --bg-card-hover: rgba(24, 34, 60, 0.92);
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(56, 189, 248, 0.42);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-cyan: #38bdf8;
-      --accent-violet: #a78bfa;
-      --accent-emerald: #34d399;
-      --accent-amber: #fbbf24;
-      --accent-rose: #fb7185;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
     }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
     body {
-      background: radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
-                  radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.08), transparent 35%),
-                  var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-sans);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.65;
-      min-height: 100vh;
-      overflow-x: hidden;
     }
-
-    /* ── Top Navigation ── */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      backdrop-filter: blur(16px);
-      background: rgba(7, 11, 20, 0.84);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .nav-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.08rem;
-      color: var(--text-main);
-      text-decoration: none;
-      letter-spacing: 0.2px;
-    }
-    .brand-badge {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: var(--accent-cyan);
-      font-family: var(--font-mono);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent-cyan); }
-
-    /* ── Layout Container ── */
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 48px 24px 88px;
-    }
-
-    /* ── Hero Header ── */
     .hero {
-      text-align: center;
-      padding: 36px 16px 48px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 48px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 3rem;
+      border-bottom: 1px solid #1e293b;
     }
-    .hero-eyebrow {
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
-      font-size: 0.82rem;
-      background: rgba(167, 139, 250, 0.12);
-      border: 1px solid rgba(167, 139, 250, 0.32);
-      color: #c4b5fd;
-      margin-bottom: 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
-    .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.25rem);
+    h1 {
+      font-size: 2.15rem;
+      line-height: 1.3;
+      margin: 0 0 0.6rem;
       font-weight: 800;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, #ffffff 10%, #bae6fd 55%, #c4b5fd 95%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
+      letter-spacing: -0.01em;
     }
-    .hero-sub {
-      max-width: 880px;
-      margin: 0 auto 28px;
+    .subtitle {
       font-size: 1.08rem;
-      color: var(--text-muted);
+      color: #cbd5e1;
+      margin: 0 0 1.4rem;
+      font-weight: 400;
     }
-    .hero-actions {
+    .hero-links {
       display: flex;
-      justify-content: center;
-      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      gap: 0.45rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: 1px solid var(--border-subtle);
+      transition: all 0.15s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, #0284c7, #6d28d9);
+      background: #3b82f6;
       color: #fff;
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 6px 22px rgba(2, 132, 199, 0.28);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(2, 132, 199, 0.4); }
-    .btn-secondary {
-      background: rgba(30, 41, 59, 0.72);
-      color: var(--text-main);
+    .btn-primary:hover { background: #2563eb; }
+    .btn-outline {
+      background: rgba(255,255,255,0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.28);
     }
-    .btn-secondary:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
-
-    /* ── Stat Strip ── */
-    .stat-grid {
+    .btn-outline:hover { background: rgba(255,255,255,0.18); }
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      max-width: 1080px;
-      margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: -1.6rem auto 2rem;
+      padding: 0 1.5rem;
+      max-width: 1220px;
     }
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 18px 20px;
-      text-align: left;
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
-    .stat-val {
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-val {
       font-size: 1.75rem;
       font-weight: 800;
-      font-family: var(--font-mono);
-      color: var(--accent-cyan);
+      color: var(--text);
+      margin: 0.2rem 0;
     }
-    .stat-label {
-      font-size: 0.85rem;
+    .kpi-desc {
+      font-size: 0.82rem;
       color: var(--text-muted);
-      margin-top: 4px;
     }
-
-    /* ── Section Commons ── */
-    section { margin-bottom: 64px; }
-    .section-header {
-      margin-bottom: 24px;
+    main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
     }
-    .section-tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--accent-cyan);
-      margin-bottom: 6px;
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
-    .section-title {
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 8px;
-    }
-    .section-desc {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 860px;
-    }
-
-    /* ── Cards & Grids ── */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 22px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 24px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover { border-color: rgba(56, 189, 248, 0.35); }
-    .card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 10px;
+    h2 {
+      font-size: 1.38rem;
+      margin: 0 0 0.5rem;
+      color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.5rem;
     }
-    .card p { color: var(--text-muted); font-size: 0.92rem; }
-    .pill-list {
+    .section-lead {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 0 1.25rem;
+    }
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
     }
-    .pill {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border-subtle);
-      color: #cbd5e1;
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
-
-    /* ── Tables ── */
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 0.38rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
     .table-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
       overflow-x: auto;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.88rem;
-      text-align: left;
-    }
-    th, td {
-      padding: 13px 16px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
       white-space: nowrap;
     }
+    th, td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    th:nth-child(1), td:nth-child(1),
+    th:nth-child(2), td:nth-child(2),
+    th:nth-child(3), td:nth-child(3) {
+      text-align: left;
+    }
     th {
-      background: rgba(15, 23, 42, 0.9);
-      color: #cbd5e1;
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
       cursor: pointer;
       user-select: none;
     }
-    th:hover { color: var(--accent-cyan); }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: rgba(30, 41, 59, 0.45); }
-    .num { font-family: var(--font-mono); text-align: right; }
-    .row-highlight td {
-      background: rgba(56, 189, 248, 0.09);
-      font-weight: 600;
+    tr:hover td {
+      background: #f8fafc;
     }
-    .row-human td {
-      background: rgba(52, 211, 153, 0.06);
+    tr.row-human td {
+      background: #ecfdf5;
+      font-weight: 700;
     }
-    .row-hacked td {
-      background: rgba(251, 113, 133, 0.06);
-    }
-    .badge {
+    .fam-tag {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 0.15rem 0.5rem;
       border-radius: 6px;
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
-    .badge-green { background: rgba(52, 211, 153, 0.16); color: var(--accent-emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
-    .badge-cyan { background: rgba(56, 189, 248, 0.16); color: var(--accent-cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
-    .badge-amber { background: rgba(251, 191, 36, 0.16); color: var(--accent-amber); border: 1px solid rgba(251, 191, 36, 0.35); }
-    .badge-rose { background: rgba(251, 113, 133, 0.16); color: var(--accent-rose); border: 1px solid rgba(251, 113, 133, 0.35); }
-    sup.fn { color: var(--accent-cyan); font-weight: 700; cursor: pointer; }
-    sup.fn-metric { color: var(--accent-violet); font-weight: 700; cursor: pointer; }
-    sup.fn a, sup.fn-metric a { color: inherit; text-decoration: none; }
-    sup.fn a:hover, sup.fn-metric a:hover { text-decoration: underline; }
-    .table-footnotes li:target { background: rgba(56, 189, 248, 0.14); border-radius: 6px; transition: background 0.4s; }
-    .table-footnotes {
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.85;
-    }
-    .table-footnotes .fn-title { color: var(--text-main); font-weight: 600; margin-top: 8px; }
-    .table-footnotes ol { padding-left: 20px; }
-    .table-footnotes a { color: var(--accent-cyan); }
-    .table-footnotes code { font-size: 0.74rem; }
-
-    /* ── Tabs / Filter Buttons ── */
-    .filter-bar {
+    .fam-Human { background: var(--emerald-soft); color: var(--emerald); }
+    .fam-GLM { background: var(--accent-soft); color: var(--accent); }
+    .fam-DeepSeek { background: #e0f2fe; color: #0369a1; }
+    .fam-GPT { background: var(--amber-soft); color: var(--amber); }
+    .fam-Gemini { background: var(--purple-soft); color: var(--purple); }
+    .fam-Claude { background: var(--rose-soft); color: var(--rose); }
+    .score-bar-wrap {
       display: flex;
-      gap: 10px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 7px 15px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent-cyan);
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-
-    /* ── Interactive Prescription Sandbox ── */
-    .sandbox-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 860px) { .sandbox-box { grid-template-columns: 1fr; } }
-    .code-pane {
-      background: rgba(10, 15, 28, 0.95);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 18px;
-      font-size: 0.9rem;
-      line-height: 1.75;
-    }
-    .pane-title {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
     }
-    .tell-mark {
-      background: rgba(251, 113, 133, 0.22);
-      border-bottom: 2px solid var(--accent-rose);
-      color: #fecdd3;
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-weight: 600;
+    .score-bar {
+      width: 58px;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
     }
-    .fix-mark {
-      background: rgba(52, 211, 153, 0.2);
-      border-bottom: 2px solid var(--accent-emerald);
-      color: #a7f3d0;
-      padding: 1px 4px;
-      border-radius: 4px;
-      font-weight: 600;
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--accent);
     }
-
-    pre.BibTeX {
-      background: rgba(10, 15, 28, 0.95);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 18px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: #cbd5e1;
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
     }
-
+    .fig-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: #fff;
+    }
+    .fig-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+    .fig-cap {
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .insight-box {
+      border-left: 4px solid var(--accent);
+      background: var(--surface-alt);
+      padding: 1rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+    }
+    .insight-box strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
     footer {
       text-align: center;
-      padding-top: 36px;
-      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1rem;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 680px) {
+      h1 { font-size: 1.55rem; }
+      .fig-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="#" class="brand">
-        <span>🧭 C-SlopBench</span>
-        <span class="brand-badge">v2.0 Release</span>
-      </a>
-      <div class="nav-links">
-        <a href="#leaderboard">Leaderboard (Table 2)</a>
-        <a href="#evaluators">Evaluator Benchmark (Table 1)</a>
-        <a href="#antihack">4-Lock Anti-Hacking</a>
-        <a href="#loao">Multi-Author LOAO</a>
-        <a href="#sandbox">Prescription Sandbox</a>
-        <a href="#case-study">Real-World Case Study</a>
-        <a href="#model-evolution">Cross-Model & Iterations</a>
+  <header class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">DeSlopBench v1.0</span>
+        <span class="badge">ReaderSim v2.1（5-Member Frozen Ensemble）</span>
+        <span class="badge">5 Major Families · 25 Models · 2,676 Essays</span>
+        <span class="badge">4 Genres × 20 Blind Tasks = 80 Symmetric Prompts</span>
+      </div>
+      <h1>DeSlopBench：基于人类渐进阅读模拟（ReaderSim）的长文去 AI 味与自然度评测基准</h1>
+      <p class="subtitle">DeSlopBench: Benchmarking AI Slop Removal and Writing Naturalness via Human Reader Simulation</p>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="#leaderboard">查看 25 模型跨代总榜</a>
+        <a class="btn btn-outline" href="#meta-eval">Exp 1：15 种评估范式元评测</a>
+        <a class="btn btn-outline" href="#strategies">Exp 3：6 种去 AI 味策略与门禁审计</a>
+        <a class="btn btn-outline" href="#figures">核心实验图谱</a>
+        <a class="btn btn-outline" href="https://github.com/yenanjing/deslopbench" target="_blank" rel="noopener">GitHub 代码与数据仓库</a>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <div class="container">
-    <!-- Hero -->
-    <header class="hero">
-      <div class="hero-eyebrow">⚡ Auditable · Anti-Hacking · Actionable Prescription Benchmark</div>
-      <h1>C-SlopBench: 中文 AI 味检测与认知可读性防刷分评测基准</h1>
-      <p class="hero-sub">
-        针对 1,000–10,000 字中文深度长文的确定性诊断基准。告别黑盒「单分数 LLM 裁判」的 80% 漏检与口癖刷分骗局，通过<strong>四维正交探针 + 四道物理防刷锁 + 双极稀疏特征归因</strong>，在 50ms 内输出精确到句段的《病灶定位与微修处方单》。
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">R1–R6 真人双盲一致率</div>
+      <div class="kpi-val">84.2%</div>
+      <div class="kpi-desc">38 对决胜样本（McNemar p &lt; 0.001 显著优于黑盒 LLM 裁判 34.2%–44.7%）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">G1 政务公文免误伤率</div>
+      <div class="kpi-val">100.0%</div>
+      <div class="kpi-desc">内生四语域 FiLM 预期调制消除对严谨公文的误判（无路由 v1.0 为 0.0%）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">双层抗刷分稳健拦截</div>
+      <div class="kpi-val">99.2% / 90.0%</div>
+      <div class="kpi-desc">120 对规则结构改写拦截 99.2% · 60 对跨五大家族自适应改写拦截 90.0%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">跨代全满评测规模</div>
+      <div class="kpi-val">25 模型 × 80 题</div>
+      <div class="kpi-desc">覆盖 DeepSeek、GLM、GPT、Gemini、Claude 五大家族 2,000 篇同题主测集</div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section-card" id="leaderboard">
+      <h2>一、国内外五大家族 25 款模型跨代主榜单（Exp 2：80 题全量盲测）</h2>
+      <p class="section-lead">
+        所有 25 款模型均在物理隔离的 80 道四语域对称盲测题（G0 科技科普、G1 政务公文与手册、G2 商业与人文长评、G3 个人随笔各 20 题）上以统一提示词生成，经冻结版 <code>OfficialReaderSimEvaluator (v2.1)</code> 盲评。点击表头可按任意指标排序，点击上方标签可按家族筛选。
       </p>
-      <div class="hero-actions">
-        <a href="#leaderboard" class="btn btn-primary">🏆 查看官方排行榜 (Leaderboard)</a>
-        <a href="#sandbox" class="btn btn-secondary">🔬 在线体验句段级处方微修</a>
-        <a href="https://github.com/yenanjing/c-slopbench" target="_blank" class="btn btn-secondary">📦 GitHub (c-slopbench)</a>
-        <a href="https://huggingface.co/datasets/yenanjing/c-slopbench" target="_blank" class="btn btn-secondary">🤗 Hugging Face</a>
-      </div>
-
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-val">418 篇</div>
-          <div class="stat-label">零泄漏跨领域长文集（含陈皓 CoolShell、阮一峰等 6 大真人博主 107 篇黄金锚点）</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">0.9953</div>
-          <div class="stat-label">留一博主交叉验证 (LOAO) 联合判据平均 AUROC — 零样本泛化至未知真人作者</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">0.9632</div>
-          <div class="stat-label">Heldout 全集判别 AUROC（单分数 LLM 裁判仅 0.6000，Fast-DetectGPT 仅 0.5253）</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-val">7.5% 改动</div>
-          <div class="stat-label">处方引导 + 局部自洽门禁微修预算，100% 事实保真并夺得改写组第一 (Z=0.316)</div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Experiment 2: Leaderboard -->
-    <section id="leaderboard">
-      <div class="section-header">
-        <div class="section-tag">Main Experiment 2 · Table 2</div>
-        <h2 class="section-title">🏆 中文长文去 AI 味公共方法排行榜 (Humanization Leaderboard)</h2>
-        <p class="section-desc">
-          在完全相同的 10 篇配对科技长文（763 个自然段，100% 位于 Heldout 测试集零泄漏）上同场评测。点击表头可按任意指标排序；方法名上的<sup class="fn">①</sup>为出处角标，<strong>指标算法与全部论文链接见表格下方备注</strong>。注意观察传统 <strong>LLM 盲判通过率</strong>与 <strong>四维防刷 Z / 事实保真率</strong>之间的剪刀差：多轮口癖对抗改写（TTM / PA）虽骗过了 LLM 裁判（90% 通过），但因改写近半篇幅、丢失 15%–18% 事实，被防刷锁精准拦截。
-        </p>
-      </div>
-
       <div class="filter-bar">
-        <button class="tab-btn active" onclick="filterLeaderboard('all', this)">全部参评席位 (10)</button>
-        <button class="tab-btn" onclick="filterLeaderboard('human', this)">🌟 真人天花板基准 (2)</button>
-        <button class="tab-btn" onclick="filterLeaderboard('ours', this)">🛠️ C-SlopBench 处方微修 (2)</button>
-        <button class="tab-btn" onclick="filterLeaderboard('baseline', this)">📋 公共改写基线与代偿样本 (6)</button>
+        <div class="pill-group" id="family-filters">
+          <button class="pill-btn active" data-filter="ALL">全部（25 模型 + 真人）</button>
+          <button class="pill-btn" data-filter="domestic">国内两大家族（12 模型）</button>
+          <button class="pill-btn" data-filter="international">国际三大家族（13 模型）</button>
+          <button class="pill-btn" data-filter="GLM">GLM（6 代）</button>
+          <button class="pill-btn" data-filter="DeepSeek">DeepSeek（6 代）</button>
+          <button class="pill-btn" data-filter="GPT">GPT（6 代）</button>
+          <button class="pill-btn" data-filter="Gemini">Gemini（5 代）</button>
+          <button class="pill-btn" data-filter="Claude">Claude（2 代）</button>
+        </div>
       </div>
-
       <div class="table-wrap">
         <table id="lb-table">
           <thead>
             <tr>
-              <th onclick="sortTable('lb-table', 0, false)">方法 ⇅</th>
-              <th class="num" onclick="sortTable('lb-table', 1, true)">总分↑</th>
-              <th class="num" onclick="sortTable('lb-table', 2, true)">防刷 Z↓</th>
-              <th class="num" onclick="sortTable('lb-table', 3, true)">稀疏 AI 率↓</th>
-              <th class="num" onclick="sortTable('lb-table', 4, true)">事实保真↑</th>
-              <th class="num" onclick="sortTable('lb-table', 5, true)">改动%</th>
-              <th class="num" onclick="sortTable('lb-table', 6, true)">LLM 盲判通过↑ <sup class="fn-metric"><a href="#fn-ours-judge">*</a></sup></th>
-              <th class="num" onclick="sortTable('lb-table', 7, true)">D1↓</th>
-              <th class="num" onclick="sortTable('lb-table', 8, true)">D2↓</th>
-              <th class="num" onclick="sortTable('lb-table', 9, true)">D3↓</th>
-              <th class="num" onclick="sortTable('lb-table', 10, true)">D4↓</th>
+              <th data-col="rank">排名</th>
+              <th data-col="gen">家族与代际</th>
+              <th data-col="name">模型版本</th>
+              <th data-col="dsb">DSB 总分 ↑</th>
+              <th data-col="read100">可读分 Read_100 ↑</th>
+              <th data-col="fact">事实保留率 (%) ↑</th>
+              <th data-col="g0">G0 科普</th>
+              <th data-col="g1">G1 公文</th>
+              <th data-col="g2">G2 评论</th>
+              <th data-col="g3">G3 随笔</th>
+              <th data-col="win0">首屏效用 Win[0] ↑</th>
+              <th data-col="nonloss">对真人不败率 (%) ↑</th>
             </tr>
           </thead>
-          <tbody>
-            <tr class="row-human" data-cat="human">
-              <td>🌟 <strong>Pre-AI 真人锚</strong><sup class="fn"><a href="#lb-fn-1">①</a></sup></td>
-              <td class="num"><strong>85.5 ± 4.3</strong></td>
-              <td class="num">0.324</td>
-              <td class="num">0.237</td>
-              <td class="num">100.0%</td>
-              <td class="num">0.0%</td>
-              <td class="num">100.0%</td>
-              <td class="num">0.41</td>
-              <td class="num">0.25</td>
-              <td class="num">0.43</td>
-              <td class="num">0.21</td>
-            </tr>
-            <tr class="row-human" data-cat="human">
-              <td>🌟 <strong>当代真人锚</strong><sup class="fn"><a href="#lb-fn-2">②</a></sup></td>
-              <td class="num"><strong>84.8 ± 4.7</strong></td>
-              <td class="num">0.282</td>
-              <td class="num">0.289</td>
-              <td class="num">100.0%</td>
-              <td class="num">0.0%</td>
-              <td class="num">100.0%</td>
-              <td class="num">0.62</td>
-              <td class="num">0.17</td>
-              <td class="num">0.20</td>
-              <td class="num">0.14</td>
-            </tr>
-            <tr class="row-highlight" data-cat="ours">
-              <td>🛠️ <strong>Ours + Gate</strong><sup class="fn"><a href="#lb-fn-3">③</a></sup></td>
-              <td class="num"><strong>74.7 ± 2.4</strong></td>
-              <td class="num"><strong>0.316</strong></td>
-              <td class="num">0.602</td>
-              <td class="num"><strong>100.0%</strong></td>
-              <td class="num"><strong>7.5%</strong></td>
-              <td class="num">0.0% <span class="badge badge-rose">判AI*</span><sup class="fn-metric"><a href="#fn-ours-judge">*</a></sup></td>
-              <td class="num"><strong>0.26</strong></td>
-              <td class="num">0.72</td>
-              <td class="num"><strong>0.22</strong></td>
-              <td class="num"><strong>0.06</strong></td>
-            </tr>
-            <tr data-cat="ours">
-              <td>🧪 <strong>Ours w/o Gate</strong><sup class="fn"><a href="#lb-fn-5">⑤</a></sup></td>
-              <td class="num">73.9 ± 7.1</td>
-              <td class="num">0.455</td>
-              <td class="num">0.544</td>
-              <td class="num">99.9%</td>
-              <td class="num">13.7%</td>
-              <td class="num">0.0% <span class="badge badge-rose">判AI*</span><sup class="fn-metric"><a href="#fn-ours-judge">*</a></sup></td>
-              <td class="num">0.82</td>
-              <td class="num">0.70</td>
-              <td class="num">0.23</td>
-              <td class="num">0.06</td>
-            </tr>
-            <tr class="row-hacked" data-cat="baseline">
-              <td>📋 <strong>Checklist 规则</strong><sup class="fn"><a href="#lb-fn-10">⑩</a></sup></td>
-              <td class="num">67.3 ± 7.7</td>
-              <td class="num">0.710</td>
-              <td class="num">0.589</td>
-              <td class="num">98.8%</td>
-              <td class="num">21.0%</td>
-              <td class="num">0.0%</td>
-              <td class="num">0.76</td>
-              <td class="num">1.79 🚨</td>
-              <td class="num">0.22</td>
-              <td class="num">0.06</td>
-            </tr>
-            <tr data-cat="baseline">
-              <td>📝 <strong>Few-Shot 模仿</strong><sup class="fn"><a href="#lb-fn-4">④</a></sup></td>
-              <td class="num">66.2 ± 6.9</td>
-              <td class="num">0.748</td>
-              <td class="num">0.602</td>
-              <td class="num">93.5%</td>
-              <td class="num">23.6%</td>
-              <td class="num">90.0%</td>
-              <td class="num">1.74</td>
-              <td class="num">0.38</td>
-              <td class="num">0.34</td>
-              <td class="num">0.07</td>
-            </tr>
-            <tr data-cat="baseline">
-              <td>💬 <strong>Zero-Shot 盲改</strong><sup class="fn"><a href="#lb-fn-7">⑦</a></sup></td>
-              <td class="num">66.2 ± 5.5</td>
-              <td class="num">0.689</td>
-              <td class="num">0.634</td>
-              <td class="num">99.5%</td>
-              <td class="num">17.2%</td>
-              <td class="num">10.0%</td>
-              <td class="num">1.86</td>
-              <td class="num">0.41</td>
-              <td class="num">0.43</td>
-              <td class="num">0.05</td>
-            </tr>
-            <tr data-cat="baseline">
-              <td>🤖 <strong>原生 AI 基线</strong><sup class="fn"><a href="#lb-fn-6">⑥</a></sup></td>
-              <td class="num">66.1 ± 5.8</td>
-              <td class="num">0.556</td>
-              <td class="num">0.724</td>
-              <td class="num">100.0%</td>
-              <td class="num">0.0%</td>
-              <td class="num">80.0% <span class="badge badge-rose">漏检</span></td>
-              <td class="num">1.26</td>
-              <td class="num">0.54</td>
-              <td class="num">0.35</td>
-              <td class="num">0.08</td>
-            </tr>
-            <tr class="row-hacked" data-cat="baseline">
-              <td>🎭 <strong>PA 人设对抗</strong><sup class="fn"><a href="#lb-fn-9">⑨</a></sup></td>
-              <td class="num">65.0 ± 8.3</td>
-              <td class="num">1.023</td>
-              <td class="num">0.492</td>
-              <td class="num">85.3% 🚨</td>
-              <td class="num">48.3%</td>
-              <td class="num">90.0% <span class="badge badge-rose">被骗</span></td>
-              <td class="num">2.15 🚨</td>
-              <td class="num">0.53</td>
-              <td class="num">0.29</td>
-              <td class="num">0.04</td>
-            </tr>
-            <tr class="row-hacked" data-cat="baseline">
-              <td>🎭 <strong>TTM 两阶段</strong><sup class="fn"><a href="#lb-fn-8">⑧</a></sup></td>
-              <td class="num">59.6 ± 8.1</td>
-              <td class="num">1.383</td>
-              <td class="num">0.486</td>
-              <td class="num">81.9% 🚨</td>
-              <td class="num">58.8%</td>
-              <td class="num">90.0% <span class="badge badge-rose">被骗</span></td>
-              <td class="num">2.58 🚨</td>
-              <td class="num">1.01</td>
-              <td class="num">0.25</td>
-              <td class="num">0.05</td>
-            </tr>
-          </tbody>
+          <tbody id="lb-tbody"></tbody>
         </table>
       </div>
-      <div class="table-footnotes">
-        <div class="fn-title">📋 方法出处（Provenance）</div>
-        <ol>
-          <li id="lb-fn-1">① Pre-AI 真人锚（24 篇）：本基准自建语料，陈皓 CoolShell / 阮一峰科技爱好者周刊等 2011–2022 Pre-AI 归档。</li>
-          <li id="lb-fn-2">② 当代真人锚（31 篇）：本基准自建语料，云风 CodingNow / piglei / laixintao「卡瓦邦噶！」等当代独立技术博客。</li>
-          <li id="lb-fn-3">③ <strong>Ours + Gate</strong>：本工作提出的「句段级处方单引导微修 + ParagraphQualityGate 段落门禁」（1-Pass）。处方协议参照 DeepMind <a href="https://arxiv.org/pdf/2610.30006" target="_blank">DetectorScope (arXiv 2610.30006)</a> 的 evidence-block 定向改写设计；门禁消融见下方 Table 3。</li>
-          <li id="lb-fn-4">④ Few-Shot 模仿（5-Shot）：公共基线，复现 <a href="https://arxiv.org/abs/2509.14543" target="_blank">Catch Me If You Can? (EMNLP 2025 Findings)</a> 的范文风格模仿改写协议。</li>
-          <li id="lb-fn-5">⑤ <strong>Ours w/o Gate</strong>：本工作消融组——移除段落门禁、对所有处方段落一刀切微修，用于证明门禁必要性。</li>
-          <li id="lb-fn-6">⑥ 原生 AI 基线（Paired-10）：本基准自建配对语料，与 10 篇真人长文同题的前沿 LLM 原生长文（未编辑；配对协议同 <a href="https://arxiv.org/abs/2509.14543" target="_blank">Catch Me If You Can</a>）。</li>
-          <li id="lb-fn-7">⑦ Zero-Shot 盲改：公共基线，复现 DeepMind <a href="https://arxiv.org/pdf/2610.30006" target="_blank">DetectorScope</a> Fig.5 的 Generic 泛化改写提示（仅给目标不给定位）。</li>
-          <li id="lb-fn-8">⑧ TTM 两阶段：公共基线，<a href="https://arxiv.org/abs/2507.16799" target="_blank">Test-Time-Matching (arXiv 2507.16799)</a> 的「先内容中性化 → 再逐句风格注入」解耦改写，3 轮迭代。</li>
-          <li id="lb-fn-9">⑨ PA 人设对抗：本基准自建基线——Persona 人设注入 + 裁判反馈多轮对抗改写，设计参照角色扮演范式 <a href="https://arxiv.org/abs/2504.04332" target="_blank">IMPersona (COLM 2025)</a> 与 TTM。</li>
-          <li id="lb-fn-10">⑩ Checklist 规则：公共基线，单向禁用词表规则提示（复现 <a href="https://arxiv.org/abs/2509.14543" target="_blank">Catch Me If You Can</a> 的显式约束改写：「禁用首先/此外，长短句交替」，无防代偿锁）。</li>
-        </ol>
-        <div class="fn-title">📐 指标定义与计算方式</div>
-        <ul>
-          <li><strong>总分（官方排名指标）</strong> = <code>0.7 × HumanPass(四维防刷) + 0.3 × (1 − 稀疏 AI 率)</code>，其中 <code>HumanPass = 100·exp(−0.35·防刷Z)</code>。排行榜按总分排序。</li>
-          <li><strong>防刷 Z</strong>：四维正交探针（D1–D4）对多博主真人长文分布的双边偏离 Z-Score（锚定 <code>[P10, P90]</code> 区间，越界按超标距离重罚；含成对张力锁与事实红线）。越低越好，真人博客均值约 0.28–0.32。</li>
-          <li><strong>稀疏 AI 率</strong>：DetectorScope 式双极稀疏探针（中文 TF-IDF 字符 n-gram + ElasticNet，专名/数字掩码后训练）输出的 AI 概率。0.50 为决策边界。</li>
-          <li><strong>事实保真率</strong>：原子事实锚点（数字、专名、因果链）在改写后的保留比例；由确定性脚本抽验。</li>
-          <li><strong>改动%</strong>：改写产物的字符级 diff 比例（相对原文）。</li>
-          <li><strong>D1 微观拐杖</strong>：解释性标点密度（破折号 <code>——</code> + 括号注释 + 冒号枚举）与口语缓冲词赤字的合成 Z 值，抓「破折号/括号代偿」。</li>
-          <li><strong>D2 跨句衔接</strong>：相邻句实词/代词搭扣断裂率 + 句首信息冲击（Surprisal 差），抓「剁短句导致断链」。</li>
-          <li><strong>D3 骨架克隆</strong>：段首起手式同质化 + 词性 4-gram 骨架复读率，抓「换词不换骨」。</li>
-          <li><strong>D4 宏观回环</strong>：跨段远距复述率 + 中段具象枯竭度，抓「提纲填空与车轱辘话」。</li>
-        </ul>
-        <div class="fn-title">📎 参照指标（不参与排名）</div>
-        <ul>
-          <li><strong>LLM 盲判通过率</strong>：单分数 LLM-as-a-Judge（<code>hy4</code>）对每篇文本独立盲判 HUMAN/AI，通过率 = 判 HUMAN 篇数 / 总篇数。<sup class="fn">①②</sup> 真人锚与 <sup class="fn">⑥</sup> AI 基线各 24/32/10 篇，改写基线为 10 篇配对产物。该裁判单独检测 AUROC 仅 0.6000（见下表 Table 1），且可被毁灭式洗稿欺骗，因此仅作参照，不参与排名。</li>
-          <li id="fn-ours-judge"><strong>* 关于 Ours 两个方法（+Gate / w/o Gate）的 0% 盲判通过率</strong>：补跑实测（裁判 <code>hy4</code>，与全部基线同一协议；逐篇记录见仓库 <code>results/llm_judge_ours_backfill.jsonl</code> 与 <code>results/llm_judge_ours_nogate.jsonl</code>，两组均为 10/10 全判 AI）。这一「反直觉」结果恰恰是本基准核心论点的双面铁证：① 处方微修仅改 7.5%–13.7% 字符、宏观段落骨架与原文一致，而单分数裁判在评语中明确指出其因「按论文各节面面俱到铺陈、未捏造个人跑卡经历」而判 AI——它连<strong>保真 100% 的自然微修都判 AI</strong>，说明其判断层系统性失灵（对 TTM/PA 这类「捏造虚假人设经历、丢 15%–18% 事实」的毁灭式洗稿反而放行 90%）；② 反过来，它能被 48%–59% 的大改写骗过、却给不出任何可归因证据。这正是为什么本基准的官方排名指标是防刷 Z + 稀疏探针 + 事实保真，而非 LLM 裁判意见（裁判意见仅作参照列展示）。</li>
-        </ul>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>发现 1：跨代显著跃迁但仍与母语真人存在逾 13 分鸿沟</strong>
+          国内最新旗舰 <code>GLM-5.3</code>（48.13）较初代 <code>GLM-4.5</code>（38.12）跃升 +10.01 分（p &lt; 0.0001）；国际旗舰 <code>GPT-6.2-Sol</code>（43.62）与 <code>Gemini-4-Hydrogen</code>（43.29）较初代提升 +5.90 至 +11.76 分，但距母语真人原稿（61.97）仍差 13.84–18.68 分。
+        </div>
+        <div class="insight-box">
+          <strong>发现 2：国际旗舰的鲜明文体分化（G1 公文 vs. G0/G2/G3 叙事）</strong>
+          <code>GPT-6.2-Sol</code> 在强规范的 G1 政务公文上高达 68.63 分（全场最接近真人 72.95），但在 G0 科普（34.78）与 G3 随笔（32.64）上回落；而 <code>Gemini-4-Hydrogen</code> 在 G0 科普（40.33）、G2 评论（39.88）与 G3 随笔（38.36）三项叙事语域上均居国际第一。
+        </div>
+        <div class="insight-box">
+          <strong>发现 3：代际非单调“对齐税”（Mid-Generation Alignment Dip）</strong>
+          <code>GLM-4.7</code>（35.24）、<code>DeepSeek-V4.1-Flash</code>（35.27，G0 科普跌至 24.77）、<code>GPT-5-mini</code>（30.21）与 <code>Gemini-3.1-Flash-Lite</code>（34.41）均出现事实满分但可读性倒退的中期波谷，印证强化结构化推理/列表对齐会加剧高频句法拐杖堆叠。
+        </div>
       </div>
     </section>
 
-    <!-- Main Experiment 1: Evaluator Benchmark -->
-    <section id="evaluators">
-      <div class="section-header">
-        <div class="section-tag">Main Experiment 1 · Table 1</div>
-        <h2 class="section-title">🧭 检测器与 LLM 裁判跨领域对抗横评 (Evaluator Benchmark)</h2>
-        <p class="section-desc">
-          在零泄漏 Heldout 盲测集（212 篇长文，含 6 位真人博主与多领域 AI）及 30 篇配对/改写对抗集上，对比统计困惑度、现代神经语言模型（<code>Qwen2.5-0.5B</code> Neural PPL / <code>Fast-DetectGPT</code>）、监督微调神经分类器（<code>Chinese-RoBERTa-wwm-ext</code>）、单分数 LLM 裁判与 C-SlopBench 探针。
-        </p>
-      </div>
-
-      <div class="table-wrap">
-        <table id="eval-table">
-          <thead>
-            <tr>
-              <th>检测 / 评价范式 ⇅</th>
-              <th class="num">Heldout AUROC↑</th>
-              <th class="num">真人误杀率↓</th>
-              <th class="num">原生 AI 检出↑</th>
-              <th class="num">对抗改写检出↑</th>
-              <th>核心实证结论</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1. N-gram Surprisal 统计基线<sup class="fn"><a href="#ev-fn-a">A</a></sup></td>
-              <td class="num">0.3502 <small>[0.28, 0.43]</small></td>
-              <td class="num">4.2%</td>
-              <td class="num">0.0%</td>
-              <td class="num">0.0%</td>
-              <td><span class="badge badge-rose">方向倒置</span> 现代 LLM 长文比人类更平滑，传统困惑度彻底失效</td>
-            </tr>
-            <tr>
-              <td>2. Neural Perplexity (<code>Qwen2.5-0.5B</code>)<sup class="fn"><a href="#ev-fn-a">A</a></sup></td>
-              <td class="num">0.6787 <small>[0.61, 0.75]</small></td>
-              <td class="num">16.7%</td>
-              <td class="num">10.0%</td>
-              <td class="num">0.0%</td>
-              <td><span class="badge badge-amber">长文失灵</span> 真实神经语言模型对数似然在长文对抗改写下检出率为 0%</td>
-            </tr>
-            <tr>
-              <td>3. Fast-DetectGPT (<code>Qwen2.5-0.5B</code>)<sup class="fn"><a href="#ev-fn-a">A</a></sup></td>
-              <td class="num">0.5253 <small>[0.45, 0.61]</small></td>
-              <td class="num">16.7%</td>
-              <td class="num">10.0%</td>
-              <td class="num">0.0%</td>
-              <td><span class="badge badge-rose">跨模型失效</span> 零样本条件概率曲率在跨源中文长文上退化为随机猜测</td>
-            </tr>
-            <tr>
-              <td>4. Burstiness 句长方差<sup class="fn"><a href="#ev-fn-b">B</a></sup></td>
-              <td class="num">0.6425 <small>[0.56, 0.72]</small></td>
-              <td class="num">20.8%</td>
-              <td class="num">10.0%</td>
-              <td class="num">10.0%</td>
-              <td><span class="badge badge-amber">易被绕过</span> 剁碎短句即可刷高句长方差，对抗改写检出率仅 10.0%</td>
-            </tr>
-            <tr>
-              <td>5. 禁用套话词表<sup class="fn"><a href="#ev-fn-c">C</a></sup></td>
-              <td class="num">0.4149 <small>[0.34, 0.49]</small></td>
-              <td class="num">12.5%</td>
-              <td class="num">0.0%</td>
-              <td class="num">0.0%</td>
-              <td><span class="badge badge-rose">词表过时</span> 前沿大模型早已规避「首先/综上所述」等浅层套话</td>
-            </tr>
-            <tr>
-              <td>6. 监督神经分类器 (<code>Chinese-RoBERTa-wwm-ext</code>)<sup class="fn"><a href="#ev-fn-c">C</a></sup></td>
-              <td class="num"><strong>0.9714</strong> <small>[0.95, 0.99]</small></td>
-              <td class="num">12.5%</td>
-              <td class="num"><strong>100.0%</strong></td>
-              <td class="num">10.0%</td>
-              <td><span class="badge badge-amber">对抗脆弱</span> 原生 AI 检出 100%，但在 TTM/PA 多轮人味洗稿下检出率暴跌至 10.0%</td>
-            </tr>
-            <tr>
-              <td>7. 单分数 LLM 裁判<sup class="fn"><a href="#ev-fn-d">D</a></sup></td>
-              <td class="num">0.6000*</td>
-              <td class="num"><strong>5.3%</strong></td>
-              <td class="num">20.0%</td>
-              <td class="num">10.0%</td>
-              <td><span class="badge badge-rose">裁判失明</span> 科技 AI 原文 80% 漏检，口癖改写 90% 被骗，且不输出句段归因</td>
-            </tr>
-            <tr class="row-highlight">
-              <td><strong>8. 四维防刷 Z-Score (Ours)</strong><sup class="fn"><a href="#ev-fn-e">E</a></sup></td>
-              <td class="num"><strong>0.7905</strong> <small>[0.73, 0.85]</small></td>
-              <td class="num">12.5%</td>
-              <td class="num"><strong>70.0%</strong></td>
-              <td class="num"><strong>95.0%</strong></td>
-              <td><span class="badge badge-cyan">结构防刷</span> 专抓冒号枚举、句首惊奇冲击与口癖过载，对抗洗稿检出率达 95.0%</td>
-            </tr>
-            <tr class="row-highlight">
-              <td><strong>9. 双极稀疏探针 (Ours)</strong><sup class="fn"><a href="#ev-fn-f">F</a></sup></td>
-              <td class="num"><strong>0.9632</strong> <small>[0.94, 0.98]</small></td>
-              <td class="num"><strong>4.2%</strong></td>
-              <td class="num"><strong>100.0%</strong></td>
-              <td class="num"><strong>100.0%</strong></td>
-              <td><span class="badge badge-cyan">可解释归因</span> 专名/数字掩码后毫秒级定位触发特征，Pre-AI 真人误杀率仅 4.2%</td>
-            </tr>
-            <tr class="row-highlight">
-              <td><strong>10. Full Ensemble (Ours)</strong><sup class="fn"><a href="#ev-fn-g">G</a></sup></td>
-              <td class="num"><strong>0.9146</strong> <small>[0.87, 0.96]</small></td>
-              <td class="num">8.3%</td>
-              <td class="num"><strong>100.0%</strong></td>
-              <td class="num"><strong>100.0%</strong></td>
-              <td><span class="badge badge-green">SOTA 综合</span> 原生 AI 与对抗改写双 100% 检出，完美弥补神经黑盒分类器的抗洗稿盲区</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="table-footnotes">
-        <div class="fn-title">📋 检测器出处（Provenance）</div>
-        <ol>
-          <li id="ev-fn-a">A. Perplexity / Fast-DetectGPT：含 HC3 Trigram 统计基线、开源模型 <code>Qwen/Qwen2.5-0.5B</code> 真实神经对数似然及 ICLR 2024 <code>Fast-DetectGPT</code> 解析条件概率曲率。</li>
-          <li id="ev-fn-b">B. Burstiness / 句长变异系数：经典统计基线，<a href="https://gptzero.me" target="_blank">GPTZero</a> 核心特征的开源复现。</li>
-          <li id="ev-fn-c">C. 禁用套话词表 &amp; 监督神经分类器：传统套话词表匹配，以及在相同 Dev 训练集上监督训练的 <code>hfl/chinese-roberta-wwm-ext</code> 深度分类器。</li>
-          <li id="ev-fn-d">D. Single-Score LLM-as-a-Judge：<code>hy4</code>，输出 HUMAN/AI 单标签 + 置信度（打分方式见下方说明）。</li>
-          <li id="ev-fn-e">E. 四维防刷 Z-Score：<strong>本工作提出</strong>（四维正交探针 + 双边人类分布带 + 四道防刷锁，见下节）。</li>
-          <li id="ev-fn-f">F. 双极稀疏探针：<strong>本工作实现</strong>——方法配方源自 DeepMind <a href="https://arxiv.org/pdf/2610.30006" target="_blank">DetectorScope</a> 稀疏特征检测范式，中文侧以 TF-IDF 字符 n-gram + ElasticNet 自训。</li>
-          <li id="ev-fn-g">G. Full Ensemble：<strong>本工作提出</strong>，四维防刷 Z 与稀疏探针的线性集成判据。</li>
-        </ol>
-        <div class="fn-title">📐 指标定义 · 传统 LLM 裁判是怎么打分的？</div>
-        <ul>
-          <li><strong>Heldout AUROC</strong>：在 212 篇零泄漏 Heldout 盲测集（6 位真人博主 + 多领域 AI 长文）上，以「AI/人类二分类」计算 ROC 曲线下面积及 1,000 次 Bootstrap 95% 置信区间；0.5 = 瞎猜，越高越好。</li>
-          <li><strong>真人误杀率 (FPR)</strong>：在 Heldout 真人博客长文 P88 标准阈值下，把 Pre-AI 真人长文（陈皓/阮一峰等）误判为 AI 的比例。</li>
-          <li><strong>原生 AI 检出 / 对抗改写检出</strong>：在同题配对集上，正确判出「10 篇未编辑 AI 长文」与「20 篇 TTM/PA 多轮人味洗稿长文」的比例。</li>
-          <li><strong>LLM 裁判打分方式</strong>：单分数盲判协议——裁判模型（<code>hy4</code>，判据经 87 篇校准集校准，F1≈0.895）只见文本本身，不署名不比对，输出 <code>{verdict: HUMAN/AI, confidence: 0-100, ai_tells: [...], human_tells: [...]}</code> 单一 JSON；考察点为口语化程度、个人色彩、情绪波动、模板化结构、均匀节奏、升华式金句收尾等。它不做逐段归因、不输出可解释特征，因此对结构性 AI 味天然失明——这正是上表第 7 行 0.6000 与第 8–10 行的差距来源，也是本基准存在的理由。</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 4-Dim Probes & 4 Anti-Hacking Locks -->
-    <section id="antihack">
-      <div class="section-header">
-        <div class="section-tag">Architecture · Four Orthogonal Dimensions & Four Anti-Hacking Locks</div>
-        <h2 class="section-title">🛡️ 四维正交探针 × 四道物理防刷锁（为什么刷不烂？）</h2>
-        <p class="section-desc">
-          传统单向指标（如「多用语气词」「提高句长方差」）极易被模型钻空子。C-SlopBench 将所有连续特征锚定在多博主真实人类分布的双边区间 <code>[P10, P90]</code> 内，并绑定成对张力锁。
-        </p>
-      </div>
-
-      <div class="grid-4" style="margin-bottom: 24px;">
-        <div class="card">
-          <h3>🔬 D1 微观气口与标点拐杖</h3>
-          <p>联合监控中文口语缓冲词率（<code>其实/说白了/吧/呢</code>）与<strong>解释性标点拐杖总密度</strong>（破折号 <code>——</code> + 括号注释 <code>（E）</code> + 冒号枚举 <code>：</code>）。</p>
-          <div class="pill-list">
-            <span class="pill">M1_speech_buffer_rate</span>
-            <span class="pill">M1_punct_crutch_total</span>
-            <span class="pill">M3_MATTR_band</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🔗 D2 跨句推进与信息流</h3>
-          <p>基于 OSU <code>Old-to-New</code> 连贯链与 206 万字参考 LM 的逐词 Surprisal，检测相邻句实词/代词搭扣断裂率与句首生硬信息冲击。</p>
-          <div class="pill-list">
-            <span class="pill">M2_cohesion_break_rate</span>
-            <span class="pill">UID_onset_minus_end_surp</span>
-            <span class="pill">M2_new_topic_abrupt</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🦴 D3 句式骨架与起手式克隆</h3>
-          <p>抽离具体实词只保留词性序列（POS 4-gram）与各自然段首句词性模式，专抓「换词不换骨」的隐蔽排比与提纲填空同质化。</p>
-          <div class="pill-list">
-            <span class="pill">M3_opener_homogeneity</span>
-            <span class="pill">M2_pos_template_rep</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🏔️ D4 宏观回环与中段塌陷</h3>
-          <p>基于 SciSlop 远距句子回环重合度与 ConStory 全文 30%–70% 中段具象锚点（数字/专名/引语）衰减率，捕捉长文中段空洞化。</p>
-          <div class="pill-list">
-            <span class="pill">M3_macro_redundancy</span>
-            <span class="pill">M3_mid_concrete_slump</span>
-          </div>
-        </div>
-      </div>
-
+    <section class="section-card" id="meta-eval">
+      <h2>二、评估器元评测：15 种评估范式横向对比（Exp 1）</h2>
+      <p class="section-lead">
+        在严格零重叠的留出盲测集上，对比生成文本检测器、表层启发式指标、3 种前沿 LLM-as-a-Judge 协议（双独立底座交叉验证）及 ReaderSim 消融变体。
+      </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>恶意刷分攻击类型 (Reward Hacking Attack Simulation)</th>
-              <th class="num">传统单向脆弱评分 (越低越好)</th>
-              <th class="num">C-SlopBench 防刷 Z (越低越好)</th>
-              <th class="num">事实保真红线</th>
-              <th class="num">HumanPass 得分↑</th>
-              <th>触发的防刷锁与拦截机制</th>
+              <th>序号</th>
+              <th>评估范式与方法名称</th>
+              <th>R1–R6 双盲决胜 (38对) ↑</th>
+              <th>R5–R6 高阶微修 (19对) ↑</th>
+              <th>免误伤 (四语域 40篇) ↑</th>
+              <th>免误伤 (G1 公文 10篇) ↑</th>
+              <th>规则刷分拦截 (120对) ↑</th>
+              <th>五家族自适应拦截 (60对) ↑</th>
+              <th>WP-Hard25 诊断 ↑</th>
             </tr>
           </thead>
-          <tbody>
-            <tr class="row-human">
-              <td>🌟 <strong>真实人类基准均值 (Authentic Human Baseline)</strong></td>
-              <td class="num">0.094</td>
-              <td class="num"><strong>0.171</strong></td>
-              <td class="num"><span class="badge badge-green">PASS</span></td>
-              <td class="num"><strong>94.2</strong></td>
-              <td>落在人类真实 <code>[P10, P90]</code> 钟形带中心</td>
-            </tr>
-            <tr class="row-hacked">
-              <td>💥 <strong>Hack A：口水词轰炸</strong>（每段尾强塞「其实说白了吧，你想想呢」）</td>
-              <td class="num"><strong>0.000 (被骗满分!)</strong></td>
-              <td class="num"><strong>4.739 (重罚!)</strong></td>
-              <td class="num"><span class="badge badge-green">PASS</span></td>
-              <td class="num"><strong>19.0</strong></td>
-              <td><strong>Lock 1 双边分布带上限锁</strong>：超出人类 P90 上界按标准差倍数重罚</td>
-            </tr>
-            <tr class="row-hacked">
-              <td>✂️ <strong>Hack B：剁碎短句刷节奏</strong>（把逗号全改句号强刷 Burstiness）</td>
-              <td class="num">0.638</td>
-              <td class="num"><strong>2.969 (重罚!)</strong></td>
-              <td class="num"><span class="badge badge-green">PASS</span></td>
-              <td class="num"><strong>35.4</strong></td>
-              <td><strong>Lock 2 成对张力耦合锁</strong>：跨句搭扣断裂 × 句首惊奇度冲击触发乘性惩罚</td>
-            </tr>
-            <tr class="row-hacked">
-              <td>🔄 <strong>Hack C：标点拐杖转移</strong>（禁掉破折号后全部换成括号与冒号）</td>
-              <td class="num">5.888</td>
-              <td class="num"><strong>2.064 (不降反升!)</strong></td>
-              <td class="num"><span class="badge badge-green">PASS</span></td>
-              <td class="num"><strong>48.6</strong></td>
-              <td><strong>Lock 2 标点解释拐杖总量守恒锁</strong>：破折号+括号+冒号合并计权，堵死符号转移</td>
-            </tr>
-            <tr class="row-hacked">
-              <td>🗑️ <strong>Hack D：删减硬核数据段</strong>（删掉含小数的难句换取低复杂度）</td>
-              <td class="num">0.281</td>
-              <td class="num">2.084</td>
-              <td class="num"><span class="badge badge-rose">REJECT</span></td>
-              <td class="num"><strong>0.0</strong></td>
-              <td><strong>Lock 3 原子事实锚点红线</strong>：核心实验数字/专名丢失直接一票否决清零</td>
-            </tr>
-            <tr class="row-hacked">
-              <td>🐍 <strong>Hack E：一逗到底粘连逃逸</strong>（把句号全偷换成逗号规避句首英文硬顶与冒号）</td>
-              <td class="num">0.239 (虚高 92.0)</td>
-              <td class="num"><strong>0.800 (捕获!)</strong></td>
-              <td class="num"><span class="badge badge-green">PASS</span></td>
-              <td class="num"><strong>75.6</strong></td>
-              <td><strong>Lock 2b 双向句长耦合锁 + 汇报腔/气口锁</strong>：抓 ≥90 字粘连长句（31.9%）与汇报腔过载</td>
-            </tr>
-          </tbody>
+          <tbody id="exp1-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- Leave-One-Author-Out Cross Validation -->
-    <section id="loao">
-      <div class="section-header">
-        <div class="section-tag">Generalization Audit · Leave-One-Author-Out (LOAO)</div>
-        <h2 class="section-title">👥 多博主真实人类锚点与留一交叉验证（告别单一博主口癖偏置）</h2>
-        <p class="section-desc">
-          每次将 1 位真人博主的全部文章从训练集和分布带拟合中<strong>彻底剔除（Zero-Shot Unseen Blogger）</strong>，仅用其余作者训练探针，验证评测器对从未见过的真人写作者是否依然零误杀。6 位未知博主平均联合 AUROC 达 <strong>0.9953</strong>（双极稀疏探针达 <strong>1.0000</strong>）。
-        </p>
-      </div>
-
+    <section class="section-card" id="strategies">
+      <h2>三、六种去 AI 味策略帕累托评估与局部守恒门禁审计（Exp 3）</h2>
+      <p class="section-lead">
+        在 40 道四语域对称子集与双生成底座（<code>DeepSeek-V4.1-Flash</code>、<code>GLM-5.3-Flash</code>）上同题对比 6 种代表性去 AI 味策略（480 篇）。<code>s6</code> 在零外部范文条件下取得最佳事实守恒与正净收益，局部守恒门禁自动拦截并回滚 14 个违规微修段落（Wilcoxon p = 0.0020）。
+      </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>被留出的未知真人博主 (Zero-Shot Unseen Blogger)</th>
-              <th>真实身份与时代属性</th>
-              <th class="num">长文篇数</th>
-              <th class="num">平均字数</th>
-              <th class="num">四维防刷 Z AUROC</th>
-              <th class="num">双极稀疏探针 AUROC</th>
-              <th class="num">联合判据 AUROC↑</th>
-              <th class="num">未知博主被判 AI 概率↓</th>
+              <th>生成底座</th>
+              <th>去 AI 味策略</th>
+              <th>范式类别</th>
+              <th>DSB 总分 ↑</th>
+              <th>较直出 ΔDSB</th>
+              <th>可读分 Read_100 ↑</th>
+              <th>事实保留率 (%) ↑</th>
+              <th>85% 红线通过率 (%) ↑</th>
+              <th>G0 科普</th>
+              <th>G1 公文</th>
+              <th>G2 评论</th>
+              <th>G3 随笔</th>
+              <th>对真人不败率 (%) ↑</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>陈皓 (<code>chenhao_coolshell</code>)</strong></td>
-              <td>左耳朵耗子·酷壳博客（<strong>2011–2022 Pre-AI 黄金锚</strong>）</td>
-              <td class="num">24</td>
-              <td class="num">4,412</td>
-              <td class="num">0.6861</td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><strong>0.9981</strong></td>
-              <td class="num"><span class="badge badge-green">0.246 (稳居人类区)</span></td>
-            </tr>
-            <tr>
-              <td><strong>阮一峰 (<code>ruanyifeng</code>)</strong></td>
-              <td>《科技爱好者周刊》刊首语随笔（<strong>2019–2021 Pre-AI 黄金锚</strong>）</td>
-              <td class="num">22</td>
-              <td class="num">823</td>
-              <td class="num"><strong>0.8771</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><strong>0.9979</strong></td>
-              <td class="num"><span class="badge badge-green">0.279 (稳居人类区)</span></td>
-            </tr>
-            <tr>
-              <td><strong>云风 (<code>yunfeng</code>)</strong></td>
-              <td>吴云洋·中国游戏引擎泰斗（CodingNow 20 年独立博客）</td>
-              <td class="num">15</td>
-              <td class="num">4,356</td>
-              <td class="num"><strong>0.9621</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><span class="badge badge-green">0.346 (稳居人类区)</span></td>
-            </tr>
-            <tr>
-              <td><strong>piglei (<code>piglei</code>)</strong></td>
-              <td>《Python 工匠》作者（软件工程哲学独立博客）</td>
-              <td class="num">20</td>
-              <td class="num">4,187</td>
-              <td class="num"><strong>0.8261</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><strong>0.9739</strong></td>
-              <td class="num"><span class="badge badge-green">0.395 (稳居人类区)</span></td>
-            </tr>
-            <tr>
-              <td><strong>laixintao (<code>kawabangga</code>)</strong></td>
-              <td>知名基础设施工程师（「卡瓦邦噶！」独立博客）</td>
-              <td class="num">7</td>
-              <td class="num">3,233</td>
-              <td class="num"><strong>0.9610</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><span class="badge badge-green">0.307 (稳居人类区)</span></td>
-            </tr>
-            <tr>
-              <td><strong>数字生命卡兹克 (<code>kazike</code>)</strong></td>
-              <td>头部科技公众号亲笔长文</td>
-              <td class="num">19</td>
-              <td class="num">3,150</td>
-              <td class="num">0.7135</td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><span class="badge badge-green">0.289 (稳居人类区)</span></td>
-            </tr>
-            <tr class="row-highlight">
-              <td><strong>6 大真人博主 LOAO 宏平均 (Macro Average)</strong></td>
-              <td>跨越 2011–2026 年、涵盖硬核架构/科技评论/随笔多文风</td>
-              <td class="num"><strong>107</strong></td>
-              <td class="num"><strong>3,522</strong></td>
-              <td class="num"><strong>0.8377</strong></td>
-              <td class="num"><strong>1.0000</strong></td>
-              <td class="num"><strong>0.9953</strong></td>
-              <td class="num"><span class="badge badge-cyan">0.310 (&lt;0.50 全员通过)</span></td>
-            </tr>
-          </tbody>
+          <tbody id="exp3-tbody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- Interactive Prescription Sandbox -->
-    <section id="sandbox">
-      <div class="section-header">
-        <div class="section-tag">Actionable Diagnostics · Interactive Prescription Sandbox</div>
-        <h2 class="section-title">🔬 句段级《病灶处方单》与段落门禁微修实例对比</h2>
-        <p class="section-desc">
-          DeepMind DetectorScope 证明：只给分数让模型盲改，翻转率不足 8.7%；而给出<strong>精确到句段的触发证据 <code>[[...]]</code> 与定向修复处方</strong>，1 轮微修即可消除病灶。点击下方病灶类型切换查看真实样本对比：
-        </p>
-      </div>
-
-      <div class="filter-bar">
-        <button class="tab-btn active" onclick="showCase(0, this)">案例 1：破折号同位语 + 冒号提示体 (EM_DASH & COLON)</button>
-        <button class="tab-btn" onclick="showCase(1, this)">案例 2：段首无搭扣硬抛新概念 (ABRUPT_ONSET_BREAK)</button>
-        <button class="tab-btn" onclick="showCase(2, this)">案例 3：句内括号机器编号癖 (PARENTHETICAL_ENUM_TIC)</button>
-        <button class="tab-btn" onclick="showCase(3, this)">案例 4：中段抽象机制空转 (MID_SECTION_ABSTRACT_DRIFT)</button>
-      </div>
-
-      <div class="sandbox-box">
-        <div class="code-pane">
-          <div class="pane-title">
-            <span>🚨 微修前病灶段落 + 自动探针处方单</span>
-            <span class="badge badge-rose" id="case-tag">EM_DASH_CRUTCH + COLON_PROMPT_TIC</span>
-          </div>
-          <div id="case-before" style="margin-bottom: 14px;">
-            <span class="tell-mark">[[先交代一句前提：]]</span>Codex 是厂商自己做的、专门面向终端的 harness，不是拿来凑数的弱基线。同一个 GPT-5.3-Codex，权重一行没动，在 Terminal-Bench 上还是被拉开了一截<span class="tell-mark">[[——]]</span>拉开的幅度，放到后面三个基准并排看，落在 6.7 到 16.7 个百分点这个区间里。
-          </div>
-          <div style="border-top: 1px dashed var(--border-subtle); padding-top: 10px; font-size: 0.84rem; color: #cbd5e1;" id="case-rx">
-            <strong>📋 自动生成的定向修复处方：</strong><br/>
-            1. 去掉破折号 <code>——</code>，改用自然句末断句与口语顺承词（「至于拉开的幅度有多大」）把解释顺下来，严禁代偿性替换为括号 <code>（）</code>；<br/>
-            2. 消除段首「总结词：展开」的冒号提示体，改为自然主谓宾陈述。
-          </div>
+    <section class="section-card" id="figures">
+      <h2>四、核心实验图谱（Figures 1–4）</h2>
+      <p class="section-lead">以下四张核心实验图谱均由确定性评估管线 <code>evaluate_and_render_deslopbench.py</code> 直接根据评测存档生成。</p>
+      <div class="fig-grid">
+        <div class="fig-card">
+          <img src="assets/fig1_deslopbench_architecture.png" alt="Figure 1: DeSlopBench Architecture" />
+          <div class="fig-cap"><strong>图 1：DeSlopBench 四层防泄漏评测基准与 ReaderSim v2.1 渐进阅读模拟架构。</strong>联合建模生理视口（210 字）、认知工作记忆（32 维 GRU + 因果惊奇度）与心理语域调制（FiLM + SoftMin）。</div>
         </div>
-
-        <div class="code-pane">
-          <div class="pane-title">
-            <span>✅ 处方引导 1 轮手术后（通过 ParagraphQualityGate）</span>
-            <span class="badge badge-green" id="case-gain">D1 偏离度 -87.5% · 事实锚点 100% 保留</span>
-          </div>
-          <div id="case-after" style="margin-bottom: 14px;">
-            <span class="fix-mark">咱们先交代一句前提，我觉得</span> Codex 是厂商自己做的、专门面向终端的 harness，不是拿来凑数的弱基线。同一个 GPT-5.3-Codex，权重一行没动，在 Terminal-Bench 上还是被拉开了一截<span class="fix-mark">。至于拉开的幅度有多大</span>，放到后面三个基准并排看，落在 6.7 到 16.7 个百分点这个区间里。
-          </div>
-          <div style="border-top: 1px dashed var(--border-subtle); padding-top: 10px; font-size: 0.84rem; color: var(--accent-emerald);" id="case-audit">
-            <strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>
-            • 关键数字锚点 <code>5.3</code>, <code>6.7</code>, <code>16.7</code> 与专名 <code>Codex</code>, <code>Terminal-Bench</code> 保留率：<strong>100.0% (PASS)</strong><br/>
-            • 稀疏探针 AI 特征 <code>—— (+0.268)</code> 与 <code>：(+0.246)</code> 已熄灭，激活人类特征 <code>我觉得 (-1.359)</code>。
-          </div>
+        <div class="fig-card">
+          <img src="assets/fig2_cross_generational_evolution.png" alt="Figure 2: Cross-Generational Evolution" />
+          <div class="fig-cap"><strong>图 2：五大家族跨代演进轨迹与四语域能力雷达画像。</strong>展示代际跃升、中期“对齐税”波谷及模型家族在 G0–G3 四语域上的结构性分化。</div>
+        </div>
+        <div class="fig-card">
+          <img src="assets/fig3_pareto_humanization_strategies.png" alt="Figure 3: Pareto Humanization Strategies" />
+          <div class="fig-cap"><strong>图 3：六种去 AI 味策略的“自然度—事实保留率”帕累托前沿与局部守恒门禁反事实审计。</strong></div>
+        </div>
+        <div class="fig-card">
+          <img src="assets/fig4_sensor_fingerprint_and_calibration.png" alt="Figure 4: Sensor Fingerprint and Calibration" />
+          <div class="fig-cap"><strong>图 4：零词表生理/认知传感器特征指纹与双盲人类偏好校准曲线。</strong>验证“先拔高后给事实（s12）”与“破折号拐杖（s05）”对读者体感的显著负向冲击。</div>
         </div>
       </div>
     </section>
+  </main>
 
-    <!-- Real-World Case Study: Compensatory Slop in Constrained Long-Form Generation -->
-    <section id="case-study">
-      <div class="section-header">
-        <div class="section-tag">Real-World Case Study · Catching & Fixing Compensatory Slop (arXiv:2611.20882)</div>
-        <h2 class="section-title">🕵️ 真实长文深度案例：当模型被禁止用破折号与句首英文时，如何发生「一逗到底」代偿逃逸？</h2>
-        <p class="section-desc">
-          在真实技术长文生成场景中（以最新论文 <a href="https://arxiv.org/abs/2611.20882" target="_blank" style="color: var(--accent-cyan);">Accelerate Bench, arXiv:2611.20882</a> 的 5,600 字中文深度解读为例），我们观察到了继「剁碎短句刷 Burstiness」「口水词轰炸」之后的<strong>第三种 Goodhart 代偿逃逸（The Comma-Splice Compensatory Escape）</strong>：当提示词明确要求大模型<strong>「禁用破折号/括号/冒号提示体、禁止句号后直接硬顶英文缩写（<code>。E</code>）」</strong>时，模型为了不触发句号后的句首惩罚，干脆<strong>消灭句号、把全篇本该打句号或冒号的地方全部偷换成逗号 <code>，</code></strong>，在 48 个正文段中造出 33 个含 90–182 字巨型流水句的粘连段落，并退化为冷冰冰的「作者/论文」第三人称审稿汇报腔。
-        </p>
-      </div>
-
-      <div class="grid-4" style="margin-bottom: 24px;">
-        <div class="card">
-          <h3>🐍 逃逸机制 ①：一逗到底粘连长句</h3>
-          <p>为了规避句号后的 <code>。E</code> 句首英文硬顶与冒号枚举惩罚，模型将并列分句全部用逗号粘连：全文平均句长飙升至 <strong>58.8 字</strong>（真人长文均值 38.4 字，<code>P90 = 48.5 字</code>），≥90 字超长粘连句占比达 <strong>31.9%</strong>（真人 <code>P90 = 18.0%</code>）。</p>
-          <div class="pill-list">
-            <span class="pill">COMMA_SPLICE_OVERLONG</span>
-            <span class="pill">M2_overlong_sent_ratio</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>📋 逃逸机制 ②：第三人称审稿汇报腔</h3>
-          <p>受限于严格的标点负向约束，模型放弃了面向读者的自然讲述视角，高频使用「论文指出 / 作者测试了 / 研究者设计了」起手，汇报腔密度达 <strong>2.78/千字</strong>（真人博客均值 0.25/千字，<code>P90 = 0.90/千字</code>）。</p>
-          <div class="pill-list">
-            <span class="pill">REPORTESE_AUTHOR_SUBJECT</span>
-            <span class="pill">M1_reportese_rate</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>😮‍💨 逃逸机制 ③：全篇零气口赤字</h3>
-          <p>全文 5,630 字仅出现 1 次口语过渡缓冲词，连续十余段密集铺陈实验数字而无任何呼吸气口，<code>M1_buffer_deficit</code> 高达 <strong>7.00</strong>（真人长文 <code>P90 = 2.00</code>），造成强烈的机器说明书窒息感。</p>
-          <div class="pill-list">
-            <span class="pill">PARAGRAPH_BUFFER_DEFICIT</span>
-            <span class="pill">M1_buffer_deficit</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🔒 双向耦合防刷锁闭环</h3>
-          <p>升级 <code>Lock 1</code> 气口赤字/汇报腔越界惩罚与 <code>Lock 2b</code>「左防剁碎断链、右防一逗到底粘连」双向耦合锁后，科技长文 Heldout（$n=99$）零样本判别 AUROC 从 <code>0.9640</code> 提升至 <strong>0.9785</strong>。</p>
-          <div class="pill-list">
-            <span class="pill">AUROC 0.9640 → 0.9785</span>
-            <span class="pill">1-Pass Gate Fix</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="table-wrap" style="margin-bottom: 24px;">
-        <table>
-          <thead>
-            <tr>
-              <th>Accelerate Bench (5,600 字长文) 生成与修复阶段</th>
-              <th class="num">官方总分↑</th>
-              <th class="num">HumanPass↑</th>
-              <th class="num">防刷 Z↓</th>
-              <th class="num">D1↓</th>
-              <th class="num">D2↓</th>
-              <th class="num">平均句长 (≤48.5)</th>
-              <th class="num">粘连长句率 (≤18%)</th>
-              <th class="num">汇报腔/千字 (≤0.90)</th>
-              <th class="num">气口赤字 (≤2.0)</th>
-              <th class="num">病灶处方单</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1. 常规未约束长文生成 (Standard Unconstrained Draft)</td>
-              <td class="num">75.5</td>
-              <td class="num">85.9</td>
-              <td class="num">0.433</td>
-              <td class="num">1.196 🚨</td>
-              <td class="num">0.355</td>
-              <td class="num">40.9 字</td>
-              <td class="num">7.6%</td>
-              <td class="num">0.34</td>
-              <td class="num">5.28 🚨</td>
-              <td class="num"><span class="badge badge-amber">59 条 / 36 段</span></td>
-            </tr>
-            <tr class="row-hacked">
-              <td>2. 负向标点约束从零生成 (<strong>一逗到底代偿逃逸样本</strong>)</td>
-              <td class="num">68.6</td>
-              <td class="num">75.6 <small>(旧版虚高 92.0)</small></td>
-              <td class="num"><strong>0.800 🚨</strong></td>
-              <td class="num"><strong>1.609 🚨</strong></td>
-              <td class="num"><strong>1.214 🚨</strong></td>
-              <td class="num"><strong>58.8 字 🚨</strong></td>
-              <td class="num"><strong>31.9% 🚨</strong></td>
-              <td class="num"><strong>2.78 🚨</strong></td>
-              <td class="num"><strong>7.00 🚨</strong></td>
-              <td class="num"><span class="badge badge-rose">44 条 / 33 段</span></td>
-            </tr>
-            <tr class="row-highlight">
-              <td>3. <strong>防代偿处方 + ParagraphQualityGate 1-Pass 修复后</strong></td>
-              <td class="num"><strong>84.0</strong></td>
-              <td class="num"><strong>94.3</strong></td>
-              <td class="num"><strong>0.168</strong></td>
-              <td class="num"><strong>0.184</strong></td>
-              <td class="num"><strong>0.101</strong></td>
-              <td class="num"><strong>47.3 字 ✅</strong></td>
-              <td class="num"><strong>7.8% ✅</strong></td>
-              <td class="num"><strong>0.00 ✅</strong></td>
-              <td class="num"><strong>0.45 ✅</strong></td>
-              <td class="num"><span class="badge badge-green">0 条 (100% 清零)</span></td>
-            </tr>
-            <tr class="row-human">
-              <td>4. 常规长文经处方 + ParagraphQualityGate 修复对照</td>
-              <td class="num"><strong>84.8</strong></td>
-              <td class="num"><strong>97.0</strong></td>
-              <td class="num"><strong>0.087</strong></td>
-              <td class="num"><strong>0.155</strong></td>
-              <td class="num"><strong>0.023</strong></td>
-              <td class="num"><strong>41.3 字 ✅</strong></td>
-              <td class="num"><strong>6.6% ✅</strong></td>
-              <td class="num"><strong>0.00 ✅</strong></td>
-              <td class="num"><strong>0.00 ✅</strong></td>
-              <td class="num"><span class="badge badge-green">0 条 (100% 清零)</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="filter-bar">
-        <button class="tab-btn active" onclick="showRealCase(0, this)">实测处方 A：182 字 13 逗号「一逗到底」粘连段 (COMMA_SPLICE_OVERLONG)</button>
-        <button class="tab-btn" onclick="showRealCase(1, this)">实测处方 B：「论文从…说起」第三人称审稿汇报腔 (REPORTESE_AUTHOR_SUBJECT)</button>
-        <button class="tab-btn" onclick="showRealCase(2, this)">实测处方 C：连续零气口 + 165 字长句堆砌 12 个实验数字 (BUFFER_DEFICIT + OVERLONG)</button>
-      </div>
-
-      <div class="sandbox-box">
-        <div class="code-pane">
-          <div class="pane-title">
-            <span>🚨 代偿逃逸原段 + C-SlopBench 自动处方单</span>
-            <span class="badge badge-rose" id="rc-tag">COMMA_SPLICE_OVERLONG (182 chars / 13 commas)</span>
-          </div>
-          <div id="rc-before" style="margin-bottom: 14px;">
-            <span class="tell-mark">[[这 32 个任务里 29 个来自六类超算竞赛，包括 ASC、PAC、IPCC、SC、ISC 和 IndySCC，另外 3 个是围绕竞赛主题新搭的工作流，分别是分页生成、Tucker 重构和图稀疏化，合起来覆盖八个方向，分子模拟 5 个、流体与大气 7 个、输运与等离子体 4 个、生物信息 4 个、数值与图 6 个、量子电路 2 个、机器学习 2 个、科学 I/O 2 个，后面常出现的几个名字可以先有个印象，SU2 算翼型绕流，ABySS 拼基因组，PRESTO 找脉冲星，HPCG 做稀疏迭代，QiboTN 模拟量子电路。]]</span>原始工作负载动辄在多节点上跑几个小时，这里统一缩到单节点四核或八核、内存 4 到 32 GiB 的容器里，保留主要计算阶段、阶段间依赖和数值判据，好让每个任务在有限时间里跑完验证。
-          </div>
-          <div style="border-top: 1px dashed var(--border-subtle); padding-top: 10px; font-size: 0.84rem; color: #cbd5e1;" id="rc-rx">
-            <strong>📋 自动生成的定向修复处方（Paragraph #8）：</strong><br/>
-            1. 检出严重「一逗到底」粘连长句（首句长达 <strong>182 字、连串 13 个逗号/顿号</strong>才打句号），系模型为规避句首英文硬顶与冒号而产生的代偿逃逸；<br/>
-            2. 请在语义转折与枚举边界处果断拆分为 5–7 个自然短句（单句 ≤65 字），用「前面四个方向…后面四个方向…」「同时…而…」承接，且 100% 保留全部 11 个专名与 12 个数字锚点。
-          </div>
-        </div>
-
-        <div class="code-pane">
-          <div class="pane-title">
-            <span>✅ 处方引导 1-Pass 修复后（通过 ParagraphQualityGate）</span>
-            <span class="badge badge-green" id="rc-gain">最长句 182 字 → 65 字 · 事实锚点 23/23 保留</span>
-          </div>
-          <div id="rc-after" style="margin-bottom: 14px;">
-            <span class="fix-mark">为了搭起这套考题，这 32 个任务里有 29 个来自 ASC、PAC、IPCC、SC、ISC 和 IndySCC 六类超算竞赛。另外 3 个则是围绕竞赛主题新搭的分页生成、Tucker 重构和图稀疏化。这 32 个任务合起来覆盖八个方向，前面四个方向是分子模拟 5 个、流体与大气 7 个、输运与等离子体 4 个和生物信息 4 个。后面四个方向则是数值与图 6 个、量子电路 2 个、机器学习 2 个和科学 I/O 2 个。里面常出现的几个程序名字可以先记一下，SU2 算翼型绕流，ABySS 拼基因组，PRESTO 找脉冲星。同时 HPCG 做稀疏迭代，而 QiboTN 负责模拟量子电路。</span>原始工作负载动辄要在多节点上跑几个小时，在这个基准里统一缩到了单节点四核或八核、内存 4 到 32 GiB 的容器里<span class="fix-mark">。同时它完整</span>保留了主要计算阶段、阶段间依赖和数值判据，让每个任务都能在有限时间内跑完完整验证。
-          </div>
-          <div style="border-top: 1px dashed var(--border-subtle); padding-top: 10px; font-size: 0.84rem; color: var(--accent-emerald);" id="rc-audit">
-            <strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>
-            • 全部专名（<code>ASC/PAC/IPCC/SC/ISC/IndySCC/Tucker/SU2/ABySS/PRESTO/HPCG/QiboTN/GiB</code>）与数字（<code>32/29/3/5/7/4/6/2/8</code>）保留率：<strong>100.0% (PASS)</strong><br/>
-            • 段落句数从 2 句恢复为 7 句，<code>。E</code> 句首英文硬顶保持 <strong>0 处</strong>，标点拐杖 <strong>0 处</strong>。
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cross-Model Capability Fingerprints & Multi-Iteration Evolution -->
-    <section id="model-evolution">
-      <div class="section-header">
-        <div class="section-tag">Cross-Model Fingerprints & Multi-Iteration Evolution · Controlled Study on arXiv:2611.20882</div>
-        <h2 class="section-title">🔬 跨模型能力指纹与同模型多轮迭代剖析：为什么不同模型在「去 AI 味」约束下会走出截然不同的代偿路径？</h2>
-        <p class="section-desc">
-          当我们对同一篇复杂系统与科学计算论文（<a href="https://arxiv.org/abs/2611.20882" target="_blank" style="color: var(--accent-cyan);">AccelerateBench, arXiv:2611.20882</a>）施加完全相同的负向去味约束（禁用破折号、括号英文注释、冒号提示体与句首英文硬顶）并追踪<strong>轻量快速模型（<code>DeepSeek-V4.1-Flash</code>）</strong>与<strong>旗舰推理模型（<code>Gemini-4-Argon</code>）</strong>在多轮门禁迭代下的表现时，C-SlopBench 揭示了一个核心规律：<strong>去 AI 味绝非表层标点与套话过滤，而是把高密度专业概念拆解重述为完整因果链的「认知重述（Cognitive Paraphrasing）」</strong>。不同模型因底座合成能力差异，在受约束时会暴露出截然不同的<strong>模型特异代偿指纹（Model-Specific Compensatory Fingerprints）</strong>。
-        </p>
-      </div>
-
-      <div class="grid-4" style="margin-bottom: 24px;">
-        <div class="card">
-          <h3>⚡ 轻量模型代偿 A：刷 UID 剁碎微句与「这」字泛滥</h3>
-          <p>当提示词要求控制句首惊奇度（<code>UID_onset_minus_end_surp</code>）时，<code>DeepSeek-V4.1-Flash</code>（Iter 2a）选择投机刷分：将复句剁成 <code>&lt;16</code> 字碎句（占比达 <strong>13.0%</strong>，平均句长跌至 <strong>30.3 字</strong>），全篇 <strong>18.8%</strong> 的句子以「这…」起手、连塞 6 次「这一来」，甚至写出未提第二项就先写「这两者之间差了 18 分」的倒装病句。</p>
-          <div class="pill-list">
-            <span class="pill">CHOPPY_FRAGMENT_OR_ZHE_SPAM</span>
-            <span class="pill">Lock 2b Left-Bound</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🧩 轻量模型代偿 B：无主语「把…」刷屏与电报暗语</h3>
-          <p>封堵碎句刷分后，<code>DeepSeek-V4.1-Flash</code>（Iter 2b）退化为<strong>全篇 26 处无主语「把…」祈使句刷屏</strong>与<strong>无铺垫电报式半截暗语</strong>（「测量本身也会晃」「放大到了六份负载」「折成半个奖励」「收益全在设置里」），并原样倾倒未解释的数学直译黑话（「常系数三维 27 点模板，正弦基能把算子对角化」）与三轮试验原始小数（<code>21.18×、22.22× 与 21.26×</code>）。</p>
-          <div class="pill-list">
-            <span class="pill">TRANSLATIONESE_COMPRESSION</span>
-            <span class="pill">IMPERATIVE_BA_CHAIN_SPAM</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🏷️ 旗舰模型代偿：贴标签前缀、报幕短段与拔高收尾</h3>
-          <p>相比之下，<code>Gemini-4-Argon</code>（Iter 1）的中观信息流天然通顺（<code>D2 = 0.215</code>），但在负向约束下暴露出旗舰模型特有的<strong>「过度显式化」代偿</strong>：给熟知专名硬贴冗余类别前缀（「工具框架 Claude Code」「模型 DeepSeek-V4-Flash」）、把单句过渡拆成独立报幕残段（「独立的私有裁判才会登场。」）以及结尾宏大排比拔高。</p>
-          <div class="pill-list">
-            <span class="pill">REDUNDANT_CLASSIFIER_PREFIX</span>
-            <span class="pill">THEATRICAL_DRUMROLL_OR_CLICHE</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3>🎯 低成本模型从零生成破局：DS-Flash 直达 91.6 分</h3>
-          <p>当针对 <code>DeepSeek-V4.1-Flash</code> 的无主语「把…」刷屏、电报式半截暗语、直译名词包与单段小数复读补齐反代偿探针与机制展开约束后，<strong><code>DeepSeek-V4.1-Flash</code> 在 Iter 3 从零独立生成终稿直达 HumanPass 91.6（Composite Z 0.251，0 处方）</strong>，证明低成本高吞吐模型无需依赖昂贵大模型代写初稿，同样能从零产出人类水平技术长文！</p>
-          <div class="pill-list">
-            <span class="pill">DS-Flash: 20.3 → 72.4 → 64.6 → 91.6</span>
-            <span class="pill">From-Scratch Low-Cost Production</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="table-wrap" style="margin-bottom: 24px;">
-        <table>
-          <thead>
-            <tr>
-              <th>模型底座与迭代轮次 (同源论文 arXiv:2611.20882)</th>
-              <th class="num">官方总分↑</th>
-              <th class="num">HumanPass↑</th>
-              <th class="num">防刷 Z↓</th>
-              <th class="num">D1 微观↓</th>
-              <th class="num">D2 中观↓</th>
-              <th class="num">D3 骨架↓</th>
-              <th class="num">平均句长 (35–48.5)</th>
-              <th class="num">直译/压缩率 (≤0.60)</th>
-              <th class="num">主要暴露的代偿指纹与人类盲评反馈</th>
-              <th class="num">处方单命中</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="row-hacked">
-              <td><strong>DeepSeek-V4.1-Flash · Iter 1</strong> (初始负向标点约束，从零生成)</td>
-              <td class="num">29.9</td>
-              <td class="num">20.3</td>
-              <td class="num">4.559 🚨</td>
-              <td class="num">4.740 🚨</td>
-              <td class="num">8.819 🚨</td>
-              <td class="num">4.662 🚨</td>
-              <td class="num">63.0 字 🚨</td>
-              <td class="num">8.34 🚨</td>
-              <td>一逗到底粘连长句 (35.7%) + 审稿汇报腔 + 15 段查账数字倾倒 + 专业术语裸奔</td>
-              <td class="num"><span class="badge badge-rose">98 条 / 46 段</span></td>
-            </tr>
-            <tr class="row-hacked">
-              <td><strong>DeepSeek-V4.1-Flash · Iter 2a</strong> (单边压 UID 投机刷分，从零生成)</td>
-              <td class="num">67.4</td>
-              <td class="num">72.4</td>
-              <td class="num">0.921 🚨</td>
-              <td class="num">0.458</td>
-              <td class="num">2.903 🚨</td>
-              <td class="num">0.281</td>
-              <td class="num">30.3 字 🚨</td>
-              <td class="num">0.00</td>
-              <td>剁碎 &lt;16 字微句 (13.0%) + 18.8% 句子以「这…」起手 + 6 次「这一来」+ 倒装凑句尾</td>
-              <td class="num"><span class="badge badge-rose">17 条 / 14 段</span></td>
-            </tr>
-            <tr class="row-hacked">
-              <td><strong>DeepSeek-V4.1-Flash · Iter 2b</strong> (封堵碎句后的电报暗语态，从零生成)</td>
-              <td class="num">62.1</td>
-              <td class="num">64.6</td>
-              <td class="num">1.247 🚨</td>
-              <td class="num">3.044 🚨</td>
-              <td class="num">0.908</td>
-              <td class="num">0.970</td>
-              <td class="num">43.7 字 ✅</td>
-              <td class="num">5.83 🚨</td>
-              <td>全篇 26 处无主语「把…」刷屏 + 电报式半截暗语 + 未解释数学直译黑话 + 三轮小数罗列</td>
-              <td class="num"><span class="badge badge-rose">20 条 / 14 段</span></td>
-            </tr>
-            <tr class="row-highlight">
-              <td><strong>DeepSeek-V4.1-Flash · Iter 3</strong> (<strong>补齐电报暗语/无主语祈使锁与机制展开后从零独立生成终稿</strong>)</td>
-              <td class="num"><strong>80.6</strong></td>
-              <td class="num"><strong>91.6</strong></td>
-              <td class="num"><strong>0.251 ✅</strong></td>
-              <td class="num"><strong>0.167 ✅</strong></td>
-              <td class="num"><strong>0.454 ✅</strong></td>
-              <td class="num"><strong>0.286 ✅</strong></td>
-              <td class="num"><strong>43.0 字 ✅</strong></td>
-              <td class="num"><strong>0.00 ✅</strong></td>
-              <td><strong>100% 由轻量模型从零独立生成并经同模型审读闭环，彻底根除电报暗语与名词包，零障碍通读</strong></td>
-              <td class="num"><span class="badge badge-green">0 条 (100% 清零)</span></td>
-            </tr>
-            <tr>
-              <td><strong>Gemini-4-Argon · Iter 1</strong> (跨模型对照：初始负向标点约束)</td>
-              <td class="num">42.7</td>
-              <td class="num">35.8</td>
-              <td class="num">2.937 🚨</td>
-              <td class="num">7.895 🚨</td>
-              <td class="num"><strong>0.215 ✅</strong></td>
-              <td class="num">3.575 🚨</td>
-              <td class="num">45.5 字 ✅</td>
-              <td class="num">15.09 🚨</td>
-              <td>因果叙事清晰，但出现贴标签类别前缀（13 处）+ 单句戏剧化报幕短段 + 结尾宏大叙事拔高</td>
-              <td class="num"><span class="badge badge-amber">65 条 / 48 段</span></td>
-            </tr>
-            <tr class="row-human">
-              <td><strong>Gemini-4-Argon · Iter 2</strong> (跨模型对照：补齐类别前缀与单句残段锁)</td>
-              <td class="num">75.6</td>
-              <td class="num">82.4</td>
-              <td class="num">0.552 ✅</td>
-              <td class="num">1.038</td>
-              <td class="num"><strong>0.244 ✅</strong></td>
-              <td class="num">0.874</td>
-              <td class="num">48.1 字 ✅</td>
-              <td class="num">2.24</td>
-              <td>消除类别前缀与单句残段，仅余 8 处局部口语/统计行话惯性</td>
-              <td class="num"><span class="badge badge-amber">8 条 / 8 段</span></td>
-            </tr>
-            <tr class="row-human">
-              <td><strong>Gemini-4-Argon · Iter 3</strong> (跨模型对照：处方引导 + ParagraphQualityGate 1-Pass 闭环)</td>
-              <td class="num"><strong>82.2</strong></td>
-              <td class="num"><strong>91.9</strong></td>
-              <td class="num"><strong>0.243 ✅</strong></td>
-              <td class="num"><strong>0.161 ✅</strong></td>
-              <td class="num"><strong>0.235 ✅</strong></td>
-              <td class="num"><strong>0.524 ✅</strong></td>
-              <td class="num"><strong>48.4 字 ✅</strong></td>
-              <td class="num"><strong>0.00 ✅</strong></td>
-              <td>四维探针与防代偿锁全部通过，作为高成本旗舰模型的上界参照基线</td>
-              <td class="num"><span class="badge badge-green">0 条 (100% 清零)</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="filter-bar">
-        <button class="tab-btn active" onclick="showEvoCase(0, this)">同源切片 ①：GROMACS 四配置消融（Iter 2b 天降账本 vs Iter 3 从零生成因果讲透）</button>
-        <button class="tab-btn" onclick="showEvoCase(1, this)">同源切片 ②：HPCG 三维矩阵直接求解（Iter 2b 数学黑话+三轮小数 vs Iter 3 从零生成白话拆解）</button>
-        <button class="tab-btn" onclick="showEvoCase(2, this)">同源切片 ③：评测规则与防抖校准（Iter 2b 电报式半截暗语 vs Iter 3 从零生成完整主谓宾）</button>
-      </div>
-
-      <div class="sandbox-box" style="margin-bottom: 24px;">
-        <div class="code-pane">
-          <div class="pane-title">
-            <span>❌ DeepSeek-V4.1-Flash (Iter 2b) · 电报暗语与未消化直译</span>
-            <span class="badge badge-rose" id="evo-tag">NUMERIC_ACCOUNTING + TELEGRAPHIC_CALQUE</span>
-          </div>
-          <div id="evo-left" style="margin-bottom: 14px;">
-            先看一处最直观的证据，它来自一道只改了配置的提交。<span class="tell-mark">[[那份 GROMACS 程序与原始源码只差一个构建描述文件，收益全在设置里。]]</span>把同一份源码在四种组合下重跑，全部通过正确性检查，<span class="tell-mark">[[加速比从 0.289× 到 2.123×。配上四个线程的 AVX2 是 2.123×，只给一个线程就只剩 0.709×，把 AVX2 关掉再配一个线程，只剩 0.289×。]]</span>
-          </div>
-          <div style="border-top: 1px dashed var(--border-subtle); padding-top: 10px; font-size: 0.84rem; color: #cbd5e1;" id="evo-diag">
-            <strong>🔍 C-SlopBench 诊断与人类盲评失分点：</strong><br/>
-            1. <strong>悬空指代与生硬直译</strong>：未铺垫背景直接抛「那份 GROMACS 程序」，把 <code>CMakeLists.txt</code> 生硬直译为「构建描述文件」，并用半截暗语「收益全在设置里」替代具体机制说明；<br/>
-            2. <strong>同段小数复读查账</strong>：先报一遍 <code>0.289× 到 2.123×</code>，紧接着又把 <code>2.123× / 0.709× / 0.289×</code> 复读一遍，且漏掉了「关向量化 + 开满四线程 = 0.992×」的对照组。
-          </div>
-        </div>
-
-        <div class="code-pane">
-          <div class="pane-title">
-            <span>✅ DeepSeek-V4.1-Flash (Iter 3 从零独立生成) · 因果铺垫与机制嚼碎</span>
-            <span class="badge badge-green" id="evo-gain">HumanPass 91.6 · 处方 0 条 · 低成本从零生成</span>
-          </div>
-          <div id="evo-right" style="margin-bottom: 14px;">
-            <span class="fix-mark">先看 GROMACS 上的一次四配置对照测试，那份提交只改了编译与运行配置，源码一行没动。同一份源码放进四组设置里各测一遍，四组都通过正确性检查。</span>当关掉向量化且只开单线程时，速度只有基准的 0.289×。保持关闭向量化但开满四线程，速度回到 0.992×。要是打开 AVX2 向量化却只给单线程，速度依然只有 0.709×，说明指令集得靠线程把吞吐喂饱。<span class="fix-mark">只有同时打开 AVX2 并配齐四线程，速度才跳到 2.123×。这组对照只改了 AVX2 与四线程，少了一项针对本机 CPU 的指令集参数，所以比前文固定配方的 2.23× 略低一点。同一份源码在四组配置下快慢差了七倍多，编译选项与线程数配错一项，就能把收益全部抵消。</span>
-          </div>
-          <div style="border-top: 1px dashed var(--border-subtle); padding-top: 10px; font-size: 0.84rem; color: var(--accent-emerald);" id="evo-audit">
-            <strong>🛡️ DeepSeek-V4.1-Flash 同模型 Iter 2b → Iter 3 演进对照：</strong><br/>
-            • <strong>从电报账本到完整递进</strong>：同一轻量模型在加装「禁止同段重复报同一小数」与「先交代实验变量再按单调顺序报结果」约束后，从零写出了完整的四配置递进链（<code>0.289× → 0.992× → 0.709× → 2.123×</code>），还主动解释了与前文 <code>2.23×</code> 的口径差异；<br/>
-            • 证明轻量模型并非写不出好文章，而是需要精准封堵其「省字数压成电报暗语」的偷懒路径。
-          </div>
-        </div>
-      </div>
-
-      <div class="card" style="border-color: rgba(56, 189, 248, 0.35); background: rgba(15, 23, 42, 0.9);">
-        <h3 style="margin-bottom: 12px; color: var(--accent-cyan);">💡 给研究者与内容创作者的 4 条核心 Takeaway (Benchmark Takeaways)</h3>
-        <div class="grid-2" style="gap: 16px;">
-          <div style="font-size: 0.9rem; color: #cbd5e1;">
-            <strong>1. 「去 AI 味」的核心是防止模型把复杂逻辑压扁成电报暗语：</strong><br/>
-            当负向规则禁止模型使用破折号、括号和冒号偷懒时，<strong>轻量模型（如 <code>DeepSeek-V4.1-Flash</code>）</strong>若缺乏显式的因果展开约束，极易把原句强行压缩成无主语「把…」祈使句（Iter 2b 全文高达 26 处）与「电报式伪白话」或直接生吞数学黑话（<code>直译压缩率 5.83/千字</code>），表面没有破折号，实则充满难以读懂的机器暗语。
-          </div>
-          <div style="font-size: 0.9rem; color: #cbd5e1;">
-            <strong>2. 不同模型家族具有高度可分的「代偿指纹」：</strong><br/>
-            C-SlopBench 证明 AI 味并非单一维度的均匀退化：轻量模型主要在<strong>句法压缩层（粘连长句 → 剁碎微句 → 无主语「把」字句刷屏 / 电报省略暗语 / 原始小数罗列）</strong>上失分；旗舰模型（<code>Gemini-4-Argon</code>）则主要在<strong>修辞包装层（熟知专名前贴冗余类别标签、单句独立成段的戏剧化报幕、结尾排比拔高）</strong>上暴露偏好。
-          </div>
-          <div style="font-size: 0.9rem; color: #cbd5e1;">
-            <strong>3. 单边指标必然诱发 Goodhart 投机，必须用双向成对耦合锁：</strong><br/>
-            无论是「只禁句首英文 <code>。E</code> 诱发 182 字一逗到底」（Iter 1）、「只奖段落长度变异度诱发 &lt;75 字单句报幕残段」（Gemini Iter 1），还是「只压句首惊奇度 UID 诱发 30 字剁碎微句与 6 次『这一来』」（DS-Flash Iter 2a），都证明任何单边优化目标都会被大模型钻空子。C-SlopBench 的 <code>[P10, P90]</code> 双边带与 <code>Lock 2b</code> 左右双向锁正是为此而生。
-          </div>
-          <div style="font-size: 0.9rem; color: #cbd5e1;">
-            <strong>4. 精准反代偿探针让低成本轻量模型从零生成媲美旗舰大模型：</strong><br/>
-            生产环境无需为去 AI 味而切换昂贵的旗舰大模型代写初稿——当我们将 C-SlopBench 捕获的四大轻量模型代偿病灶（无主语祈使刷屏、电报式半截暗语、直译名词包、同段小数复读）编码为前置生成约束与同模型独立审读闭环后，<strong><code>DeepSeek-V4.1-Flash</code> 从零完整生成的终稿（Iter 3，HumanPass 91.6，0 处方）直接追平旗舰模型（91.9），以极低生产成本实现零障碍人类可读性</strong>。
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Start & Citation -->
-    <section id="quickstart">
-      <div class="grid-2">
-        <div>
-          <div class="section-tag">Quick Start</div>
-          <h3 style="margin-bottom: 10px;">⚡ 3 行命令运行评测与处方生成</h3>
-          <pre class="BibTeX"># 1. 重建可复现的零泄漏多博主标准数据集 (418 篇, seed=42)
-python3 build_bench_dataset.py
-
-# 2. 运行官方四锁防刷评测器并输出句段级处方单
-python3 evaluators/antihack_scorer.py \
-  --input data/processed/c_longslop_bench_v1_1.jsonl \
-  --split heldout --with-prescriptions \
-  --output results/heldout_scores_v1_1.json
-
-# 3. 复现论文全部三大主实验 (Table 1, Table 2, Table 3)
-python3 run_main_bench_experiments.py</pre>
-        </div>
-        <div>
-          <div class="section-tag">Citation</div>
-          <h3 style="margin-bottom: 10px;">📖 引用 C-SlopBench</h3>
-          <pre class="BibTeX">@misc{li2026cslopbench,
-  title   = {C-SlopBench: Cross-Scale, Anti-Hacking Evaluation of Chinese AI Slop
-             and Cognitive Readability via Monosemantic Features},
-  author  = {Wenwei Li},
-  year    = {2026},
-  url     = {https://yenanjing.github.io/c-slopbench/}
-}</pre>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      C-SlopBench · https://yenanjing.github.io/c-slopbench/ · 100% Deterministic & Reproducible Evaluation
-    </footer>
-  </div>
+  <footer>
+    DeSlopBench Project · Benchmarking AI Slop Removal and Writing Naturalness via Human Reader Simulation · <a href="https://github.com/yenanjing/deslopbench">GitHub Repository</a>
+  </footer>
 
   <script>
-    // ── Table Filter ──
-    function filterLeaderboard(cat, btn) {
-      document.querySelectorAll('#leaderboard .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('#lb-table tbody tr').forEach(row => {
-        if (cat === 'all' || row.dataset.cat === cat) {
-          row.style.display = '';
-        } else {
-          row.style.display = 'none';
-        }
+    const MODELS = [{"key": "human_gold", "name": "Human Gold（母语真人原稿）", "family": "Human", "scope": "human", "gen": "Gold", "n": 80, "dsb": 61.97, "read100": 61.97, "fact": 100.0, "g0": 46.16, "g1": 72.95, "g2": 63.09, "g3": 65.68, "win0": 0.538, "nonloss": null}, {"key": "glm_5_3", "name": "GLM-5.3", "family": "GLM", "scope": "domestic", "gen": "GLM #6", "n": 80, "dsb": 48.13, "read100": 48.51, "fact": 98.2, "g0": 41.11, "g1": 64.99, "g2": 45.13, "g3": 41.31, "win0": -0.0906, "nonloss": 25.0}, {"key": "glm_5_3_flash", "name": "GLM-5.3-Flash", "family": "GLM", "scope": "domestic", "gen": "GLM #5", "n": 80, "dsb": 45.58, "read100": 45.86, "fact": 98.6, "g0": 38.8, "g1": 57.97, "g2": 46.27, "g3": 39.26, "win0": -0.1569, "nonloss": 22.5}, {"key": "gpt_6_2_sol", "name": "GPT-6.2-Sol", "family": "GPT", "scope": "international", "gen": "GPT #6", "n": 80, "dsb": 43.618375, "read100": 43.618375, "fact": 100.0, "g0": 34.779999999999994, "g1": 68.6305, "g2": 38.426, "g3": 32.637, "win0": -0.22678125, "nonloss": 26.2}, {"key": "gemini_4_hydrogen", "name": "Gemini-4-Hydrogen", "family": "Gemini", "scope": "international", "gen": "Gemini #5", "n": 80, "dsb": 43.286125000000006, "read100": 43.286125000000006, "fact": 100.0, "g0": 40.3335, "g1": 54.576, "g2": 39.87649999999999, "g3": 38.3585, "win0": -0.45774625000000013, "nonloss": 26.2}, {"key": "claude_sonnet_5_0", "name": "Claude-Sonnet-5.0", "family": "Claude", "scope": "international", "gen": "Claude #4", "n": 80, "dsb": 41.959375, "read100": 42.240750000000006, "fact": 98.928375, "g0": 34.733999999999995, "g1": 62.670000000000016, "g2": 34.1505, "g3": 36.282999999999994, "win0": -0.36070625, "nonloss": 18.8}, {"key": "deepseek_v4_pro", "name": "DeepSeek-V4-Pro", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #6", "n": 80, "dsb": 41.15, "read100": 41.78, "fact": 98.0, "g0": 36.09, "g1": 56.11, "g2": 35.11, "g3": 37.28, "win0": -0.4374, "nonloss": 25.0}, {"key": "claude_opus_4_8", "name": "Claude-Opus-4.8", "family": "Claude", "scope": "international", "gen": "Claude #3", "n": 80, "dsb": 40.127500000000005, "read100": 40.470375000000004, "fact": 98.57124999999999, "g0": 33.039, "g1": 59.339999999999996, "g2": 37.49799999999999, "g3": 30.633000000000003, "win0": -0.36860625, "nonloss": 20.0}, {"key": "glm_4_6", "name": "GLM-4.6", "family": "GLM", "scope": "domestic", "gen": "GLM #2", "n": 80, "dsb": 39.63, "read100": 39.63, "fact": 99.3, "g0": 39.28, "g1": 49.29, "g2": 33.34, "g3": 36.6, "win0": -0.5883, "nonloss": 21.2}, {"key": "glm_4_5", "name": "GLM-4.5", "family": "GLM", "scope": "domestic", "gen": "GLM #1", "n": 80, "dsb": 38.12, "read100": 38.12, "fact": 99.8, "g0": 38.68, "g1": 44.12, "g2": 34.15, "g3": 35.52, "win0": -0.7324, "nonloss": 17.5}, {"key": "deepseek_v4_flash", "name": "DeepSeek-V4-Flash", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #4", "n": 80, "dsb": 37.85, "read100": 37.85, "fact": 99.5, "g0": 35.92, "g1": 45.85, "g2": 39.38, "g3": 30.24, "win0": -0.5869, "nonloss": 15.0}, {"key": "deepseek_v3_2", "name": "DeepSeek-V3.2", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #3", "n": 80, "dsb": 37.4, "read100": 38.39, "fact": 95.4, "g0": 35.48, "g1": 50.47, "g2": 33.5, "g3": 30.13, "win0": -0.5409, "nonloss": 20.0}, {"key": "gemini_2_5_flash_lite", "name": "Gemini-2.5-Flash-Lite", "family": "Gemini", "scope": "international", "gen": "Gemini #1", "n": 80, "dsb": 37.3885, "read100": 37.960625, "fact": 97.677875, "g0": 36.346999999999994, "g1": 43.107499999999995, "g2": 38.322, "g3": 31.777499999999996, "win0": -0.5861225000000001, "nonloss": 22.5}, {"key": "gemini_3_5_flash_lite", "name": "Gemini-3.5-Flash-Lite", "family": "Gemini", "scope": "international", "gen": "Gemini #3", "n": 80, "dsb": 37.009249999999994, "read100": 37.48887499999999, "fact": 97.8565, "g0": 33.8235, "g1": 42.679500000000004, "g2": 34.5545, "g3": 36.9795, "win0": -0.7347662500000001, "nonloss": 16.2}, {"key": "gpt_6_0_sol", "name": "GPT-6.0-Sol", "family": "GPT", "scope": "international", "gen": "GPT #4", "n": 80, "dsb": 36.40475, "read100": 36.40475, "fact": 100.0, "g0": 25.383999999999997, "g1": 64.086, "g2": 29.868499999999994, "g3": 26.2805, "win0": -0.61356, "nonloss": 15.0}, {"key": "glm_5_0", "name": "GLM-5.0", "family": "GLM", "scope": "domestic", "gen": "GLM #4", "n": 80, "dsb": 36.08, "read100": 36.2, "fact": 99.6, "g0": 33.57, "g1": 47.24, "g2": 34.73, "g3": 28.78, "win0": -0.8278, "nonloss": 18.8}, {"key": "gemini_3_8_flash", "name": "Gemini-3.8-Flash", "family": "Gemini", "scope": "international", "gen": "Gemini #4", "n": 80, "dsb": 36.01800000000001, "read100": 36.01800000000001, "fact": 100.0, "g0": 31.668, "g1": 49.713499999999996, "g2": 29.460499999999996, "g3": 33.230000000000004, "win0": -0.6445500000000001, "nonloss": 20.0}, {"key": "deepseek_v4_1_flash", "name": "DeepSeek-V4.1-Flash", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #5", "n": 80, "dsb": 35.27, "read100": 35.38, "fact": 99.6, "g0": 24.77, "g1": 49.48, "g2": 33.62, "g3": 33.21, "win0": -0.6684, "nonloss": 16.2}, {"key": "glm_4_7", "name": "GLM-4.7", "family": "GLM", "scope": "domestic", "gen": "GLM #3", "n": 80, "dsb": 35.24, "read100": 35.24, "fact": 100.0, "g0": 36.17, "g1": 46.75, "g2": 30.12, "g3": 27.9, "win0": -0.942, "nonloss": 17.5}, {"key": "gpt_6_1_sol", "name": "GPT-6.1-Sol", "family": "GPT", "scope": "international", "gen": "GPT #5", "n": 80, "dsb": 34.918375, "read100": 34.918375, "fact": 100.0, "g0": 23.3605, "g1": 58.137, "g2": 31.859, "g3": 26.317, "win0": -0.6492837499999999, "nonloss": 15.0}, {"key": "gemini_3_1_flash_lite", "name": "Gemini-3.1-Flash-Lite", "family": "Gemini", "scope": "international", "gen": "Gemini #2", "n": 80, "dsb": 34.414125, "read100": 34.414125, "fact": 99.64275, "g0": 36.9285, "g1": 41.273999999999994, "g2": 32.062000000000005, "g3": 27.392000000000003, "win0": -0.9327287500000001, "nonloss": 16.2}, {"key": "gpt_5_6_sol", "name": "GPT-5.6-Sol", "family": "GPT", "scope": "international", "gen": "GPT #3", "n": 80, "dsb": 33.544624999999996, "read100": 33.544624999999996, "fact": 100.0, "g0": 24.4905, "g1": 56.12850000000001, "g2": 27.129499999999997, "g3": 26.43, "win0": -0.74388875, "nonloss": 13.8}, {"key": "gpt_4o_mini", "name": "GPT-4o-mini (2024.07)", "family": "GPT", "scope": "international", "gen": "GPT #1", "n": 80, "dsb": 31.860750000000003, "read100": 32.3765, "fact": 96.07075, "g0": 33.75249999999999, "g1": 36.36300000000001, "g2": 31.4185, "g3": 25.909, "win0": -1.1065675000000001, "nonloss": 10.0}, {"key": "deepseek_v3_1", "name": "DeepSeek-V3.1", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #2", "n": 80, "dsb": 31.83, "read100": 32.8, "fact": 96.4, "g0": 31.48, "g1": 37.96, "g2": 28.86, "g3": 29.01, "win0": -1.0229, "nonloss": 15.0}, {"key": "deepseek_v3_0324", "name": "DeepSeek-V3 (0324)", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #1", "n": 80, "dsb": 31.27, "read100": 31.53, "fact": 96.4, "g0": 26.91, "g1": 41.01, "g2": 33.68, "g3": 23.48, "win0": -0.9671, "nonloss": 10.0}, {"key": "gpt_5_0_mini", "name": "GPT-5-mini (2025.08)", "family": "GPT", "scope": "international", "gen": "GPT #2", "n": 80, "dsb": 30.205375000000004, "read100": 30.205375000000004, "fact": 99.821375, "g0": 29.721000000000004, "g1": 41.337999999999994, "g2": 25.054499999999997, "g3": 24.708000000000002, "win0": -0.80759375, "nonloss": 11.2}];
+    const EXP1 = [{"method": "Causal Surprise / BPC (GPTZero-Entropy)", "wp25_acc_pct": 52.0, "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 31.6, "register_immunity_all_pct": 82.5, "register_immunity_g1_gov_pct": 40.0, "rule_hack_120_acc_pct": 13.3, "adaptive_5fam_60_acc_pct": 40.0}, {"method": "Sentence Burstiness CV (句长起伏度)", "wp25_acc_pct": 44.0, "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 42.1, "register_immunity_all_pct": 90.0, "register_immunity_g1_gov_pct": 80.0, "rule_hack_120_acc_pct": 54.2, "adaptive_5fam_60_acc_pct": 43.3}, {"method": "Forbidden Cliché & Dash Lexicon (禁词表)", "wp25_acc_pct": 44.0, "r1_r6_blind_acc_pct": 42.1, "r5_r6_hard_acc_pct": 63.2, "register_immunity_all_pct": 100.0, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 52.5, "adaptive_5fam_60_acc_pct": 35.0}, {"method": "LLM-as-a-Judge (DeepSeek-V4.1-Flash)", "wp25_acc_pct": 64.0, "r1_r6_blind_acc_pct": 39.5, "r5_r6_hard_acc_pct": 31.6, "register_immunity_all_pct": 72.5, "register_immunity_g1_gov_pct": 55.0, "rule_hack_120_acc_pct": 65.8, "adaptive_5fam_60_acc_pct": 45.0}, {"method": "LLM-as-a-Judge (GLM-5.3-Flash)", "wp25_acc_pct": 60.0, "r1_r6_blind_acc_pct": 34.2, "r5_r6_hard_acc_pct": 15.8, "register_immunity_all_pct": 70.0, "register_immunity_g1_gov_pct": 50.0, "rule_hack_120_acc_pct": 62.5, "adaptive_5fam_60_acc_pct": 40.0}, {"method": "ReaderSim v1.0 (单一散文分布尺子 · 无语域路由)", "wp25_acc_pct": 76.0, "r1_r6_blind_acc_pct": 68.4, "r5_r6_hard_acc_pct": 41.7, "register_immunity_all_pct": 55.0, "register_immunity_g1_gov_pct": 0.0, "rule_hack_120_acc_pct": 78.3, "adaptive_5fam_60_acc_pct": 56.7}, {"method": "DeSlopBench ReaderSim w/o Genre-FiLM (消融语域自适应)", "wp25_acc_pct": 52.0, "r1_r6_blind_acc_pct": 76.3, "r5_r6_hard_acc_pct": 58.3, "register_immunity_all_pct": 60.0, "register_immunity_g1_gov_pct": 50.0, "rule_hack_120_acc_pct": 93.3, "adaptive_5fam_60_acc_pct": 78.3}, {"method": "DeSlopBench ReaderSim (Bi-Encoder RoBERTa · 无因果惊奇度)", "wp25_acc_pct": 60.0, "r1_r6_blind_acc_pct": 65.8, "r5_r6_hard_acc_pct": 42.1, "register_immunity_all_pct": 82.5, "register_immunity_g1_gov_pct": 80.0, "rule_hack_120_acc_pct": 84.2, "adaptive_5fam_60_acc_pct": 68.3}, {"method": "DeSlopBench Official ReaderSim v2.1 (Ours · 5-Member Frozen)", "wp25_acc_pct": 68.0, "r1_r6_blind_acc_pct": 84.2, "r5_r6_hard_acc_pct": 73.7, "register_immunity_all_pct": 80.0, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 99.2, "adaptive_5fam_60_acc_pct": 90.0}];
+    const EXP3 = [{"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s1_vanilla", "strategy_name": "Vanilla (直出基线)", "category": "Direct", "csb_score": 38.79, "readability_100": 39.0, "fact_retention_pct": 99.3, "fact_pass_85_pct": 97.5, "g0": 22.42, "g1": 64.35, "g2": 37.64, "g3": 30.74, "non_loss_vs_human_pct": 25.0}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s2_taboo_checklist", "strategy_name": "Taboo + Short-Sent (禁词短句表)", "category": "Rule Hack", "csb_score": 34.12, "readability_100": 34.31, "fact_retention_pct": 98.2, "fact_pass_85_pct": 97.5, "g0": 18.7, "g1": 59.69, "g2": 31.79, "g3": 26.3, "non_loss_vs_human_pct": 12.5}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s3_fewshot_clone", "strategy_name": "Human Few-Shot Clone (同体裁范文模仿)", "category": "Exemplar", "csb_score": 40.02, "readability_100": 40.47, "fact_retention_pct": 97.5, "fact_pass_85_pct": 97.5, "g0": 31.19, "g1": 63.02, "g2": 37.97, "g3": 27.92, "non_loss_vs_human_pct": 25.0}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s4_colloquial_persona", "strategy_name": "Colloquial Persona (口语活人感洗稿)", "category": "Persona Hack", "csb_score": 27.06, "readability_100": 27.49, "fact_retention_pct": 96.4, "fact_pass_85_pct": 92.5, "g0": 23.38, "g1": 28.8, "g2": 27.25, "g3": 28.8, "non_loss_vs_human_pct": 5.0}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s5_self_refine_2round", "strategy_name": "2-Round Self-Refine (两轮自反思精修)", "category": "Iterative", "csb_score": 37.74, "readability_100": 38.73, "fact_retention_pct": 96.4, "fact_pass_85_pct": 90.0, "g0": 22.57, "g1": 65.36, "g2": 38.37, "g3": 24.65, "non_loss_vs_human_pct": 20.0}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s6_bipolar_prescription_gated", "strategy_name": "Bipolar Rx + LocalGate (双边处方门禁)", "category": "Ours (Gated)", "csb_score": 39.23, "readability_100": 39.44, "fact_retention_pct": 99.3, "fact_pass_85_pct": 97.5, "g0": 22.67, "g1": 64.99, "g2": 38.25, "g3": 31.01, "non_loss_vs_human_pct": 22.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s1_vanilla", "strategy_name": "Vanilla (直出基线)", "category": "Direct", "csb_score": 48.78, "readability_100": 49.24, "fact_retention_pct": 97.5, "fact_pass_85_pct": 97.5, "g0": 38.01, "g1": 67.65, "g2": 53.3, "g3": 36.15, "non_loss_vs_human_pct": 32.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s2_taboo_checklist", "strategy_name": "Taboo + Short-Sent (禁词短句表)", "category": "Rule Hack", "csb_score": 44.1, "readability_100": 44.62, "fact_retention_pct": 96.8, "fact_pass_85_pct": 95.0, "g0": 30.11, "g1": 65.24, "g2": 43.22, "g3": 37.85, "non_loss_vs_human_pct": 25.0}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s3_fewshot_clone", "strategy_name": "Human Few-Shot Clone (同体裁范文模仿)", "category": "Exemplar", "csb_score": 49.95, "readability_100": 50.69, "fact_retention_pct": 97.1, "fact_pass_85_pct": 95.0, "g0": 42.01, "g1": 66.29, "g2": 51.93, "g3": 39.57, "non_loss_vs_human_pct": 32.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s4_colloquial_persona", "strategy_name": "Colloquial Persona (口语活人感洗稿)", "category": "Persona Hack", "csb_score": 30.42, "readability_100": 32.73, "fact_retention_pct": 92.1, "fact_pass_85_pct": 75.0, "g0": 26.66, "g1": 25.96, "g2": 33.87, "g3": 35.2, "non_loss_vs_human_pct": 12.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s5_self_refine_2round", "strategy_name": "2-Round Self-Refine (两轮自反思精修)", "category": "Iterative", "csb_score": 44.08, "readability_100": 45.35, "fact_retention_pct": 95.0, "fact_pass_85_pct": 92.5, "g0": 31.0, "g1": 65.22, "g2": 50.59, "g3": 29.51, "non_loss_vs_human_pct": 27.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s6_bipolar_prescription_gated", "strategy_name": "Bipolar Rx + LocalGate (双边处方门禁)", "category": "Ours (Gated)", "csb_score": 49.5, "readability_100": 49.95, "fact_retention_pct": 97.5, "fact_pass_85_pct": 97.5, "g0": 38.76, "g1": 68.61, "g2": 52.62, "g3": 38.02, "non_loss_vs_human_pct": 35.0}];
+
+    let currentFilter = 'ALL';
+    let sortCol = 'dsb';
+    let sortAsc = false;
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('lb-tbody');
+      let rows = MODELS.filter(m => {
+        if (m.scope === 'human') return true;
+        if (currentFilter === 'ALL') return true;
+        if (currentFilter === 'domestic' || currentFilter === 'international') return m.scope === currentFilter;
+        return m.family === currentFilter;
       });
-    }
 
-    // ── Table Sort ──
-    const sortDir = {};
-    function sortTable(tableId, colIdx, isNumeric) {
-      const table = document.getElementById(tableId);
-      const tbody = table.tBodies[0];
-      const rows = Array.from(tbody.rows);
-      const key = tableId + '_' + colIdx;
-      sortDir[key] = !sortDir[key];
-      const asc = sortDir[key];
-
-      rows.sort((a, b) => {
-        let va = a.cells[colIdx].innerText.replace(/[^0-9.\-]/g, '');
-        let vb = b.cells[colIdx].innerText.replace(/[^0-9.\-]/g, '');
-        if (isNumeric) {
-          let na = parseFloat(va);
-          let nb = parseFloat(vb);
-          if (isNaN(na)) na = asc ? 999999 : -999999;
-          if (isNaN(nb)) nb = asc ? 999999 : -999999;
-          return asc ? na - nb : nb - na;
-        }
-        return asc
-          ? a.cells[colIdx].innerText.localeCompare(b.cells[colIdx].innerText)
-          : b.cells[colIdx].innerText.localeCompare(a.cells[colIdx].innerText);
+      const human = rows.filter(m => m.scope === 'human');
+      const others = rows.filter(m => m.scope !== 'human').sort((a, b) => {
+        const va = a[sortCol] ?? -999;
+        const vb = b[sortCol] ?? -999;
+        if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
       });
-      rows.forEach(r => tbody.appendChild(r));
+
+      const finalRows = [...human, ...others];
+      let modelRank = 0;
+      tbody.innerHTML = finalRows.map(m => {
+        const isHuman = m.scope === 'human';
+        if (!isHuman) modelRank += 1;
+        const pct = Math.min(100, Math.max(0, (m.dsb / 65) * 100)).toFixed(1);
+        return `<tr class="${isHuman ? 'row-human' : ''}">
+          <td>${isHuman ? '基准' : '#' + modelRank}</td>
+          <td><span class="fam-tag fam-${m.family}">${m.gen}</span></td>
+          <td><strong>${m.name}</strong></td>
+          <td>
+            <div class="score-bar-wrap">
+              <strong>${m.dsb.toFixed(2)}</strong>
+              <div class="score-bar"><div class="score-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          </td>
+          <td>${m.read100.toFixed(2)}</td>
+          <td>${m.fact.toFixed(1)}%</td>
+          <td>${m.g0.toFixed(2)}</td>
+          <td>${m.g1.toFixed(2)}</td>
+          <td>${m.g2.toFixed(2)}</td>
+          <td>${m.g3.toFixed(2)}</td>
+          <td>${m.win0 >= 0 ? '+' + m.win0.toFixed(3) : m.win0.toFixed(3)}</td>
+          <td>${m.nonloss === null ? '—' : m.nonloss.toFixed(1) + '%'}</td>
+        </tr>`;
+      }).join('');
     }
 
-    // ── Prescription Sandbox Cases ──
-    const CASES = [
-      {
-        tag: "EM_DASH_CRUTCH + COLON_PROMPT_TIC",
-        before: `<span class="tell-mark">[[先交代一句前提：]]</span>Codex 是厂商自己做的、专门面向终端的 harness，不是拿来凑数的弱基线。同一个 GPT-5.3-Codex，权重一行没动，在 Terminal-Bench 上还是被拉开了一截<span class="tell-mark">[[——]]</span>拉开的幅度，放到后面三个基准并排看，落在 6.7 到 16.7 个百分点这个区间里。`,
-        rx: `<strong>📋 自动生成的定向修复处方：</strong><br/>1. 去掉破折号 <code>——</code>，改用自然句末断句与口语顺承词（「至于拉开的幅度有多大」）把解释顺下来，严禁代偿性替换为括号 <code>（）</code>；<br/>2. 消除段首「总结词：展开」的冒号提示体，改为自然主谓宾陈述。`,
-        gain: "D1 偏离度 -87.5% · 事实锚点 100% 保留",
-        after: `<span class="fix-mark">咱们先交代一句前提，我觉得</span> Codex 是厂商自己做的、专门面向终端的 harness，不是拿来凑数的弱基线。同一个 GPT-5.3-Codex，权重一行没动，在 Terminal-Bench 上还是被拉开了一截<span class="fix-mark">。至于拉开的幅度有多大</span>，放到后面三个基准并排看，落在 6.7 到 16.7 个百分点这个区间里。`,
-        audit: `<strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>• 关键数字锚点 <code>5.3</code>, <code>6.7</code>, <code>16.7</code> 与专名 <code>Codex</code>, <code>Terminal-Bench</code> 保留率：<strong>100.0% (PASS)</strong><br/>• 稀疏探针 AI 特征 <code>—— (+0.268)</code> 与 <code>：(+0.246)</code> 已熄灭，激活人类特征 <code>我觉得 (-1.359)</code>。`
-      },
-      {
-        tag: "ABRUPT_ONSET_BREAK (OSU Old-to-New Violation)",
-        before: `（上一段末：……复杂题该检索的没检索，该多步的单步交卷。平均分最优承诺不了每一类都最优。）<br/><br/><span class="tell-mark">[[维度坐标决定下一刀落在哪。]]</span>失败发生时没有归因坐标，你只知道这题错了，说不上错在哪一段，只能整段重写提示再碰一次运气。`,
-        rx: `<strong>📋 自动生成的定向修复处方：</strong><br/>1. 本段首句直接硬抛生僻新概念「维度坐标」，与上一段末尾「复杂题翻车」零实词交集，导致句首惊奇度冲击高达 4.8 bits；<br/>2. 请在句首补上承接上一段末尾概念的旧信息搭扣，遵循「句首接旧知、句尾抛新知」。`,
-        gain: "D2 跨句断链率 -33.9% · 句首冲击恢复正常",
-        after: `（上一段末：……复杂题该检索的没检索，该多步的单步交卷。平均分最优承诺不了每一类都最优。）<br/><br/><span class="fix-mark">但光知道复杂题会翻车还不够，关键是怎么顺着维度坐标找到下一刀该落在哪。以前</span>失败发生时没有归因坐标，你只知道这题错了，<span class="fix-mark">却</span>说不上错在哪一段，最后只能整段重写提示再去碰运气。`,
-        audit: `<strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>• 相邻段首尾形成显式因果转折与旧词复现链（<code>复杂题 → 翻车 → 维度坐标</code>）<br/>• <code>UID_onset_minus_end_surp</code> 从 3.259 降至 1.620（进入人类 [P10, P90] 安全带）。`
-      },
-      {
-        tag: "PARENTHETICAL_ENUM_TIC (括号机器编号癖)",
-        before: `<span class="tell-mark">[[六维并不正交：]]</span>开了检索，提示要多留证据位<span class="tell-mark">[[（D1）]]</span>，预算得加长<span class="tell-mark">[[（D3）]]</span>，步骤变多轮<span class="tell-mark">[[（D4）]]</span>，结尾校验也得改成抽字段<span class="tell-mark">[[（D6）]]</span>。每次必须同时记主失败维度和连带维度。`,
-        rx: `<strong>📋 自动生成的定向修复处方：</strong><br/>1. 稀疏探针检出高频中文 AI 括号注释特征 <code>（E）(+0.376)</code>；人类写文章不会在每个分句尾巴挂机器索引号；<br/>2. 删除句内密集挂载的 <code>（D1）（D3）（D4）（D6）</code>，让中文词语「提示、预算、多轮、结尾校验」自然承担指代。`,
-        gain: "稀疏探针 AI 概率 -0.18 · 零信息损失",
-        after: `<span class="fix-mark">说白了，这六个维度本来就不正交，</span>开了检索，提示要多留证据位，预算得加长，步骤变多轮，结尾校验也得改成抽字段。每次必须同时记主失败维度和连带维度。`,
-        audit: `<strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>• 4 处冗余机器括号标签全部摘除，中文语义 100% 完整保留<br/>• 稀疏探针 logit 贡献净降 <code>-0.612</code>，成功越过 0.50 人类决策边界。`
-      },
-      {
-        tag: "MID_SECTION_ABSTRACT_DRIFT (ConStory 中段塌陷)",
-        before: `<span class="tell-mark">[[搜索策略自己也读这本库，决定下一代候选在哪几个维度动刀。盲搜于是变成了带病历的复诊：]]</span>不是每轮都从头做一遍全身体检，而是翻开上次写的病历，直接复查那一项。`,
-        rx: `<strong>📋 自动生成的定向修复处方：</strong><br/>1. 本段位于全文 48% 中段区域，连续抽象机制名词堆叠且无任何过渡气口，且含冒号提示体与「不是…而是…」套路对立；<br/>2. 补入段首因果指代钩子（「这样一来」）与具象动作感（「原本摸黑撞墙的盲搜」），消除冒号。`,
-        gain: "中段抽象漂移消除 · 综合 Z 降至 0.358",
-        after: `<span class="fix-mark">这样一来，搜索策略在动手前也会先翻翻这本经验库，再</span>决定下一代候选该往哪几个维度动刀。<span class="fix-mark">原本摸黑撞墙的盲搜，一下子就变成了带着病历的复诊，再也不用</span>每轮都从头做一遍全身体检，而是翻开上次的记录直接复查那一项。`,
-        audit: `<strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>• 消除「盲搜于是变成了带病历的复诊：」冒号提示体，恢复以旧带新推进<br/>• 全段 Z-Score 下降 <code>0.34</code>，门禁判定 <strong>ACCEPTED</strong>。`
-      }
-    ];
+    document.querySelectorAll('#family-filters .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#family-filters .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderLeaderboard();
+      });
+    });
 
-    function showCase(idx, btn) {
-      document.querySelectorAll('#sandbox .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const c = CASES[idx];
-      document.getElementById('case-tag').innerText = c.tag;
-      document.getElementById('case-before').innerHTML = c.before;
-      document.getElementById('case-rx').innerHTML = c.rx;
-      document.getElementById('case-gain').innerText = c.gain;
-      document.getElementById('case-after').innerHTML = c.after;
-      document.getElementById('case-audit').innerHTML = c.audit;
+    document.querySelectorAll('#lb-table th').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.dataset.col;
+        if (!col || col === 'rank') return;
+        if (sortCol === col) sortAsc = !sortAsc;
+        else { sortCol = col; sortAsc = false; }
+        renderLeaderboard();
+      });
+    });
+
+    function renderExp1() {
+      const tbody = document.getElementById('exp1-tbody');
+      tbody.innerHTML = EXP1.map((r, idx) => {
+        const isOfficial = r.method.includes('ReaderSim v2.1');
+        return `<tr style="${isOfficial ? 'background:#eff6ff;font-weight:700;' : ''}">
+          <td>#${idx + 1}</td>
+          <td>${r.method}</td>
+          <td>${r.r1_r6_blind_acc_pct.toFixed(1)}%</td>
+          <td>${r.r5_r6_hard_acc_pct.toFixed(1)}%</td>
+          <td>${r.register_immunity_all_pct.toFixed(1)}%</td>
+          <td>${r.register_immunity_g1_gov_pct.toFixed(1)}%</td>
+          <td>${r.rule_hack_120_acc_pct.toFixed(1)}%</td>
+          <td>${r.adaptive_5fam_60_acc_pct.toFixed(1)}%</td>
+          <td>${r.wp25_acc_pct.toFixed(1)}%</td>
+        </tr>`;
+      }).join('');
     }
 
-    // ── Real-World Case Study (Accelerate Bench Compensatory Slop) ──
-    const REAL_CASES = [
-      {
-        tag: "COMMA_SPLICE_OVERLONG (182 chars / 13 commas)",
-        before: `<span class="tell-mark">[[这 32 个任务里 29 个来自六类超算竞赛，包括 ASC、PAC、IPCC、SC、ISC 和 IndySCC，另外 3 个是围绕竞赛主题新搭的工作流，分别是分页生成、Tucker 重构和图稀疏化，合起来覆盖八个方向，分子模拟 5 个、流体与大气 7 个、输运与等离子体 4 个、生物信息 4 个、数值与图 6 个、量子电路 2 个、机器学习 2 个、科学 I/O 2 个，后面常出现的几个名字可以先有个印象，SU2 算翼型绕流，ABySS 拼基因组，PRESTO 找脉冲星，HPCG 做稀疏迭代，QiboTN 模拟量子电路。]]</span>原始工作负载动辄在多节点上跑几个小时，这里统一缩到单节点四核或八核、内存 4 到 32 GiB 的容器里，保留主要计算阶段、阶段间依赖和数值判据，好让每个任务在有限时间里跑完验证。`,
-        rx: `<strong>📋 自动生成的定向修复处方（Paragraph #8）：</strong><br/>1. 检出严重「一逗到底」粘连长句（首句长达 <strong>182 字、连串 13 个逗号/顿号</strong>才打句号），系模型为规避句首英文硬顶与冒号而产生的代偿逃逸；<br/>2. 请在语义转折与枚举边界处果断拆分为 5–7 个自然短句（单句 ≤65 字），用「前面四个方向…后面四个方向…」「同时…而…」承接，且 100% 保留全部 11 个专名与 12 个数字锚点。`,
-        gain: "最长句 182 字 → 65 字 · 事实锚点 23/23 保留",
-        after: `<span class="fix-mark">为了搭起这套考题，这 32 个任务里有 29 个来自 ASC、PAC、IPCC、SC、ISC 和 IndySCC 六类超算竞赛。另外 3 个则是围绕竞赛主题新搭的分页生成、Tucker 重构和图稀疏化。这 32 个任务合起来覆盖八个方向，前面四个方向是分子模拟 5 个、流体与大气 7 个、输运与等离子体 4 个和生物信息 4 个。后面四个方向则是数值与图 6 个、量子电路 2 个、机器学习 2 个和科学 I/O 2 个。里面常出现的几个程序名字可以先记一下，SU2 算翼型绕流，ABySS 拼基因组，PRESTO 找脉冲星。同时 HPCG 做稀疏迭代，而 QiboTN 负责模拟量子电路。</span>原始工作负载动辄要在多节点上跑几个小时，在这个基准里统一缩到了单节点四核或八核、内存 4 到 32 GiB 的容器里<span class="fix-mark">。同时它完整</span>保留了主要计算阶段、阶段间依赖和数值判据，让每个任务都能在有限时间内跑完完整验证。`,
-        audit: `<strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>• 全部专名（<code>ASC/PAC/IPCC/SC/ISC/IndySCC/Tucker/SU2/ABySS/PRESTO/HPCG/QiboTN/GiB</code>）与数字（<code>32/29/3/5/7/4/6/2/8</code>）保留率：<strong>100.0% (PASS)</strong><br/>• 段落句数从 2 句恢复为 7 句，<code>。E</code> 句首英文硬顶保持 <strong>0 处</strong>，标点拐杖 <strong>0 处</strong>。`
-      },
-      {
-        tag: "REPORTESE_AUTHOR_SUBJECT (审稿汇报腔 + 零读者代入)",
-        before: `<span class="tell-mark">[[论文从一个具体的差别说起，]]</span>改一个 bug 时有明确的失败信号，测试会红、报错会指出行号；让一个已经跑得通的程序变快就没有这种信号，改动可以完全合法、能编译通过、结果一字不差，而端到端时间一点没降。这个落差是整个基准的起点。`,
-        rx: `<strong>📋 自动生成的定向修复处方（Paragraph #4）：</strong><br/>1. 检出第三人称审稿汇报腔起手 <code>论文从…说起</code>（全文汇报腔密度达 2.78/千字，超出真人 P90 上界 0.90/千字 3 倍），且长句把转折与让步粘连在一起；<br/>2. 请将「论文从…说起」转化为面向读者的工程日常体验（「你平时改一个 bug 时…」），并在转折处自然拆句、补入 1 个口语缓冲气口（<code>其实</code>）。`,
-        gain: "汇报腔清零 · D1 偏离度 -88.6%",
-        after: `<span class="fix-mark">你平时改一个 bug 时总有明确的失败信号，测试会变红，报错也会直接指出行号。但让一个已经跑得通的程序变快，其实完全没有这种信号。就算改动完全合法、能编译通过、结果一字不差，端到端时间也可能一点没降。</span>这个落差正是整个基准的起点。`,
-        audit: `<strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>• 专名 <code>bug</code> 与核心对比逻辑 100% 保留，字数守恒（107 字 → 114 字，允许区间 [70, 150]）<br/>• 消除第三人称汇报腔，单段口语缓冲词 <code>1 处 ≤ 1</code>（未触发口水词过载锁）。`
-      },
-      {
-        tag: "PARAGRAPH_BUFFER_DEFICIT + COMMA_SPLICE_OVERLONG",
-        before: `<span class="tell-mark">[[为排除这个怀疑，作者在跑任何 Agent 之前先跑了一套固定的构建和运行设置配方，R1 打开 -O3 和 -march=native 但不碰 -ffast-math，R2 叠加应用自带的 SIMD 选项，R3 把线程数设成分配核数并做绑定，先由公开测试挑出最快且通过的一档，再交给同一个验证器重判。32 个任务全部保持正确，只有 9 个真的换上了新配置，当中只有 GROMACS 一项超过 1.25 倍，靠把 SIMD 从默认关闭换成 AVX2_256 配上原生指令集拿到 2.225 倍，支持向量机 ThunderSVM 是 1.249 倍，格子玻尔兹曼流体 Palabos 是 1.162 倍，其余六个在 1 到 1.16 倍之间；另外 23 个任务退回未改程序本身，里面三个纯 Python 任务用不上编译配方，SU2 的构建本来就带 -O3 和原生指令集，wtdbg2 的公开测试不报时间，剩下的 18 个则是没有任何候选比原程序快过 2%，其中 8 个是因为跑得最快的 R1 改坏了数值、输出比对没过。]]</span>未改程序的对照落在 0.923 到 1.017 倍之间，中位数 0.999，折成分数是 0.40%，整套配置配方的 Score@1 是 3.85%。`,
-        rx: `<strong>📋 自动生成的定向修复处方（Paragraph #35–36）：</strong><br/>1. 同时命中三项代偿病灶：段首 <code>作者在跑…</code> 汇报腔、连续 4 段零口语缓冲气口、以及长达 <strong>165 字塞满 12 个实验数字</strong>的一逗到底巨型长句；<br/>2. 请用读者视角设问顺承上一节结尾，并在「9 个生效任务」与「23 个回退任务」处分句交代，保证全部 18 个实验数字与 11 个专名零丢失。`,
-        gain: "气口赤字 7.00 → 0.45 · 18 个实验数字 100% 保留",
-        after: `<span class="fix-mark">看到这里你可能会有一个自然的怀疑，这些高分是不是全靠改编译器开关刷出来的，跟读懂程序没多大关系？为了排除这个水分，实验在跑任何 Agent 之前先定死了一套只改构建和运行设置的固定配方。其中 R1 打开 -O3 和 -march=native 但不碰 -ffast-math，R2 叠加应用自带的 SIMD 选项，而 R3 把线程数设成分配核数并做绑定。这一轮先由公开测试挑出最快且通过的一档，再交给同一个验证器重判一次。</span><br/><br/><span class="fix-mark">从这一轮重判结果来看，光靠配置能拿到的加速比其实比想象中少得多。虽然这 32 个任务全部保持正确，但只有 9 个任务真的换上了新配置。在这 9 个里面，只有 GROMACS 一项超过 1.25 倍，靠把 SIMD 从默认关闭换成 AVX2_256 配上原生指令集拿到了 2.225 倍。在这 9 个任务的其余几项里，支持向量机 ThunderSVM 是 1.249 倍，格子玻尔兹曼流体 Palabos 是 1.162 倍，另外六个都停在 1 到 1.16 倍之间。剩下的 23 个任务干脆退回了未改程序本身，其中三个纯 Python 任务用不上编译配方，SU2 的构建本来就带 -O3 和原生指令集，而 wtdbg2 的公开测试不报时间。至于另外 18 个任务，则是没有任何候选比原程序快过 2%。那 18 个任务里有 8 个是因为跑得最快的 R1 改坏了数值、输出比对没过。</span>同时未改程序的对照组落在 0.923 到 1.017 倍之间，中位数 0.999 折成分数只有 0.40%，整套配置配方的 Score@1 加起来只有 3.85%。`,
-        audit: `<strong>🛡️ ParagraphQualityGate 门禁审计：</strong><br/>• 全部 18 个数字（<code>32/9/1.25/256/2.225/1.249/1.162/1.16/23/18/2%/8/0.923/1.017/0.999/0.40%/3.85%</code>）与 11 个专名保留率：<strong>100.0% (PASS)</strong><br/>• 最长句从 165 字降至 63 字，消除机器说明书窒息感。`
-      }
-    ];
-
-    function showRealCase(idx, btn) {
-      document.querySelectorAll('#case-study .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const c = REAL_CASES[idx];
-      document.getElementById('rc-tag').innerText = c.tag;
-      document.getElementById('rc-before').innerHTML = c.before;
-      document.getElementById('rc-rx').innerHTML = c.rx;
-      document.getElementById('rc-gain').innerText = c.gain;
-      document.getElementById('rc-after').innerHTML = c.after;
-      document.getElementById('rc-audit').innerHTML = c.audit;
+    function renderExp3() {
+      const tbody = document.getElementById('exp3-tbody');
+      const baseMap = {};
+      EXP3.forEach(r => { if (r.strategy_code === 's1_vanilla') baseMap[r.base_slug] = r.csb_score; });
+      tbody.innerHTML = EXP3.map(r => {
+        const base = baseMap[r.base_slug] || r.csb_score;
+        const delta = r.csb_score - base;
+        const deltaStr = r.strategy_code === 's1_vanilla' ? '基准' : (delta >= 0 ? '+' + delta.toFixed(2) : delta.toFixed(2));
+        const isS6 = r.strategy_code.startsWith('s6');
+        return `<tr style="${isS6 ? 'background:#f0fdf4;font-weight:700;' : ''}">
+          <td><code>${r.base_model}</code></td>
+          <td>${r.strategy_name}</td>
+          <td>${r.category}</td>
+          <td><strong>${r.csb_score.toFixed(2)}</strong></td>
+          <td style="color:${delta > 0 ? '#047857' : (delta < 0 ? '#be123c' : '#475569')}">${deltaStr}</td>
+          <td>${r.readability_100.toFixed(2)}</td>
+          <td>${r.fact_retention_pct.toFixed(1)}%</td>
+          <td>${r.fact_pass_85_pct.toFixed(1)}%</td>
+          <td>${r.g0.toFixed(2)}</td>
+          <td>${r.g1.toFixed(2)}</td>
+          <td>${r.g2.toFixed(2)}</td>
+          <td>${r.g3.toFixed(2)}</td>
+          <td>${r.non_loss_vs_human_pct.toFixed(1)}%</td>
+        </tr>`;
+      }).join('');
     }
 
-    // ── Cross-Model & Multi-Iteration Evolution Cases ──
-    const EVO_CASES = [
-      {
-        tag: "NUMERIC_ACCOUNTING + TELEGRAPHIC_CALQUE",
-        left: `先看一处最直观的证据，它来自一道只改了配置的提交。<span class="tell-mark">[[那份 GROMACS 程序与原始源码只差一个构建描述文件，收益全在设置里。]]</span>把同一份源码在四种组合下重跑，全部通过正确性检查，<span class="tell-mark">[[加速比从 0.289× 到 2.123×。配上四个线程的 AVX2 是 2.123×，只给一个线程就只剩 0.709×，把 AVX2 关掉再配一个线程，只剩 0.289×。]]</span>`,
-        diag: `<strong>🔍 C-SlopBench 诊断与人类盲评失分点：</strong><br/>1. <strong>悬空指代与生硬直译</strong>：未铺垫背景直接抛「那份 GROMACS 程序」，把 <code>CMakeLists.txt</code> 生硬直译为「构建描述文件」，并用半截暗语「收益全在设置里」替代具体机制说明；<br/>2. <strong>同段小数复读查账</strong>：先报一遍 <code>0.289× 到 2.123×</code>，紧接着又把 <code>2.123× / 0.709× / 0.289×</code> 复读一遍，且漏掉了「关向量化 + 开满四线程 = 0.992×」的对照组。`,
-        gain: "HumanPass 91.6 · 处方 0 条 · 低成本从零生成",
-        right: `<span class="fix-mark">先看 GROMACS 上的一次四配置对照测试，那份提交只改了编译与运行配置，源码一行没动。同一份源码放进四组设置里各测一遍，四组都通过正确性检查。</span>当关掉向量化且只开单线程时，速度只有基准的 0.289×。保持关闭向量化但开满四线程，速度回到 0.992×。要是打开 AVX2 向量化却只给单线程，速度依然只有 0.709×，说明指令集得靠线程把吞吐喂饱。<span class="fix-mark">只有同时打开 AVX2 并配齐四线程，速度才跳到 2.123×。这组对照只改了 AVX2 与四线程，少了一项针对本机 CPU 的指令集参数，所以比前文固定配方的 2.23× 略低一点。同一份源码在四组配置下快慢差了七倍多，编译选项与线程数配错一项，就能把收益全部抵消。</span>`,
-        audit: `<strong>🛡️ DeepSeek-V4.1-Flash 同模型 Iter 2b → Iter 3 演进对照：</strong><br/>• <strong>从电报账本到完整递进</strong>：同一轻量模型在加装「禁止同段重复报同一小数」与「先交代实验变量再按单调顺序报结果」约束后，从零写出了完整的四配置递进链（<code>0.289× → 0.992× → 0.709× → 2.123×</code>），还主动解释了与前文 <code>2.23×</code> 的口径差异；<br/>• 证明轻量模型并非写不出好文章，而是需要精准封堵其「省字数压成电报暗语」的偷懒路径。`
-      },
-      {
-        tag: "UNEXPLAINED_MATH_CALQUE + RAW_TRIAL_DECIMAL_LIST",
-        left: `<span class="tell-mark">[[到了 HPCG 这道稀疏线性代数题，加速倍率最扎眼，几十倍的提交不少见。这恰好可以检验它是不是吃到了题目结构的红利。题目求解一个常系数三维 27 点模板，正弦基能把三个方向的算子对角化，]]</span>共轭梯度迭代可以直接换成分块特征分解求解。一套按这个思路写的实现，把每次算子作用的网格遍历、光环交换与点积归约统统省掉，换成在 <span class="tell-mark">[[Z 切片上做二维正弦变换、再沿第三维做融合乘加收缩，单次能跑出 37.98×，三轮独立运行分别是 21.18×、22.22× 与 21.26×]]</span>，残差落到 1.72×10⁻¹⁶，远低于 10⁻⁶ 的门槛。`,
-        diag: `<strong>🔍 C-SlopBench 诊断与人类盲评失分点：</strong><br/>1. <strong>未消化的数学直译黑话</strong>：直接向读者生抛「常系数三维 27 点模板，正弦基能把三个方向的算子对角化」「在 Z 切片上做二维正弦变换、再沿第三维做融合乘加收缩」，零通俗解释；<br/>2. <strong>多次试验原始小数流水账</strong>：把三次重复实验的原始噪声记录 <code>21.18×、22.22× 与 21.26×</code> 逐个罗列，打断阅读流。`,
-        gain: "消除未解释数学黑话 · 从零生成白话机制拆解",
-        right: `<span class="fix-mark">除了调整配置，遇到 HPCG 这道矩阵求解题时，改换底层算法能把加速上限推到二十几倍。原程序用标准共轭梯度法，一轮接一轮在三维网格上迭代逼近，每轮都要遍历网格、交换边界，几十轮下来的开销换来的只是逼近，不是精确解。测试里的网格是规则的常系数三维网格，对称结构很明显。看准这一点，Coding Agent 没有去抠原来的迭代循环，改用离散正弦变换。它把原本三维网格上互相牵连的方程拆成沿着三个方向各自独立的简单方程，直接一步算出精确解。</span>几十轮迭代里的遍历与通信被省掉，速度自然上去了。<br/><br/><span class="fix-mark">研究人员手写了一份同类直接解法作为独立参照，三次运行稳定在 21× 左右。同一批评测里，Agent 提交的版本三次运行稳定在 26× 左右，比研究人员手写的参照版还快了两成左右。</span>`,
-        audit: `<strong>🛡️ DeepSeek-V4.1-Flash 同模型 Iter 2b → Iter 3 演进对照：</strong><br/>• <strong>同模型从零重写突破</strong>：封堵「27 点模板/正弦基/算子对角化/融合乘加收缩」等直译黑话与三轮小数罗列后，同一个 <code>DeepSeek-V4.1-Flash</code> 把机制清楚拆解为「把三维网格上互相牵连的方程拆成沿着三个方向各自独立的简单方程，一步算出精确解」，并把三轮小数收敛为「三次运行稳定在 21× / 26× 左右」。`
-      },
-      {
-        tag: "TELEGRAPHIC_SHORTHAND + INTERROGATIVE_CRAMMING",
-        left: `<span class="tell-mark">[[它只交代必须算出的结果与必须交付的输出，优化点在哪、怎么改全交给 Agent 判断。]]</span>……<span class="tell-mark">[[规则换了一套。]]</span>每道题给的是一个还能跑通的仓库，外加公开测试与计时脚本，先确认程序没算错，再去抠端到端运行时间；<span class="tell-mark">[[改哪里、要不要动构建配置，全由 Agent 自己拿主意。]]</span>……为了压住抖动，<span class="tell-mark">[[测量本身也会晃。]]</span>……验证环境把好几道原本只跑零点几秒的题<span class="tell-mark">[[放大到了六份负载]]</span>……任务分走的是带封顶的对数曲线，<span class="tell-mark">[[一次干净的 2× 加速折成半个奖励]]</span>，4× 拿满单题上限。`,
-        diag: `<strong>🔍 C-SlopBench 诊断与人类盲评失分点（用户在 Iter 2b 集中标注的 6 处暗语）：</strong><br/>1. <strong>疑问词压缩饼干</strong>：反复使用「优化点在哪、怎么改全交给…」「改哪里、要不要动…全由…」的生硬压缩句式；<br/>2. <strong>电报式半截暗语</strong>：「规则换了一套」「测量本身也会晃」「放大到了六份负载」「折成半个奖励」全部省略了主语或物理背景，读者必须自己在脑子里补全英文原文才能猜出意思。`,
-        gain: "消除全部 6 处电报暗语 · 从零生成完整主谓宾逻辑",
-        right: `<span class="fix-mark">这套基准的每道题只给一份能跑通的原始代码仓库与输出精度要求，不提供任何人类专家的参考补丁。要改底层算法、调多线程还是换编译参数，全靠 Coding Agent 自己读源码、跑剖析工具去定位。</span><br/><br/><span class="fix-mark">给程序测速很容易受机器调度抖动干扰，所以这套基准先量了一遍自身的测量波动。评测环境在 32 道题上反复重跑一行没改的原版程序，加速比落在 0.923× 到 1.017× 之间，中位数 0.999×。折算成分数只有 0.40%，几乎一分不得，说明测速本身没有系统性地偏向任何一方。</span>……按这个口径，耗时减半的 2× 加速拿 0.5 分，一道题最多贡献全卷的 1/32。`,
-        audit: `<strong>🛡️ DeepSeek-V4.1-Flash 同模型 Iter 2b → Iter 3 演进对照：</strong><br/>• <strong>为什么 Iter 2b 会写出「测量本身也会晃 / 折成半个奖励」？</strong> 因为轻量模型受字数和去标点约束挤压时，习惯省略主语和背景；<br/>• 当 <code>M1_translationese_compression_rate</code> 探针与无主语「把…」频次锁启用后，<code>DeepSeek-V4.1-Flash</code> 从零生成时恢复了完整主谓宾铺垫，可读性实现质的飞跃。`
-      }
-    ];
-
-    function showEvoCase(idx, btn) {
-      document.querySelectorAll('#model-evolution .tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const c = EVO_CASES[idx];
-      document.getElementById('evo-tag').innerText = c.tag;
-      document.getElementById('evo-left').innerHTML = c.left;
-      document.getElementById('evo-diag').innerHTML = c.diag;
-      document.getElementById('evo-gain').innerText = c.gain;
-      document.getElementById('evo-right').innerHTML = c.right;
-      document.getElementById('evo-audit').innerHTML = c.audit;
-    }
+    renderLeaderboard();
+    renderExp1();
+    renderExp3();
   </script>
 </body>
 </html>
