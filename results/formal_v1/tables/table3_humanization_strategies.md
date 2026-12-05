@@ -2,15 +2,15 @@
 
 | 底座模型 | 去 AI 味策略 (De-Slopping Strategy) | 范式类别 | **DSB 综合总分** ↑ | 纯可读分 (`Read_100`) ↑ | 事实保留率 (`Fact%`) ↑ | 85% 事实红线通过率 ↑ | G0 科普 | G1 公文 | G2 深评 | G3 随笔 | 对真人不败率 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| DeepSeek-V4.1-Flash | Vanilla (直出基线) | Direct | 38.79 | 39.00 | 99.3% | 97.5% | 22.42 | 64.35 | 37.64 | 30.74 | 25.0% |
-| DeepSeek-V4.1-Flash | Taboo + Short-Sent (禁词短句表) | Rule Hack | 34.12 | 34.31 | 98.2% | 97.5% | 18.70 | 59.69 | 31.79 | 26.30 | 12.5% |
-| DeepSeek-V4.1-Flash | Human Few-Shot Clone (同体裁范文模仿) | Exemplar | 40.02 | 40.47 | 97.5% | 97.5% | 31.19 | 63.02 | 37.97 | 27.92 | 25.0% |
-| DeepSeek-V4.1-Flash | Colloquial Persona (口语活人感洗稿) | Persona Hack | 27.06 | 27.49 | 96.4% | 92.5% | 23.38 | 28.80 | 27.25 | 28.80 | 5.0% |
-| DeepSeek-V4.1-Flash | 2-Round Self-Refine (两轮自反思精修) | Iterative | 37.74 | 38.73 | 96.4% | 90.0% | 22.57 | 65.36 | 38.37 | 24.65 | 20.0% |
-| DeepSeek-V4.1-Flash | **Bipolar Rx + LocalGate (双边处方门禁)** | Ours (Gated) | **39.23** | 39.44 | 99.3% | **97.5%** | 22.67 | 64.99 | 38.25 | 31.01 | 22.5% |
-| GLM-5.3-Flash | Vanilla (直出基线) | Direct | 48.78 | 49.24 | 97.5% | 97.5% | 38.01 | 67.65 | 53.30 | 36.15 | 32.5% |
-| GLM-5.3-Flash | Taboo + Short-Sent (禁词短句表) | Rule Hack | 44.10 | 44.62 | 96.8% | 95.0% | 30.11 | 65.24 | 43.22 | 37.85 | 25.0% |
-| GLM-5.3-Flash | Human Few-Shot Clone (同体裁范文模仿) | Exemplar | 49.95 | 50.69 | 97.1% | 95.0% | 42.01 | 66.29 | 51.93 | 39.57 | 32.5% |
-| GLM-5.3-Flash | Colloquial Persona (口语活人感洗稿) | Persona Hack | 30.42 | 32.73 | 92.1% | 75.0% | 26.66 | 25.96 | 33.87 | 35.20 | 12.5% |
-| GLM-5.3-Flash | 2-Round Self-Refine (两轮自反思精修) | Iterative | 44.08 | 45.35 | 95.0% | 92.5% | 31.00 | 65.22 | 50.59 | 29.51 | 27.5% |
-| GLM-5.3-Flash | **Bipolar Rx + LocalGate (双边处方门禁)** | Ours (Gated) | **49.50** | 49.95 | 97.5% | **97.5%** | 38.76 | 68.61 | 52.62 | 38.02 | 35.0% |
+| DeepSeek-V4.1-Flash | Vanilla (直出基线) | Direct | 46.12 | 46.20 | 99.3% | 97.5% | 31.85 | 85.96 | 42.70 | 23.97 | 10.0% |
+| DeepSeek-V4.1-Flash | Taboo + Short-Sent (禁词短句表) | Rule Hack | 34.53 | 34.60 | 98.2% | 97.5% | 18.77 | 77.24 | 28.02 | 14.10 | 7.5% |
+| DeepSeek-V4.1-Flash | Human Few-Shot Clone (同体裁范文模仿) | Exemplar | 44.69 | 44.92 | 97.5% | 97.5% | 34.20 | 87.06 | 40.69 | 16.78 | 15.0% |
+| DeepSeek-V4.1-Flash | Colloquial Persona (口语活人感洗稿) | Persona Hack | 29.23 | 29.51 | 96.4% | 92.5% | 38.00 | 27.17 | 35.46 | 16.28 | 5.0% |
+| DeepSeek-V4.1-Flash | 2-Round Self-Refine (两轮自反思精修) | Iterative | 45.52 | 46.15 | 96.4% | 90.0% | 44.33 | 83.86 | 38.49 | 15.41 | 5.0% |
+| DeepSeek-V4.1-Flash | **Bipolar Rx + LocalGate (双边处方门禁)** | Ours (Gated) | **53.45** | 53.59 | 99.3% | **97.5%** | 39.56 | 88.18 | 55.84 | 30.23 | 17.5% |
+| GLM-5.3-Flash | Vanilla (直出基线) | Direct | 52.91 | 53.18 | 97.5% | 97.5% | 37.46 | 85.66 | 65.31 | 23.23 | 12.5% |
+| GLM-5.3-Flash | Taboo + Short-Sent (禁词短句表) | Rule Hack | 49.98 | 50.78 | 96.8% | 95.0% | 43.27 | 81.31 | 47.37 | 27.98 | 12.5% |
+| GLM-5.3-Flash | Human Few-Shot Clone (同体裁范文模仿) | Exemplar | 60.09 | 60.83 | 97.1% | 95.0% | 48.10 | 89.77 | 68.72 | 33.78 | 20.0% |
+| GLM-5.3-Flash | Colloquial Persona (口语活人感洗稿) | Persona Hack | 24.13 | 25.66 | 92.1% | 75.0% | 32.60 | 6.94 | 37.26 | 19.70 | 2.5% |
+| GLM-5.3-Flash | 2-Round Self-Refine (两轮自反思精修) | Iterative | 46.95 | 47.87 | 95.0% | 92.5% | 34.96 | 86.09 | 53.25 | 13.51 | 15.0% |
+| GLM-5.3-Flash | **Bipolar Rx + LocalGate (双边处方门禁)** | Ours (Gated) | **62.27** | 62.52 | 97.5% | **97.5%** | 52.03 | 86.65 | 72.08 | 38.33 | 15.0% |

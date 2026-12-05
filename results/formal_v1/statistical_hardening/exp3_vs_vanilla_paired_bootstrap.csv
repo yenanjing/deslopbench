@@ -1,0 +1,13 @@
+base_model,strategy_code,a,b,mean_a,mean_b,mean_diff,ci95_lo,ci95_hi,cohen_dz,p_wilcoxon,p_bootstrap,p_bootstrap_holm,significant_holm_005,n_pairs
+DeepSeek-V4.1-Flash,s2_taboo_checklist,Taboo + Short-Sent (禁词短句表),Vanilla (直出基线),34.5343,46.1195,-11.5853,-19.0801,-4.4323,-0.4759,0.02497325502190506,0.0016,0.0064,True,40
+DeepSeek-V4.1-Flash,s3_fewshot_clone,Human Few-Shot Clone (同体裁范文模仿),Vanilla (直出基线),44.6853,46.1195,-1.4342,-9.0494,6.2924,-0.0568,0.9417240968323313,0.706529,1.0,False,40
+DeepSeek-V4.1-Flash,s4_colloquial_persona,Colloquial Persona (口语活人感洗稿),Vanilla (直出基线),29.227,46.1195,-16.8925,-26.4225,-7.6028,-0.553,0.005831649234096403,0.0006,0.003,True,40
+DeepSeek-V4.1-Flash,s5_self_refine_2round,2-Round Self-Refine (两轮自反思精修),Vanilla (直出基线),45.522,46.1195,-0.5975,-5.3543,4.8558,-0.0363,0.27037524262208423,0.780122,1.0,False,40
+DeepSeek-V4.1-Flash,s6_bipolar_prescription_gated,Bipolar Rx + LocalGate (双边处方门禁),Vanilla (直出基线),53.454,46.1195,7.3345,3.5557,11.3799,0.5709,0.000763194885800692,0.0002,0.0012,True,40
+DeepSeek-V4.1-Flash,s6_vs_s3,Bipolar Rx + LocalGate (双边处方门禁),Human Few-Shot Clone (同体裁范文模仿),53.454,44.6853,8.7688,0.0562,17.5291,0.3092,0.06822422074037604,0.049195,0.147585,False,40
+GLM-5.3-Flash,s2_taboo_checklist,Taboo + Short-Sent (禁词短句表),Vanilla (直出基线),49.984,52.915,-2.931,-10.2959,4.5326,-0.119,0.5536995567435952,0.433957,0.850714,False,40
+GLM-5.3-Flash,s3_fewshot_clone,Human Few-Shot Clone (同体裁范文模仿),Vanilla (直出基线),60.0927,52.915,7.1777,1.4977,12.84,0.3924,0.017157761747512268,0.014599,0.058396,False,40
+GLM-5.3-Flash,s4_colloquial_persona,Colloquial Persona (口语活人感洗稿),Vanilla (直出基线),24.1258,52.915,-28.7893,-40.4636,-16.9826,-0.762,2.8431650207494386e-05,0.0002,0.0012,True,40
+GLM-5.3-Flash,s5_self_refine_2round,2-Round Self-Refine (两轮自反思精修),Vanilla (直出基线),46.952,52.915,-5.963,-10.9143,-0.9577,-0.3651,0.011286107639269865,0.022798,0.068394,False,40
+GLM-5.3-Flash,s6_bipolar_prescription_gated,Bipolar Rx + LocalGate (双边处方门禁),Vanilla (直出基线),62.2732,52.915,9.3582,5.6108,13.1203,0.749,2.4437304091406986e-06,0.0002,0.0012,True,40
+GLM-5.3-Flash,s6_vs_s3,Bipolar Rx + LocalGate (双边处方门禁),Human Few-Shot Clone (同体裁范文模仿),62.2732,60.0927,2.1805,-3.0016,7.6194,0.1259,0.36820016943056544,0.425357,0.850714,False,40

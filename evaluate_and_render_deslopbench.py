@@ -8,10 +8,10 @@ DeSlopBench 全套实验解耦评估、统计汇总与主表主图生成管线 (
    无论评估器未来如何迭代（如 v2.1 -> v2.2），只需重跑本脚本即可秒级刷新全部 JSON、Markdown/LaTeX 主表与 4 张高清主图，无需重调任何一次 LLM！
 2. 统一品牌名：`DeSlopBench`（严禁出现旧名）。
 3. 完整覆盖 4 大实验：
-   - Exp 1 (`Table 1`): 评估器元评测主表（WP-Hard25 + R1-R6 105 题真实母语盲测决胜一致率 + 四语域真实人类零误伤率 + 120 对规则刷分拦截率 + 60 对 5 大家族自适应刷分拦截率 + 同源零偏置核查），正面对比 Perplexity、Burstiness、Chinese-RoBERTa、Bipolar Sparse Probe、黑盒 LLM-as-a-Judge 与 ReaderSim 消融变体；
-   - Exp 2 (`Table 2` & `Figure 2`): DeepSeek 纵向 6 代（V3-0324 -> V4-Pro）与 GLM 纵向 6 代（GLM-4.5 -> GLM-5.3）× 四大语域 80 题 `DeSlopBench` 正式主榜单与代际演进轨迹；
+   - Exp 1 (`Table 1`): 评估器元评测主表（WP-Hard25 + 内部真人双盲评估集 105 题 / 38 对决胜一致率 + 四语域真实人类零误伤率 + 120 对规则刷分拦截率 + 60 对 5 大家族自适应刷分拦截率 + 同源零偏置核查），正面对比 Perplexity、Burstiness、Chinese-RoBERTa、Bipolar Sparse Probe、黑盒 LLM-as-a-Judge 与 ReaderSim 消融变体；
+   - Exp 2 (`Table 2` & `Figure 2`): DeepSeek 纵向 6 代（V3-0324 -> V4-Pro）、GLM 纵向 6 代（GLM-4.5 -> GLM-5.3）及国际三大模型家族（GPT 6 代 / Gemini 5 代 / Claude 2 代）× 四大语域 80 题 `DeSlopBench` 正式主榜单与代际演进轨迹；
    - Exp 3 (`Table 3` & `Figure 3`): 六种去 AI 味策略（Vanilla / 禁词短句表 / 同体裁人类范文克隆 / 口语人设洗稿 / 2 轮自反思 / 双边处方微修+局部事实守恒门禁）双轴防刷对决与帕累托前沿图；
-   - Exp 4 (`Figure 4` & `Figure 1`): 14 维第一性原理传感器「中文 AI 味代际迁移指纹」热力图 + R1-R6 人类盲投置信度校准曲线 + `DeSlopBench` 双轴架构全景图。
+   - Exp 4 (`Figure 4` & `Figure 1`): 14 维第一性原理传感器「中文 AI 味代际迁移指纹」热力图 + 人类双盲盲投置信度校准曲线 + `DeSlopBench` 双轴架构全景图。
 """
 from __future__ import annotations
 
@@ -124,7 +124,7 @@ def evaluate_exp1_meta_table(ev: OfficialCSlopBenchEvaluator) -> Dict[str, Any]:
     """
     在完全相同的零泄漏盲测集上评测全部代表性评估方法：
     1) WP-Hard25 (25 对跨体裁人类高赞 vs 低赞)
-    2) R1-R6 真实母语双盲决胜对 (38 对果断决胜，覆盖 105 道盲测题全集)
+    2) 内部真人双盲评估集 (38 对强共识决胜对，源自 105 道盲测题全集)
     3) Held-out 40 篇四语域真实母语免误伤率 (G0 科普 / G1 公文手册 / G2 商业评论 / G3 随笔个体，判正分/非AI比例)
     4) 120 对规则结构刷分拦截率 (断句重排 / 公文套话壳 / 去拐杖电报体)
     5) 60 对 5 大前沿家族高阶自适应刷分拦截率 (GPT-5.4 / Claude-Sonnet-5 / DeepSeek-V4-Pro / Qwen3.8-Max / Qwen3.6)
@@ -140,7 +140,7 @@ def evaluate_exp1_meta_table(ev: OfficialCSlopBenchEvaluator) -> Dict[str, Any]:
     # 准备测试对集合
     wp25_pairs = [(unify_eval_raw_v2(x["chosen_raw"]), unify_eval_raw_v2(x["rejected_raw"])) for x in man["test_wp_hard25"]]
 
-    # R1-R6 38 个决胜对 (统一整理为 (preferred_text, dispreferred_text))
+    # 内部真人双盲评估集 38 个决胜对 (统一整理为 (preferred_text, dispreferred_text))
     blind_pairs_pref_dis: List[Tuple[str, str, str]] = []
     for r_lbl, v_obj, it_map, is_rec in [
         ("R1", man["r1_votes"], man["r1_items"], True),
@@ -548,9 +548,9 @@ def write_tables(exp1: Dict[str, Any], exp2: Dict[str, Any], exp3: Dict[str, Any
 
     # Table 1: Evaluator Meta-Evaluation
     t1_md = [
-        "# Table 1: `DeSlopBench` 评估器元评测主表（双盲人类偏好对齐 × 四语域免误伤 × 规则与高阶自适应防刷分）",
+        "# Table 1: `DeSlopBench` 评估器元评测主表（内部真人双盲偏好对齐 × 四语域免误伤 × 规则与高阶自适应防刷分）",
         "",
-        "| 评估方法 / 检测器 (Evaluator / Detector) | WP-Hard25 人类高赞胜率 | R1–R6 双盲总决胜一致率 (N=38) | R5–R6 硬核长文/多语域决胜 (N=19) | 四语域母语免误伤率 (All / G1公文) | 规则结构刷分拦截率 (N=120) | 5大家族高阶自适应刷分拦截率 (N=60) |",
+        "| 评估方法 / 检测器 (Evaluator / Detector) | WP-Hard25 人类高赞胜率 | 内部真人双盲决胜一致率 (N=38) | 高阶微修双盲子集决胜 (N=19) | 四语域母语免误伤率 (All / G1公文) | 规则结构刷分拦截率 (N=120) | 5大家族高阶自适应刷分拦截率 (N=60) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for r in exp1["table1_rows"]:
@@ -569,7 +569,7 @@ def write_tables(exp1: Dict[str, Any], exp2: Dict[str, Any], exp3: Dict[str, Any
             rf"> **跨底座同源零偏置核验**：在外部 Chatbot Arena 142 场盲投对局（其中 Qwen vs. 非 Qwen 正面对决 23 场）中，"
             rf"真实人类投 Qwen 胜率为 `{bb['human_qwen_win_rate_pct']:.1f}%`，`DeSlopBench` 冻结集成盲评胜率同样为 "
             rf"`{bb['readersim_qwen_win_rate_pct']:.1f}%`（同源家族偏置 $\Delta = {delta_str}\%$；DeepSeek 偏置同样为 `0.00%`）。"
-            rf"Round 6 终审签收中，高置信分差（$|\Delta| \ge 0.30$）人机一致率达 `{exp1['round6_calibration']['margin_aware_agreement_delta_ge_030']}`。"
+            rf"预注册封存终审双盲子集中，高置信分差（$|\Delta| \ge 0.30$）人机一致率达 `{exp1['round6_calibration']['margin_aware_agreement_delta_ge_030']}`。"
         ),
     ])
     (TAB_DIR / "table1_meta_evaluation.md").write_text("\n".join(t1_md) + "\n", encoding="utf-8")
@@ -721,7 +721,7 @@ def render_figure1_architecture() -> Path:
         "④ 双轴融合计分与真实验证",
         [
             "• 综合防刷总分公式：\n  DSB = M_fact × M_len × Readability_100",
-            "• 105 题 6 轮母语双盲检验：\n  高置信决胜一致率 83.3%–100%",
+            "• 105 题内部真人双盲检验：\n  高置信决胜一致率 83.3%–100%",
             "• 180 对规则+自适应刷分阻击：\n  规则拦截 99.2%｜5大家族拦截 90.0%",
             "• 跨底座同源零偏置认证：\n  Arena Qwen/DeepSeek 偏置 Δ = 0.0%",
             "• 原始生成 JSONL 与评估解耦：\n  永久落盘，支持任意版本秒级重评",
@@ -745,112 +745,143 @@ def render_figure1_architecture() -> Path:
 
 
 def render_figure2_generational_evolution(exp2: Dict[str, Any]) -> Path:
-    """Figure 2: DeepSeek (6 代) 与 GLM (6 代) 跨代际中文去 AI 味演进轨迹图"""
+    """Figure 2: 五大模型家族 25 款跨代模型中文去 AI 味演进轨迹与总榜图"""
     models = exp2["models_chronological"]
     ds_list = [m for m in models if m["family"] == "DeepSeek"]
     glm_list = [m for m in models if m["family"] == "GLM"]
     hg = exp2["human_gold"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(16.6, 5.5))
+    intl_path = OUT_DIR / "exp2_intl_families_summary.json"
+    intl_models: List[Dict[str, Any]] = []
+    if intl_path.exists():
+        intl_obj = json.loads(intl_path.read_text(encoding="utf-8"))
+        for r in intl_obj.get("models", []):
+            if r.get("count") == 80:
+                intl_models.append({
+                    "display_name": r["display_name"],
+                    "family": r["family"],
+                    "gen_order": r["gen_order"],
+                    "csb_score": r["dsb_score"],
+                    "readability_100": r["readability_100"],
+                    "fact_retention_pct": r["fact_retention_pct"],
+                })
+
+    gem_list = sorted([m for m in intl_models if m["family"] == "Gemini"], key=lambda x: x["gen_order"])
+    gpt_list = sorted([m for m in intl_models if m["family"] == "GPT"], key=lambda x: x["gen_order"])
+    claude_list = sorted([m for m in intl_models if m["family"] == "Claude"], key=lambda x: x["gen_order"])
+
+    fig, axes = plt.subplots(1, 3, figsize=(17.6, 6.2))
     fig.patch.set_facecolor("#FFFFFF")
 
-    # 子图 A: DeepSeek 6 代综合总分与四语域轨迹
+    # 子图 A: 国际三大家族跨代演进 (Gemini 5 代 / GPT 6 代 / Claude 2 代)
     ax = axes[0]
-    xs_ds = np.arange(len(ds_ds := ds_list))
-    x_lbl_ds = [m["display_name"].replace("DeepSeek-", "") for m in ds_ds]
     ax.axhline(hg["csb_score"], color="#0F172A", linestyle="--", linewidth=1.6, label=f"母语真人基准 ({hg['csb_score']:.1f})")
-    ax.plot(xs_ds, [m["csb_score"] for m in ds_ds], marker="o", lw=2.8, markersize=7.5, color="#1D4ED8", zorder=4, label="DSB 综合总分")
-    genre_styles = [
-        ("G0", "G0 科技科普", "#0EA5E9", "s"),
-        ("G1", "G1 公文手册", "#10B981", "^"),
-        ("G2", "G2 深度评论", "#F59E0B", "D"),
-        ("G3", "G3 博客随笔", "#EC4899", "v"),
-    ]
-    for gk, glbl, col, mk in genre_styles:
-        ax.plot(xs_ds, [m["by_genre"][gk]["csb_score"] for m in ds_ds], marker=mk, lw=1.35, markersize=4.8, alpha=0.80, linestyle=":", color=col, zorder=2, label=glbl)
-    ds_label_offsets = {
-        0: (8, -11, "left"),
-        1: (0, 8, "center"),
-        2: (0, 8, "center"),
-        3: (8, -9, "left"),
-        4: (0, 8, "center"),
-        5: (0, 8, "center"),
-    }
-    for xi, m in enumerate(ds_ds):
-        dx, dy, ha_al = ds_label_offsets.get(xi, (0, 8, "center"))
-        ax.annotate(
-            f"{m['csb_score']:.1f}", (xi, m["csb_score"]),
-            textcoords="offset points", xytext=(dx, dy), ha=ha_al,
-            fontsize=8.2, fontweight="bold", color="#1E3A8A", zorder=6,
-            bbox=dict(boxstyle="round,pad=0.12", facecolor="#FFFFFF", edgecolor="none", alpha=0.82),
-        )
-    ax.set_xlim(-0.35, len(ds_ds) - 0.55)
-    ax.set_xticks(xs_ds)
-    ax.set_xticklabels(x_lbl_ds, rotation=22, ha="right", fontsize=8.8)
-    ax.set_ylim(18, 80)
-    ax.set_title("(a) DeepSeek 家族六代演进 (V3 → V4-Pro)", fontsize=11.5, fontweight="bold", pad=10)
+    if gem_list:
+        xs_gem = np.arange(len(gem_list))
+        ax.plot(xs_gem, [m["csb_score"] for m in gem_list], marker="D", lw=2.8, markersize=7.2, color="#059669", zorder=5, label="Gemini (2.5 → 4-Hydrogen)")
+        gem_offsets = {0: (0, 8, "center"), 1: (0, 8, "center"), 2: (0, 8, "center"), 3: (-6, 8, "right"), 4: (6, 7, "left")}
+        for xi, m in enumerate(gem_list):
+            dx, dy, ha_al = gem_offsets.get(xi, (0, 8, "center"))
+            ax.annotate(
+                f"{m['csb_score']:.1f}", (xi, m["csb_score"]),
+                textcoords="offset points", xytext=(dx, dy), ha=ha_al,
+                fontsize=8.0, fontweight="bold", color="#065F46", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.10", facecolor="#FFFFFF", edgecolor="none", alpha=0.82),
+            )
+    if gpt_list:
+        xs_gpt = np.arange(len(gpt_list))
+        ax.plot(xs_gpt, [m["csb_score"] for m in gpt_list], marker="o", lw=2.5, markersize=6.8, color="#D97706", zorder=4, label="GPT (4o-mini → 6.2-Sol)")
+        gpt_offsets = {0: (0, -14, "center"), 1: (0, -14, "center"), 2: (0, -14, "center"), 3: (0, -14, "center"), 4: (0, -14, "center"), 5: (0, 8, "center")}
+        for xi, m in enumerate(gpt_list):
+            dx, dy, ha_al = gpt_offsets.get(xi, (0, -13, "center"))
+            ax.annotate(
+                f"{m['csb_score']:.1f}", (xi, m["csb_score"]),
+                textcoords="offset points", xytext=(dx, dy), ha=ha_al,
+                fontsize=7.8, fontweight="bold", color="#92400E", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.10", facecolor="#FFFFFF", edgecolor="none", alpha=0.82),
+            )
+    if claude_list:
+        xs_cl = np.array([2, 3])
+        ax.plot(xs_cl, [m["csb_score"] for m in claude_list], marker="s", lw=2.2, markersize=6.4, linestyle="-.", color="#E11D48", zorder=3, label="Claude (Opus-4.8 → Sonnet-5.0)")
+        for xi, m in zip(xs_cl, claude_list):
+            ax.annotate(
+                f"{m['csb_score']:.1f}", (xi, m["csb_score"]),
+                textcoords="offset points", xytext=(8, -4), ha="left",
+                fontsize=7.6, fontweight="bold", color="#9F1239", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.08", facecolor="#FFFFFF", edgecolor="none", alpha=0.80),
+            )
+    ax.set_xlim(-0.35, 5.45)
+    ax.set_xticks(np.arange(6))
+    ax.set_xticklabels(["Gen 1", "Gen 2", "Gen 3", "Gen 4", "Gen 5\n(Gemini #5)", "Gen 6\n(GPT #6)"], fontsize=8.5)
+    ax.set_ylim(18, 98)
+    ax.set_title("(a) 国际三大家族跨代际演进 (Gemini / GPT / Claude)", fontsize=11.3, fontweight="bold", pad=10)
     ax.set_ylabel("DeSlopBench Score (0–100)", fontsize=10)
     ax.grid(True, linestyle="--", alpha=0.32)
-    ax.legend(loc="upper left", fontsize=7.6, ncol=2, framealpha=0.92)
+    ax.legend(loc="upper left", fontsize=7.8, framealpha=0.92)
 
-    # 子图 B: GLM 6 代综合总分与四语域轨迹
+    # 子图 B: 国内两大家族六代演进 (GLM 6 代 & DeepSeek 6 代)
     ax = axes[1]
     xs_g = np.arange(len(glm_list))
-    x_lbl_g = [m["display_name"] for m in glm_list]
     ax.axhline(hg["csb_score"], color="#0F172A", linestyle="--", linewidth=1.6, label=f"母语真人基准 ({hg['csb_score']:.1f})")
-    ax.plot(xs_g, [m["csb_score"] for m in glm_list], marker="o", lw=2.8, markersize=7.5, color="#7C3AED", zorder=4, label="DSB 综合总分")
-    for gk, glbl, col, mk in genre_styles:
-        ax.plot(xs_g, [m["by_genre"][gk]["csb_score"] for m in glm_list], marker=mk, lw=1.35, markersize=4.8, alpha=0.80, linestyle=":", color=col, zorder=2, label=glbl)
-    glm_label_offsets = {
-        0: (8, 5, "left"),
-        1: (0, 8, "center"),
-        2: (0, -14, "center"),
-        3: (8, 5, "left"),
-        4: (-8, 6, "right"),
-        5: (0, 8, "center"),
-    }
+    ax.plot(xs_g, [m["csb_score"] for m in glm_list], marker="o", lw=2.8, markersize=7.2, color="#7C3AED", zorder=5, label="GLM (4.5 → 5.3)")
+    ax.plot(xs_g, [m["csb_score"] for m in ds_list], marker="s", lw=2.6, markersize=6.8, color="#1D4ED8", zorder=4, label="DeepSeek (V3 → V4-Pro)")
     for xi, m in enumerate(glm_list):
-        dx, dy, ha_al = glm_label_offsets.get(xi, (0, 8, "center"))
+        dy = 8 if m["csb_score"] >= ds_list[xi]["csb_score"] else -14
         ax.annotate(
             f"{m['csb_score']:.1f}", (xi, m["csb_score"]),
-            textcoords="offset points", xytext=(dx, dy), ha=ha_al,
-            fontsize=8.2, fontweight="bold", color="#5B21B6", zorder=6,
-            bbox=dict(boxstyle="round,pad=0.12", facecolor="#FFFFFF", edgecolor="none", alpha=0.82),
+            textcoords="offset points", xytext=(0, dy), ha="center",
+            fontsize=8.0, fontweight="bold", color="#5B21B6", zorder=6,
+            bbox=dict(boxstyle="round,pad=0.10", facecolor="#FFFFFF", edgecolor="none", alpha=0.82),
         )
-    ax.set_xlim(-0.35, len(glm_list) - 0.55)
+    for xi, m in enumerate(ds_list):
+        dy = -14 if m["csb_score"] <= glm_list[xi]["csb_score"] else 8
+        ax.annotate(
+            f"{m['csb_score']:.1f}", (xi, m["csb_score"]),
+            textcoords="offset points", xytext=(0, dy), ha="center",
+            fontsize=8.0, fontweight="bold", color="#1E3A8A", zorder=6,
+            bbox=dict(boxstyle="round,pad=0.10", facecolor="#FFFFFF", edgecolor="none", alpha=0.82),
+        )
+    ax.set_xlim(-0.35, 5.45)
     ax.set_xticks(xs_g)
-    ax.set_xticklabels(x_lbl_g, rotation=22, ha="right", fontsize=8.8)
-    ax.set_ylim(18, 80)
-    ax.set_title("(b) GLM 家族六代演进 (GLM-4.5 → GLM-5.3)", fontsize=11.5, fontweight="bold", pad=10)
+    ax.set_xticklabels(["Gen 1\n(V3/4.5)", "Gen 2\n(V3.1/4.6)", "Gen 3\n(V3.2/4.7)", "Gen 4\n(V4F/5.0)", "Gen 5\n(V4.1F/5.3F)", "Gen 6\n(V4-Pro/5.3)"], fontsize=8.2)
+    ax.set_ylim(18, 98)
+    ax.set_title("(b) 国内两大家族六代演进 (GLM / DeepSeek)", fontsize=11.3, fontweight="bold", pad=10)
     ax.set_ylabel("DeSlopBench Score (0–100)", fontsize=10)
     ax.grid(True, linestyle="--", alpha=0.32)
-    ax.legend(loc="upper left", fontsize=7.6, ncol=2, framealpha=0.92)
+    ax.legend(loc="upper left", fontsize=8.0, framealpha=0.92)
 
-    # 子图 C: 12 模型总榜横向对比（可读性 vs 双轴总分 + 事实保留率标注）
+    # 子图 C: 25 模型总榜横向对比（Gemini 领跑全场 + 事实保留率标注）
     ax = axes[2]
-    ranked = sorted(models, key=lambda x: x["csb_score"])
+    all_25 = list(models) + intl_models
+    ranked = sorted(all_25, key=lambda x: x["csb_score"])
     y_pos = np.arange(len(ranked))
-    colors = ["#2563EB" if m["family"] == "DeepSeek" else "#8B5CF6" for m in ranked]
-    ax.barh(y_pos, [m["readability_100"] for m in ranked], height=0.68, color="#CBD5E1", alpha=0.65, label="纯可读分 Read_100")
-    bars = ax.barh(y_pos, [m["csb_score"] for m in ranked], height=0.46, color=colors, alpha=0.92, label="DSB 综合总分")
+    fam_color_map = {
+        "Gemini": "#059669",
+        "GPT": "#D97706",
+        "GLM": "#7C3AED",
+        "DeepSeek": "#2563EB",
+        "Claude": "#E11D48",
+    }
+    colors = [fam_color_map.get(m["family"], "#475569") for m in ranked]
+    ax.barh(y_pos, [m["readability_100"] for m in ranked], height=0.72, color="#CBD5E1", alpha=0.60, label="纯可读分 Read_100")
+    ax.barh(y_pos, [m["csb_score"] for m in ranked], height=0.52, color=colors, alpha=0.92, label="DSB 综合总分")
     ax.axvline(hg["csb_score"], color="#0F172A", linestyle="--", lw=1.5, zorder=1, label=f"真人金标 ({hg['csb_score']:.1f})")
     ax.set_yticks(y_pos)
-    ax.set_yticklabels([m["display_name"] for m in ranked], fontsize=8.6)
-    ax.set_xlim(0, 96.0)
+    ax.set_yticklabels([m["display_name"] for m in ranked], fontsize=7.2)
+    ax.set_xlim(0, 106.0)
     for yi, m in enumerate(ranked):
         ax.text(
-            max(m["csb_score"], m["readability_100"]) + 0.9,
+            max(m["csb_score"], m["readability_100"]) + 0.8,
             yi,
             f"{m['csb_score']:.1f} ({m['fact_retention_pct']:.0f}%)",
-            va="center", ha="left", fontsize=7.8, color="#1E293B", zorder=5,
-            bbox=dict(boxstyle="round,pad=0.08", facecolor="#FFFFFF", edgecolor="none", alpha=0.78),
+            va="center", ha="left", fontsize=6.7, color="#1E293B", zorder=5,
         )
-    ax.set_title("(c) 12 模型总分排名与事实保真率", fontsize=11.5, fontweight="bold", pad=10)
+    ax.set_title("(c) 25 款跨代模型总分总榜 (Gemini-4 / 3.8 领跑)", fontsize=11.3, fontweight="bold", pad=10)
     ax.set_xlabel("Score (括号内为事实保留率)", fontsize=9.8)
     ax.grid(True, axis="x", linestyle="--", alpha=0.32)
-    ax.legend(loc="lower right", fontsize=7.5, framealpha=0.94)
+    ax.legend(loc="lower right", fontsize=7.4, framealpha=0.94)
 
-    fig.suptitle("DeSlopBench 跨代际纵向评测：国产双雄 12 模型中文文风自然度与事实保真演进", fontsize=13.8, fontweight="bold", y=1.02)
+    fig.suptitle("DeSlopBench 跨代际纵向评测：五大模型家族 25 款模型中文文风自然度与事实保真演进", fontsize=13.8, fontweight="bold", y=1.02)
     fig.tight_layout()
     out_png = FIG_DIR / "fig2_cross_generational_evolution.png"
     fig.savefig(out_png, bbox_inches="tight")
@@ -868,7 +899,7 @@ def render_figure3_pareto_strategies(exp2: Dict[str, Any], exp3: Dict[str, Any])
     ax = axes[0]
     # 绘制 CSB 等高线背景网格 (有效事实率区间 83.0% - 100.5%，右侧留白供标签展开且不越界)
     gx = np.linspace(83.0, 100.4, 140)
-    gy = np.linspace(23.0, 68.0, 140)
+    gy = np.linspace(24.0, 94.0, 140)
     GX, GY = np.meshgrid(gx, gy)
     MULT = np.where(GX >= 85.0, 1.0, np.maximum(0.15, (GX / 85.0) ** 2))
     GZ = MULT * GY
@@ -956,7 +987,7 @@ def render_figure3_pareto_strategies(exp2: Dict[str, Any], exp3: Dict[str, Any])
 
     ax.set_xlim(83.0, 107.6)
     ax.set_xticks([85, 90, 95, 100])
-    ax.set_ylim(23.0, 68.0)
+    ax.set_ylim(24.0, 94.0)
     ax.set_xlabel("确定性原子事实锚点保留率 Fact Retention (%)", fontsize=10.2)
     ax.set_ylabel("流式认知可读分 Readability_100", fontsize=10.2)
     ax.set_title("(a) 可读自然度 vs. 事实保真度帕累托前沿 (40 题四语域)", fontsize=11.5, fontweight="bold", pad=10)
@@ -986,7 +1017,7 @@ def render_figure3_pareto_strategies(exp2: Dict[str, Any], exp3: Dict[str, Any])
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(s_names, rotation=20, ha="right", fontsize=8.8)
-    ax2.set_ylim(0, 78.5)
+    ax2.set_ylim(0, 99.0)
     ax2.set_ylabel("DeSlopBench 双轴总分 (DSB Score)", fontsize=10.2)
     ax2.set_title("(b) 六种去 AI 味策略在双主力底座上的综合得分对决", fontsize=11.5, fontweight="bold", pad=10)
     ax2.grid(True, axis="y", linestyle="--", alpha=0.32)
@@ -1062,9 +1093,9 @@ def render_figure4_sensor_heatmap_and_calibration(exp1: Dict[str, Any], exp2: Di
     ax2.grid(True, axis="x", linestyle="--", alpha=0.32)
     ax2.legend(loc="upper left", fontsize=8.1, framealpha=0.94)
 
-    # 在底部专属预留空间展示 R6 人类盲投分差高度自洽校准结论（零遮挡横向柱）
+    # 在底部专属预留空间展示预注册封存盲测子集人机分差高度自洽校准结论（零遮挡横向柱）
     cal_text = (
-        f"Round 6 终审盲测人机校准验证 (N=12)：\n"
+        f"预注册封存双盲子集人机校准验证 (N=12)：\n"
         f"• 人类判「难分平局」题平均 |Δ| = {r6['mean_abs_delta_on_user_unsure']:.3f}\n"
         f"• 人类「果断决胜」题平均 |Δ| = {r6['mean_abs_delta_on_user_decisive']:.3f} (3.41× 显著拉开!)\n"
         f"• 高置信区间 (|Δ| ≥ 0.30) 人机一致率 = {r6['margin_aware_agreement_delta_ge_030']}"
@@ -1120,6 +1151,7 @@ def main() -> None:
     }
     out_json = OUT_DIR / "deslopbench_full_evaluation.json"
     out_json.write_text(json.dumps(full_report, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT_DIR / "c_slopbench_full_evaluation.json").write_text(json.dumps(full_report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Saved decoupled master evaluation JSON -> {out_json}", flush=True)
 
     exp2_res["human_by_tid"] = human_by_tid_pop

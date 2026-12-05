@@ -1,0 +1,356 @@
+{
+  "totals": {
+    "docs": 80,
+    "docs_with_trigger": 79,
+    "docs_with_zero_edit": 1,
+    "audited_paras": 284,
+    "accepted": 261,
+    "reverted": 14,
+    "unchanged_or_parse_miss": 9,
+    "accept_rate_pct": 94.91,
+    "trigger_rate_pct": 98.75
+  },
+  "per_base_model": {
+    "deepseek_v4_1_flash": {
+      "docs": 40,
+      "docs_with_trigger": 39,
+      "docs_with_zero_edit": 1,
+      "audited_paras": 117,
+      "accepted": 99,
+      "reverted": 11,
+      "unchanged_or_parse_miss": 7,
+      "accept_rate_pct": 90.0,
+      "trigger_rate_pct": 97.5
+    },
+    "glm_5_3_flash": {
+      "docs": 40,
+      "docs_with_trigger": 40,
+      "docs_with_zero_edit": 0,
+      "audited_paras": 167,
+      "accepted": 162,
+      "reverted": 3,
+      "unchanged_or_parse_miss": 2,
+      "accept_rate_pct": 98.18,
+      "trigger_rate_pct": 100.0
+    }
+  },
+  "reason_distribution": {
+    "lost_task_anchor": 8,
+    "length_drift": 5,
+    "lost_number": 1
+  },
+  "per_genre": {
+    "G0 科技科普": {
+      "audited": 83,
+      "accepted": 80,
+      "reverted": 2,
+      "docs": 20
+    },
+    "G1 公文手册": {
+      "audited": 65,
+      "accepted": 53,
+      "reverted": 7,
+      "docs": 20
+    },
+    "G2 深度评论": {
+      "audited": 75,
+      "accepted": 69,
+      "reverted": 4,
+      "docs": 20
+    },
+    "G3 个人随笔": {
+      "audited": 61,
+      "accepted": 59,
+      "reverted": 1,
+      "docs": 20
+    }
+  },
+  "counterfactual": {
+    "n_docs_affected": 11,
+    "mean_delta_csb": 11.2664,
+    "ci95_lo": -1.8485,
+    "ci95_hi": 25.1321,
+    "p_bootstrap": 0.09599,
+    "p_wilcoxon": 0.2783203125,
+    "docs_saved_from_redline": 2,
+    "mean_retention_gated": 1.0,
+    "mean_retention_ungated": 0.9221,
+    "total_delta_csb": 123.93,
+    "mean_delta_csb_all80": 1.5491,
+    "n_docs_total": 80
+  },
+  "counterfactual_per_doc": [
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G0-02",
+      "genre_id": 0,
+      "retention_gated": 1.0,
+      "retention_ungated": 0.7143,
+      "csb_gated": 77.41,
+      "csb_ungated": 24.19,
+      "delta_csb": 53.22,
+      "saved_from_redline": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G0-05",
+      "genre_id": 0,
+      "retention_gated": 1.0,
+      "retention_ungated": 1.0,
+      "csb_gated": 47.49,
+      "csb_ungated": 22.41,
+      "delta_csb": 25.08,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-01",
+      "genre_id": 1,
+      "retention_gated": 1.0,
+      "retention_ungated": 1.0,
+      "csb_gated": 89.95,
+      "csb_ungated": 59.44,
+      "delta_csb": 30.51,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-05",
+      "genre_id": 1,
+      "retention_gated": 1.0,
+      "retention_ungated": 1.0,
+      "csb_gated": 91.17,
+      "csb_ungated": 93.54,
+      "delta_csb": -2.37,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-06",
+      "genre_id": 1,
+      "retention_gated": 1.0,
+      "retention_ungated": 0.8571,
+      "csb_gated": 89.99,
+      "csb_ungated": 68.77,
+      "delta_csb": 21.22,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-09",
+      "genre_id": 1,
+      "retention_gated": 1.0,
+      "retention_ungated": 0.8571,
+      "csb_gated": 61.52,
+      "csb_ungated": 83.37,
+      "delta_csb": -21.85,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G2-04",
+      "genre_id": 2,
+      "retention_gated": 1.0,
+      "retention_ungated": 1.0,
+      "csb_gated": 52.26,
+      "csb_ungated": 66.57,
+      "delta_csb": -14.31,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G2-08",
+      "genre_id": 2,
+      "retention_gated": 1.0,
+      "retention_ungated": 0.7143,
+      "csb_gated": 46.02,
+      "csb_ungated": 7.27,
+      "delta_csb": 38.75,
+      "saved_from_redline": true
+    },
+    {
+      "base_model": "GLM-5.3-Flash",
+      "task_id": "CSB-G1-05",
+      "genre_id": 1,
+      "retention_gated": 1.0,
+      "retention_ungated": 1.0,
+      "csb_gated": 97.29,
+      "csb_ungated": 97.35,
+      "delta_csb": -0.06,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "GLM-5.3-Flash",
+      "task_id": "CSB-G2-07",
+      "genre_id": 2,
+      "retention_gated": 1.0,
+      "retention_ungated": 1.0,
+      "csb_gated": 55.88,
+      "csb_ungated": 53.79,
+      "delta_csb": 2.09,
+      "saved_from_redline": false
+    },
+    {
+      "base_model": "GLM-5.3-Flash",
+      "task_id": "CSB-G3-07",
+      "genre_id": 3,
+      "retention_gated": 1.0,
+      "retention_ungated": 1.0,
+      "csb_gated": 66.39,
+      "csb_ungated": 74.74,
+      "delta_csb": -8.35,
+      "saved_from_redline": false
+    }
+  ],
+  "reverted_details": [
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G0-02",
+      "genre_id": 0,
+      "para_idx": 0,
+      "status": "reverted:lost_task_anchor:12次",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G0-05",
+      "genre_id": 0,
+      "para_idx": 1,
+      "status": "reverted:lost_task_anchor:注意力",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-01",
+      "genre_id": 1,
+      "para_idx": 1,
+      "status": "reverted:length_drift",
+      "reason": "length_drift",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-01",
+      "genre_id": 1,
+      "para_idx": 2,
+      "status": "reverted:lost_task_anchor:领导小组",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-05",
+      "genre_id": 1,
+      "para_idx": 1,
+      "status": "reverted:length_drift",
+      "reason": "length_drift",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-06",
+      "genre_id": 1,
+      "para_idx": 1,
+      "status": "reverted:lost_task_anchor:十部门通知",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-06",
+      "genre_id": 1,
+      "para_idx": 2,
+      "status": "reverted:length_drift",
+      "reason": "length_drift",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-09",
+      "genre_id": 1,
+      "para_idx": 1,
+      "status": "reverted:lost_task_anchor:猴痘诊疗指南（2022年版）",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G2-04",
+      "genre_id": 2,
+      "para_idx": 1,
+      "status": "reverted:lost_number:2019",
+      "reason": "lost_number",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G2-08",
+      "genre_id": 2,
+      "para_idx": 1,
+      "status": "reverted:lost_task_anchor:2001",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    },
+    {
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G2-08",
+      "genre_id": 2,
+      "para_idx": 2,
+      "status": "reverted:lost_task_anchor:Partner",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    },
+    {
+      "base_model": "GLM-5.3-Flash",
+      "task_id": "CSB-G1-05",
+      "genre_id": 1,
+      "para_idx": 13,
+      "status": "reverted:length_drift",
+      "reason": "length_drift",
+      "has_candidate": true
+    },
+    {
+      "base_model": "GLM-5.3-Flash",
+      "task_id": "CSB-G2-07",
+      "genre_id": 2,
+      "para_idx": 0,
+      "status": "reverted:length_drift",
+      "reason": "length_drift",
+      "has_candidate": true
+    },
+    {
+      "base_model": "GLM-5.3-Flash",
+      "task_id": "CSB-G3-07",
+      "genre_id": 3,
+      "para_idx": 3,
+      "status": "reverted:lost_task_anchor:RIME",
+      "reason": "lost_task_anchor",
+      "has_candidate": true
+    }
+  ],
+  "reason_examples": [
+    {
+      "reason": "lost_task_anchor",
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G0-02",
+      "orig_excerpt": "AI 在数学证明上进步很快，已经能在 Lean 中解决一些有挑战的问题，并给出机器可检查的证明。但这类系统通常依赖预先定义好的数学概念和形式规格：题目边界清楚，目标明确，证明器只需在给定框架内搜索。一个自然的问题是，如果面对一个未知世界，AI 还能不能进行严格推理？AWM，也就是代数世界模型，试图把与陌生环境的交互转成显式的数学对象：先探索观察，记录状态、动",
+      "candidate_excerpt": "AI 在数学证明上进步很快，已经能在 Lean 中解决一些有挑战的问题，并给出机器可检查的证明。但这类系统通常依赖预先定义好的数学概念和形式规格。题目边界清楚，目标明确，证明器只需在给定框架内搜索。一个自然的问题是，如果面对一个未知世界，AI 还能不能进行严格推理？AWM，也就是代数世界模型，试图把与陌生环境的交互转成显式的数学对象。它先探索观察，记录状态、"
+    },
+    {
+      "reason": "length_drift",
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G1-01",
+      "orig_excerpt": "为深入贯彻落实党中央、国务院关于新型冠状病毒感染疫情防控的决策部署，落实“乙类乙管”各项措施，国务院应对新型冠状病毒感染疫情联防联控机制、中央农村工作领导小组印发《加强当前农村地区新型冠状病毒感染疫情防控工作方案》（以下简称《方案》）。现就抓好《方案》落实通知如下。",
+      "candidate_excerpt": "一、深化思想认识，压实属地责任。当前疫情总体平稳，但农村地区医疗资源相对薄弱，人员流动和聚集增加，疫情防控任务依然艰巨。各地区各部门要深刻认识做好农村地区疫情防控工作的重要性紧迫性，坚持人民至上、生命至上，坚持“保健康、防重症”。要落实属地责任，统筹做好农村地区疫情防控和正常生产生活秩序保障。国务院联防联控机制、中央农村工作领导小组加强统筹协调和政策指导，推"
+    },
+    {
+      "reason": "lost_number",
+      "base_model": "DeepSeek-V4.1-Flash",
+      "task_id": "CSB-G2-04",
+      "orig_excerpt": "字节跳动的动作更快，也更赤裸。据悉，字节跳动战略投资负责人严授已转岗，全面负责游戏业务。这一人事变动在内部被解读为一次决心的宣示——从投资驱动的外围布局，转向自研与独代并重的纵深推进。2019年，字节在游戏领域的扩张已经显露出这种意图，独家代理《战争艺术：无限进化》是一个标志性事件。这款产品并非简单的流量变现工具，它融合了MOBA与战术竞技的玩法框架，同时又",
+      "candidate_excerpt": "了解字节跳动的人士透露，其游戏团队正在推进一款MOBA战术竞技游戏的研发，同时在SLG策略和MMO品类上也有布局。这套产品矩阵的逻辑并不难拆解：MOBA负责承接大DAU与社交关系链，SLG负责长线营收与用户生命周期管理，MMO则是内容深度与IP沉淀的试验田。三者叠加，指向的是一个完整的游戏业务闭环，而非零散的流量收割。但问题在于，字节的流量优势能否在重度游戏"
+    }
+  ]
+}

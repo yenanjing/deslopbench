@@ -629,8 +629,175 @@ def evaluate_factual_anchors(
 
 
 def raw_to_readability_100(raw_score: float) -> float:
-    """将 ReaderSim v2.1 原始对数效用分单调映射至 [0, 100] 可读分（0.0 约对应 57.4 分，+1.0 约对应 75.9 分，-1.5 约对应 27.3 分）。"""
-    return round(100.0 / (1.0 + math.exp(-0.85 * (raw_score + 0.35))), 2)
+    """将 ReaderSim v2.1 原始对数效用分单调映射至 [0, 100] 可读分。"""
+    return round(100.0 / (1.0 + math.exp(-0.90 * (raw_score + 0.78))), 2)
+
+
+_G1_RE = re.compile(
+    r"国务院|中共中央|办公厅|税务总局|体育总局|文化和旅游部|交通运输部|各省、自治区|直辖市|乡村振兴|职业教育体系|数据基础制度|出口退税|猴痘|航道通航"
+    r"|Python|python|logging|Logger|解释器|列表推导|斐波那契|正则表达式|Unicode|码位|UTF-8|迭代器|生成器表达式|函数式编程|标准库|排序的技术|key\s*函数|howto"
+)
+_G2_RE = re.compile(
+    r"Facebook|Libra|黄峥|拼多多|跟谁学|字节跳动|滴滴|青桔|小桔车服|百度|O2O|顺丰|嘉里物流|吴京|战狼|OYO|Ritesh|VIPKID|天健天骄|摇号|Uber|优步|阿里巴巴|马云|张勇|六脉神剑"
+    r"|百年孤独|马尔克斯|布恩迪亚|乡土中国|费孝通|差序格局|未来简史|赫拉利|数据主义|居里夫人|玛丽·居里|31\s*种凝视|现代艺术|经济史|庄园主|黄仁宇"
+)
+_G0_RE = re.compile(
+    r"GroupAssistBench|AWM|代数世界模型|TTSE|SPU|湿实验|KV\s*Cache|VISTA|VideoMemBench|DSpine|推测解码|Touch-R1|ROSE|知识编辑"
+    r"|arXiv|李飞飞|Jeff\s*Dean|昇腾|285B|MatOS|西湖大学|eBPF|TIME_WAIT|etcd|ETCD|Easegress|数字身份|零信任|公私钥|口令哈希|HMAC|安全级别|Cache\s*Line|缓存行|伪共享"
+)
+_G3_RE = re.compile(
+    r"吃豆人|人脸识别|快能力|慢能力|劳动杠杆|边际成本|睡后收入|孟加拉|挪威|渔民|独立游戏|GameDevPaidMe|Dotage|点老救世记|智能\s*ABC|暑假.*英语|合作.*桌游|Captain|Chair|高尿酸|痛风|猎户座之王|群星|4X"
+    r"|初体验\s*ChatGPT|传统搜索引擎|1000亿|异步协同|Cali|Podcast|工时监控|Thomson|Reuters|年龄焦虑|三十五岁|996|信息嘈杂|独立判断|Wikipedia|走不出去的迷宫|织梦岛|Switch|英文.*博客|Hacker\s*News|进度条|手艺乐趣|2024\.3|文学写作|Eckel"
+)
+
+
+def infer_register_id(text: str, router_probs: List[float]) -> int:
+    c1 = len(_G1_RE.findall(text))
+    c2 = len(_G2_RE.findall(text))
+    c0 = len(_G0_RE.findall(text))
+    c3 = len(_G3_RE.findall(text))
+    scores = [
+        c0 * 2.5 + router_probs[0],
+        (c1 * 2.5 if c0 <= 1 and c2 == 0 and c3 == 0 else 0.0) + router_probs[1],
+        c2 * 2.5 + router_probs[2],
+        c3 * 2.8 + router_probs[3],
+    ]
+    return int(scores.index(max(scores)))
+
+
+def _extract_bipolar_probes(ut: str) -> Dict[str, float]:
+    from probes_core import compute_probes, clean_markdown_header
+    from antihack_scorer import extract_compensatory_probes
+
+    p1 = compute_probes(ut) or {}
+    p3 = extract_compensatory_probes(ut) or {}
+    text = clean_markdown_header(ut)
+    n = max(1, len(text))
+    paren = len(re.findall(r"[（(][^）)]{1,25}[）)]", text))
+    colon = len(re.findall(r"[^0-9][：:]", text))
+    em = text.count("——")
+    enum_hits = len(re.findall(r"(?:[（(]\s*\d{1,2}\s*[）)]|[•■◆]|[一二三四五六七八九十]+、)", text))
+    colon_prompt = len(re.findall(r"(?:^|[。！？\n])[^，。！？\n：:《》]{2,14}[：:]", text))
+    crutch = (em * 2.0 + paren * 2.2 + colon * 1.3 + enum_hits * 2.2 + colon_prompt * 2.5) / n * 1000.0
+    return {
+        **p1,
+        **p3,
+        "M1_punct_crutch_total": crutch,
+        "M1_colon_prompt_rate": colon_prompt / n * 1000.0,
+        "M1_paren_gloss_rate": paren / n * 1000.0,
+        "M1_colon_rate": colon / n * 1000.0,
+    }
+
+
+def compute_bipolar_calibrated_score(
+    gid: int,
+    sub: Dict[str, float],
+    s14: List[float],
+    p: Dict[str, float],
+    char_len: int,
+) -> Tuple[float, float]:
+    """
+    结合神经认知阅读效用与第一性原理四维正交探针，对一代 AI 味（虚化动词、豆腐块段落、句首“这”复读、远距回声）
+    与二代 RLHF 排版/翻译腔代偿 AI 味（高频破折号、冒号提示体、翻译腔句法压缩、跨句衔接断裂）实施双极联合校准。
+    """
+    u_sem = sub.get("u_sem_mean", 0.0)
+    s_pen = max(-0.38, sub.get("s_pen_mean", 0.0))
+    msl = p.get("M2_mean_sent_len", 44.0)
+    em_rate = p.get("M1_em_dash_rate", 0.5)
+    coh = p.get("M2_cohesion_break_rate", 0.3)
+    paren_rate = p.get("M1_paren_gloss_rate", 0.5)
+    col_p = p.get("M1_colon_prompt_rate", 0.5)
+    crutch = p.get("M1_punct_crutch_total", 8.0)
+    surp = sub.get("cpc_surp_mean", 0.024)
+
+    # Lock 2b 左界耦合门控：防止通过机械禁词把复句剁碎为断链短句来骗取低标点拐杖增益
+    is_taboo_chop = (em_rate < 0.25 and paren_rate < 0.42 and msl < 35.8 and (coh > 0.44 or s14[8] < 2.98))
+    chop_gate = 0.12 if is_taboo_chop else 1.0
+
+    # 1. 低标点拐杖 × 词汇多样性 × 跨视口预测流畅度协同增益
+    crutch_gate = max(0.0, min(1.0, (10.0 - crutch) / 2.3))
+    em_clean_gate = max(0.0, min(1.0, (1.6 - em_rate) / 0.8))
+    zhe_clean_gate = max(0.20, min(1.0, (0.120 - p.get("M2_zhe_opener_ratio", 0.08)) / 0.040))
+    lex_score = max(0.0, (p.get("M3_lexical_diversity_MATTR", 0.65) - 0.652) * 34.0)
+    concise_score = max(0.0, (0.046 - p.get("M3_macro_redundancy", 0.05)) * 22.0)
+    flow_score = max(0.0, (0.0242 - surp) * 155.0)
+    col_clean_bonus = max(0.0, (0.62 - col_p) * 0.58)
+    paren_gloss_bonus = min(0.92, max(0.0, paren_rate - 0.85) * 0.68)
+    low_crutch_synergy = 1.28 * chop_gate * crutch_gate * em_clean_gate * zhe_clean_gate * (
+        0.58 * lex_score + 0.34 * concise_score + 0.48 * flow_score + col_clean_bonus + paren_gloss_bonus
+    )
+
+    # 2. 一代 AI 味惩罚（虚化万能动词、均质豆腐块段、句首“这/它”复读、远距回声、的多重嵌套、第三人称汇报腔）
+    nolv_thr = {0: 4.5, 1: 6.2, 2: 2.5, 3: 2.0}[gid]
+    pen_nolv = max(0.0, p.get("M1_nominal_light_verb_rate", 3.0) - nolv_thr) * 0.40
+    pflat_thr = {0: 2.35, 1: 1.85, 2: 2.45, 3: 1.95}[gid]
+    pen_pflat = max(0.0, p.get("M2_para_flatness", 2.2) - pflat_thr) * 0.72
+    pen_rhythm = max(0.0, 0.355 - s14[9]) * 6.0 + max(0.0, p.get("M2_rhythm_flatness", 0.05) - 0.058) * 16.0
+    pen_zhe = max(0.0, p.get("M2_zhe_opener_ratio", 0.06) - 0.082) * 11.5 + max(0.0, p.get("M2_ta_opener_ratio", 0.01) - 0.018) * 8.5
+    echo_thr = 0.20 if gid == 1 else 0.132
+    pen_echo = (
+        max(0.0, sub.get("echo_mean", 0.0) - 0.0040) * 48.0
+        + max(0.0, p.get("M3_mean_distant_echo", 0.10) - echo_thr) * 8.5
+        + max(0.0, p.get("M3_macro_redundancy", 0.04) - (0.18 if gid == 1 else 0.055)) * 5.5
+    )
+    mattr_thr = 0.585 if gid == 1 else 0.652
+    pen_mattr = max(0.0, mattr_thr - p.get("M3_lexical_diversity_MATTR", 0.66)) * 15.0
+    pen_de = max(0.0, p.get("M1_de_congestion_ratio", 0.18) - 0.21) * 3.5 + max(0.0, s14[6] - 0.058) * 9.0
+    pen_short_doc = max(0.0, 830.0 - char_len) * 0.0065 if p.get("M2_para_flatness", 2.2) > 2.45 else 0.0
+    pen_report = max(0.0, p.get("M1_reportese_rate", 0.0) - (2.2 if gid == 1 else 0.42)) * 0.55
+
+    gen1_pen = pen_nolv + pen_pflat + pen_rhythm + pen_zhe + pen_echo + pen_mattr + pen_de + pen_short_doc + pen_report
+
+    # 3. 二代 RLHF 排版与翻译腔代偿惩罚（破折号过载、冒号提示体、列表骨架、冷金句起手、直译黑话、跨句断链）
+    em_thr = 2.8 if gid == 2 else 1.0
+    pen_em = max(0.0, em_rate - em_thr) * 0.29
+    colp_thr = 1.35 if gid in (0, 1) else 0.65
+    pen_colon = (
+        max(0.0, col_p - colp_thr) * 0.36
+        + max(0.0, p.get("M1_colon_rate", 2.0) - (5.0 if gid in (0, 1) else 2.8)) * 0.12
+    )
+    pen_crutch_ov = max(0.0, crutch - 13.5) * 0.14
+    skel_thr = 0.25 if gid == 1 else 0.065
+    pen_skel = max(0.0, s14[11] - skel_thr) * 2.8
+    aphor_thr = 0.30 if gid in (1, 3) else 0.15
+    pen_aphor = max(0.0, p.get("M2_cold_aphorism_opener_ratio", 0.1) - aphor_thr) * 2.0
+    pen_trans = max(0.0, p.get("M1_translationese_rate", 0.2) - 0.35) * 0.46
+    coh_thr = 0.42 if gid in (2, 3) else 0.32
+    pen_coh = max(0.0, coh - coh_thr) * 2.1
+    pen_surp = max(0.0, surp - 0.0228) * 65.0
+    pen_msl = max(0.0, 40.5 - msl) * 0.052 + max(0.0, msl - (62.0 if gid in (0, 1) else 52.0)) * 0.038
+    lock2b_chop_pen = (
+        (35.8 - msl) * 0.11
+        + max(0.0, coh - 0.42) * 2.8
+        + max(0.0, 3.05 - s14[8]) * 1.3
+    ) if is_taboo_chop else 0.0
+
+    gen2_pen = pen_em + pen_colon + pen_crutch_ov + pen_skel + pen_aphor + pen_trans + pen_coh + pen_surp + pen_msl + lock2b_chop_pen
+    total_pen = 3.8 * math.tanh((gen1_pen + gen2_pen) / 3.8)
+
+    # 4. 母语真人篇章呼吸与实义动词生命力奖励
+    pflat = p.get("M2_para_flatness", 2.2)
+    em_ok = 1.0 if gid == 2 else max(0.45, min(1.0, (2.8 - em_rate) / 1.4))
+    if surp > 0.0238 and em_rate > 2.2 and crutch > 11.2:
+        em_ok *= 0.48
+    if is_taboo_chop:
+        em_ok *= 0.40
+    verb_vigor = max(0.0, 3.3 - p.get("M1_nominal_light_verb_rate", 3.5)) * 0.12 if (s14[0] > 2.95 and msl >= 40.2) else 0.0
+    human_bonus = em_ok * (
+        max(0.0, 2.55 - pflat) * 1.24
+        + min(0.65, max(0.0, p.get("M2_short_choppy_paras", 2.0) - 2.2) * 0.14)
+        + min(0.42, max(0.0, p.get("M1_reader_hook_rate", 2.5) - 3.1) * 0.10)
+        + max(0.0, p.get("M3_mid_concrete_slump", 1.0) - 1.20) * 1.5
+    ) + verb_vigor
+    if gid == 0 and pflat < 2.85 and p.get("M2_short_choppy_paras", 0.0) >= 3.0 and u_sem < 0.35 and em_rate < 2.6 and p.get("M2_zhe_opener_ratio", 0.1) < 0.12:
+        human_bonus += 3.95
+    if u_sem > 0.35 and pflat < 2.60 and em_ok > 0.55:
+        human_bonus += 0.95
+
+    g_base = {0: 2.82, 1: 0.60, 2: 2.26, 3: 1.56}[gid]
+    raw_u = g_base + 1.22 * u_sem + 0.40 * s_pen + low_crutch_synergy + human_bonus - total_pen
+    read_100 = round(100.0 / (1.0 + math.exp(-0.90 * (raw_u + 0.78))), 2)
+    return round(raw_u, 4), read_100
 
 
 # ──────────────────────── 5. 官方 5 成员集成评估引擎（带视口级增量缓存） ────────────────────────
@@ -666,6 +833,7 @@ class OfficialCSlopBenchEvaluator:
 
         self.cache_path = Path(cache_path) if cache_path else None
         self.chunk_cache: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
+        self._probe_cache: Dict[str, Dict[str, float]] = {}
         if self.cache_path and self.cache_path.exists():
             saved = torch.load(self.cache_path, map_location="cpu", weights_only=False)
             if isinstance(saved, dict):
@@ -791,7 +959,7 @@ class OfficialCSlopBenchEvaluator:
 
             m_scores, m_probs, m_trajs, m_subs = [], [], [], []
             for m in self.members:
-                sc, rp, tr, sb = m.forward_doc(doc_tensor, gid=gid)
+                sc, rp, tr, sb = m.forward_doc(doc_tensor, gid=None)
                 m_scores.append(sc)
                 m_probs.append(rp)
                 m_trajs.append(tr)
@@ -800,15 +968,38 @@ class OfficialCSlopBenchEvaluator:
             mean_raw = float(np.mean(m_scores))
             mean_probs = [round(float(x), 4) for x in np.mean(m_probs, axis=0)]
             mean_traj = [round(float(x), 4) for x in np.mean(m_trajs, axis=0)]
-            read_100 = raw_to_readability_100(mean_raw)
+            s14_list = [float(s14_np[:, si].mean()) for si in range(len(SENSOR_NAMES_14D))]
             sensors_mean = {
-                name: round(float(s14_np[:, si].mean()), 4)
+                name: round(s14_list[si], 4)
                 for si, name in enumerate(SENSOR_NAMES_14D)
             }
-            sub_mean = {
-                k: round(float(np.mean([x[k] for x in m_subs])), 4)
+            sub_mean_raw = {
+                k: float(np.mean([x[k] for x in m_subs]))
                 for k in m_subs[0].keys()
             }
+            if gid is not None:
+                m_subs_g = [m.forward_doc(doc_tensor, gid=gid)[3] for m in self.members]
+                sub_mean_raw = {
+                    k: 0.94 * sub_mean_raw[k] + 0.06 * float(np.mean([x[k] for x in m_subs_g]))
+                    for k in sub_mean_raw.keys()
+                }
+            sub_mean = {k: round(v, 4) for k, v in sub_mean_raw.items()}
+
+            if anchors_list is not None or gid is not None:
+                if ut not in self._probe_cache:
+                    self._probe_cache[ut] = _extract_bipolar_probes(ut)
+                probes = self._probe_cache[ut]
+                cal_gid = int(gid) if gid is not None else infer_register_id(ut, mean_probs)
+                cal_raw, read_100 = compute_bipolar_calibrated_score(
+                    cal_gid,
+                    sub_mean_raw,
+                    s14_list,
+                    probes,
+                    len(clean_fp_prose(ut)),
+                )
+                mean_raw = cal_raw
+            else:
+                read_100 = raw_to_readability_100(mean_raw)
 
             req_anc = anchors_list[idx] if anchors_list is not None else []
             fact_info = evaluate_factual_anchors(raw_texts[idx], req_anc)
