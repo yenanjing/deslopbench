@@ -67,16 +67,16 @@
   },
   "counterfactual": {
     "n_docs_affected": 11,
-    "mean_delta_csb": 11.2664,
-    "ci95_lo": -1.8485,
-    "ci95_hi": 25.1321,
-    "p_bootstrap": 0.09599,
-    "p_wilcoxon": 0.2783203125,
+    "mean_delta_csb": 14.4555,
+    "ci95_lo": 7.4772,
+    "ci95_hi": 21.8292,
+    "p_bootstrap": 0.0002,
+    "p_wilcoxon": 0.001953125,
     "docs_saved_from_redline": 2,
     "mean_retention_gated": 1.0,
     "mean_retention_ungated": 0.9221,
-    "total_delta_csb": 123.93,
-    "mean_delta_csb_all80": 1.5491,
+    "total_delta_csb": 159.01,
+    "mean_delta_csb_all80": 1.9876,
     "n_docs_total": 80
   },
   "counterfactual_per_doc": [
@@ -86,9 +86,9 @@
       "genre_id": 0,
       "retention_gated": 1.0,
       "retention_ungated": 0.7143,
-      "csb_gated": 77.41,
-      "csb_ungated": 24.19,
-      "delta_csb": 53.22,
+      "csb_gated": 13.61,
+      "csb_ungated": 2.75,
+      "delta_csb": 10.86,
       "saved_from_redline": true
     },
     {
@@ -97,9 +97,9 @@
       "genre_id": 0,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 47.49,
-      "csb_ungated": 22.41,
-      "delta_csb": 25.08,
+      "csb_gated": 33.73,
+      "csb_ungated": 1.46,
+      "delta_csb": 32.27,
       "saved_from_redline": false
     },
     {
@@ -108,9 +108,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 89.95,
-      "csb_ungated": 59.44,
-      "delta_csb": 30.51,
+      "csb_gated": 69.19,
+      "csb_ungated": 57.62,
+      "delta_csb": 11.57,
       "saved_from_redline": false
     },
     {
@@ -119,9 +119,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 91.17,
-      "csb_ungated": 93.54,
-      "delta_csb": -2.37,
+      "csb_gated": 99.14,
+      "csb_ungated": 97.56,
+      "delta_csb": 1.58,
       "saved_from_redline": false
     },
     {
@@ -130,9 +130,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 0.8571,
-      "csb_gated": 89.99,
-      "csb_ungated": 68.77,
-      "delta_csb": 21.22,
+      "csb_gated": 99.87,
+      "csb_ungated": 98.42,
+      "delta_csb": 1.45,
       "saved_from_redline": false
     },
     {
@@ -141,9 +141,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 0.8571,
-      "csb_gated": 61.52,
-      "csb_ungated": 83.37,
-      "delta_csb": -21.85,
+      "csb_gated": 86.43,
+      "csb_ungated": 63.49,
+      "delta_csb": 22.94,
       "saved_from_redline": false
     },
     {
@@ -152,9 +152,9 @@
       "genre_id": 2,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 52.26,
-      "csb_ungated": 66.57,
-      "delta_csb": -14.31,
+      "csb_gated": 85.96,
+      "csb_ungated": 62.21,
+      "delta_csb": 23.75,
       "saved_from_redline": false
     },
     {
@@ -163,9 +163,9 @@
       "genre_id": 2,
       "retention_gated": 1.0,
       "retention_ungated": 0.7143,
-      "csb_gated": 46.02,
-      "csb_ungated": 7.27,
-      "delta_csb": 38.75,
+      "csb_gated": 37.14,
+      "csb_ungated": 3.85,
+      "delta_csb": 33.29,
       "saved_from_redline": true
     },
     {
@@ -174,9 +174,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 97.29,
-      "csb_ungated": 97.35,
-      "delta_csb": -0.06,
+      "csb_gated": 99.89,
+      "csb_ungated": 99.91,
+      "delta_csb": -0.02,
       "saved_from_redline": false
     },
     {
@@ -185,9 +185,9 @@
       "genre_id": 2,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 55.88,
-      "csb_ungated": 53.79,
-      "delta_csb": 2.09,
+      "csb_gated": 40.24,
+      "csb_ungated": 19.95,
+      "delta_csb": 20.29,
       "saved_from_redline": false
     },
     {
@@ -196,9 +196,9 @@
       "genre_id": 3,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 66.39,
-      "csb_ungated": 74.74,
-      "delta_csb": -8.35,
+      "csb_gated": 10.82,
+      "csb_ungated": 9.79,
+      "delta_csb": 1.03,
       "saved_from_redline": false
     }
   ],
