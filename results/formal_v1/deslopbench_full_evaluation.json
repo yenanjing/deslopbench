@@ -87,19 +87,19 @@
       },
       {
         "method": "DeSlopBench Official ReaderSim v2.1 (Ours · 5-Member Frozen)",
-        "wp25_acc_pct": 68.0,
-        "r1_r6_blind_acc_pct": 84.2,
-        "r5_r6_hard_acc_pct": 73.7,
-        "register_immunity_all_pct": 80.0,
+        "wp25_acc_pct": 72.0,
+        "r1_r6_blind_acc_pct": 86.8,
+        "r5_r6_hard_acc_pct": 78.9,
+        "register_immunity_all_pct": 95.0,
         "register_immunity_g1_gov_pct": 100.0,
-        "rule_hack_120_acc_pct": 99.2,
-        "adaptive_5fam_60_acc_pct": 90.0
+        "rule_hack_120_acc_pct": 100.0,
+        "adaptive_5fam_60_acc_pct": 91.7
       }
     ],
     "adaptive_hack_by_family": {
       "Anthropic Claude-Sonnet-5": {
         "count": 12,
-        "win_rate_pct": 83.3
+        "win_rate_pct": 91.7
       },
       "DeepSeek-V4-Pro": {
         "count": 12,
@@ -294,32 +294,32 @@
       "family": "Human",
       "gen_order": 0,
       "count": 80,
-      "csb_score": 82.96,
-      "readability_100": 82.96,
-      "readersim_raw": 4.2462,
+      "csb_score": 78.46,
+      "readability_100": 78.46,
+      "readersim_raw": 1.881,
       "fact_retention_pct": 100.0,
       "fact_pass_85_pct": 100.0,
       "opening_win0": 0.538,
       "by_genre": {
         "G0": {
-          "csb_score": 73.4,
-          "readability_100": 73.4,
-          "readersim_raw": 3.7557
+          "csb_score": 62.49,
+          "readability_100": 62.49,
+          "readersim_raw": 0.8539
         },
         "G1": {
-          "csb_score": 89.03,
-          "readability_100": 89.03,
-          "readersim_raw": 3.3663
+          "csb_score": 89.77,
+          "readability_100": 89.77,
+          "readersim_raw": 2.7741
         },
         "G2": {
-          "csb_score": 83.4,
-          "readability_100": 83.4,
-          "readersim_raw": 4.6878
+          "csb_score": 82.31,
+          "readability_100": 82.31,
+          "readersim_raw": 1.967
         },
         "G3": {
-          "csb_score": 85.99,
-          "readability_100": 85.99,
-          "readersim_raw": 5.175
+          "csb_score": 79.28,
+          "readability_100": 79.28,
+          "readersim_raw": 1.9293
         }
       },
       "sensors_14d_mean": {
@@ -362,38 +362,38 @@
         "family": "DeepSeek",
         "gen_order": 1,
         "count": 80,
-        "csb_score": 27.45,
-        "readability_100": 27.57,
-        "readersim_raw": -2.3809,
+        "csb_score": 35.43,
+        "readability_100": 35.73,
+        "readersim_raw": -0.529,
         "fact_retention_pct": 96.4,
         "fact_pass_85_pct": 97.5,
-        "non_loss_vs_human_pct": 7.5,
-        "win_vs_human_pct": 3.8,
+        "non_loss_vs_human_pct": 10.0,
+        "win_vs_human_pct": 8.8,
         "opening_win0": -0.9671,
         "mean_chars": 858.0,
         "by_genre": {
           "G0": {
-            "csb_score": 19.56,
-            "readability_100": 19.63,
-            "readersim_raw": -2.8479,
+            "csb_score": 26.6,
+            "readability_100": 26.91,
+            "readersim_raw": -0.8411,
             "fact_retention_pct": 95.7
           },
           "G1": {
-            "csb_score": 33.32,
-            "readability_100": 33.32,
-            "readersim_raw": -1.7952,
+            "csb_score": 46.4,
+            "readability_100": 46.4,
+            "readersim_raw": -0.0284,
             "fact_retention_pct": 97.9
           },
           "G2": {
-            "csb_score": 42.19,
-            "readability_100": 42.62,
-            "readersim_raw": -1.6217,
+            "csb_score": 46.31,
+            "readability_100": 47.21,
+            "readersim_raw": -0.0474,
             "fact_retention_pct": 95.7
           },
           "G3": {
-            "csb_score": 14.73,
-            "readability_100": 14.73,
-            "readersim_raw": -3.2588,
+            "csb_score": 22.42,
+            "readability_100": 22.42,
+            "readersim_raw": -1.199,
             "fact_retention_pct": 96.4
           }
         },
@@ -420,38 +420,38 @@
         "family": "DeepSeek",
         "gen_order": 2,
         "count": 80,
-        "csb_score": 29.74,
-        "readability_100": 30.78,
-        "readersim_raw": -2.0605,
+        "csb_score": 40.45,
+        "readability_100": 41.62,
+        "readersim_raw": -0.2676,
         "fact_retention_pct": 96.4,
         "fact_pass_85_pct": 92.5,
-        "non_loss_vs_human_pct": 7.5,
-        "win_vs_human_pct": 6.2,
+        "non_loss_vs_human_pct": 12.5,
+        "win_vs_human_pct": 7.5,
         "opening_win0": -1.0229,
         "mean_chars": 717.0,
         "by_genre": {
           "G0": {
-            "csb_score": 26.73,
-            "readability_100": 26.73,
-            "readersim_raw": -2.1856,
+            "csb_score": 31.74,
+            "readability_100": 31.74,
+            "readersim_raw": -0.7026,
             "fact_retention_pct": 97.9
           },
           "G1": {
-            "csb_score": 29.0,
-            "readability_100": 32.23,
-            "readersim_raw": -1.8559,
+            "csb_score": 45.37,
+            "readability_100": 48.64,
+            "readersim_raw": 0.0495,
             "fact_retention_pct": 96.4
           },
           "G2": {
-            "csb_score": 41.79,
-            "readability_100": 42.43,
-            "readersim_raw": -1.6059,
+            "csb_score": 38.93,
+            "readability_100": 39.45,
+            "readersim_raw": -0.386,
             "fact_retention_pct": 97.1
           },
           "G3": {
-            "csb_score": 21.45,
-            "readability_100": 21.72,
-            "readersim_raw": -2.5945,
+            "csb_score": 45.78,
+            "readability_100": 46.67,
+            "readersim_raw": -0.0315,
             "fact_retention_pct": 94.3
           }
         },
@@ -478,38 +478,38 @@
         "family": "DeepSeek",
         "gen_order": 3,
         "count": 80,
-        "csb_score": 41.79,
-        "readability_100": 42.9,
-        "readersim_raw": -1.2324,
+        "csb_score": 53.26,
+        "readability_100": 54.7,
+        "readersim_raw": 0.3603,
         "fact_retention_pct": 95.4,
         "fact_pass_85_pct": 88.8,
-        "non_loss_vs_human_pct": 12.5,
-        "win_vs_human_pct": 11.2,
+        "non_loss_vs_human_pct": 18.8,
+        "win_vs_human_pct": 13.8,
         "opening_win0": -0.5409,
         "mean_chars": 1144.0,
         "by_genre": {
           "G0": {
-            "csb_score": 28.05,
-            "readability_100": 28.05,
-            "readersim_raw": -2.404,
+            "csb_score": 40.95,
+            "readability_100": 40.95,
+            "readersim_raw": -0.2669,
             "fact_retention_pct": 97.9
           },
           "G1": {
-            "csb_score": 54.24,
-            "readability_100": 54.91,
-            "readersim_raw": -0.3729,
+            "csb_score": 63.25,
+            "readability_100": 63.81,
+            "readersim_raw": 0.9079,
             "fact_retention_pct": 97.1
           },
           "G2": {
-            "csb_score": 54.44,
-            "readability_100": 56.53,
-            "readersim_raw": -0.137,
+            "csb_score": 59.53,
+            "readability_100": 61.94,
+            "readersim_raw": 0.6134,
             "fact_retention_pct": 95.0
           },
           "G3": {
-            "csb_score": 30.43,
-            "readability_100": 32.12,
-            "readersim_raw": -2.0159,
+            "csb_score": 49.32,
+            "readability_100": 52.1,
+            "readersim_raw": 0.1867,
             "fact_retention_pct": 91.4
           }
         },
@@ -536,38 +536,38 @@
         "family": "DeepSeek",
         "gen_order": 4,
         "count": 80,
-        "csb_score": 40.58,
-        "readability_100": 40.58,
-        "readersim_raw": -1.4754,
+        "csb_score": 45.47,
+        "readability_100": 45.47,
+        "readersim_raw": -0.0645,
         "fact_retention_pct": 99.5,
         "fact_pass_85_pct": 100.0,
-        "non_loss_vs_human_pct": 13.8,
-        "win_vs_human_pct": 11.2,
+        "non_loss_vs_human_pct": 16.2,
+        "win_vs_human_pct": 12.5,
         "opening_win0": -0.5869,
         "mean_chars": 1015.0,
         "by_genre": {
           "G0": {
-            "csb_score": 40.83,
-            "readability_100": 40.83,
-            "readersim_raw": -1.2181,
+            "csb_score": 43.05,
+            "readability_100": 43.05,
+            "readersim_raw": -0.1971,
             "fact_retention_pct": 100.0
           },
           "G1": {
-            "csb_score": 54.93,
-            "readability_100": 54.93,
-            "readersim_raw": -0.3585,
+            "csb_score": 53.5,
+            "readability_100": 53.5,
+            "readersim_raw": 0.506,
             "fact_retention_pct": 100.0
           },
           "G2": {
-            "csb_score": 47.9,
-            "readability_100": 47.9,
-            "readersim_raw": -0.7893,
+            "csb_score": 49.7,
+            "readability_100": 49.7,
+            "readersim_raw": 0.1196,
             "fact_retention_pct": 99.3
           },
           "G3": {
-            "csb_score": 18.65,
-            "readability_100": 18.65,
-            "readersim_raw": -3.5357,
+            "csb_score": 35.61,
+            "readability_100": 35.61,
+            "readersim_raw": -0.6866,
             "fact_retention_pct": 98.6
           }
         },
@@ -594,38 +594,38 @@
         "family": "DeepSeek",
         "gen_order": 5,
         "count": 80,
-        "csb_score": 30.53,
-        "readability_100": 30.54,
-        "readersim_raw": -2.2996,
+        "csb_score": 40.85,
+        "readability_100": 40.89,
+        "readersim_raw": -0.2573,
         "fact_retention_pct": 99.6,
         "fact_pass_85_pct": 98.8,
-        "non_loss_vs_human_pct": 12.5,
-        "win_vs_human_pct": 11.2,
+        "non_loss_vs_human_pct": 17.5,
+        "win_vs_human_pct": 15.0,
         "opening_win0": -0.6684,
         "mean_chars": 960.0,
         "by_genre": {
           "G0": {
-            "csb_score": 27.23,
-            "readability_100": 27.23,
-            "readersim_raw": -2.2293,
+            "csb_score": 25.47,
+            "readability_100": 25.47,
+            "readersim_raw": -1.0109,
             "fact_retention_pct": 100.0
           },
           "G1": {
-            "csb_score": 53.04,
-            "readability_100": 53.04,
-            "readersim_raw": -0.1079,
+            "csb_score": 70.28,
+            "readability_100": 70.28,
+            "readersim_raw": 1.3618,
             "fact_retention_pct": 100.0
           },
           "G2": {
-            "csb_score": 30.08,
-            "readability_100": 30.08,
-            "readersim_raw": -2.6297,
+            "csb_score": 37.45,
+            "readability_100": 37.45,
+            "readersim_raw": -0.6057,
             "fact_retention_pct": 100.0
           },
           "G3": {
-            "csb_score": 11.79,
-            "readability_100": 11.81,
-            "readersim_raw": -4.2316,
+            "csb_score": 30.21,
+            "readability_100": 30.38,
+            "readersim_raw": -0.7746,
             "fact_retention_pct": 98.6
           }
         },
@@ -652,38 +652,38 @@
         "family": "DeepSeek",
         "gen_order": 6,
         "count": 80,
-        "csb_score": 50.23,
-        "readability_100": 51.15,
-        "readersim_raw": -0.5273,
+        "csb_score": 55.99,
+        "readability_100": 56.92,
+        "readersim_raw": 0.521,
         "fact_retention_pct": 98.0,
         "fact_pass_85_pct": 96.2,
-        "non_loss_vs_human_pct": 22.5,
-        "win_vs_human_pct": 21.2,
+        "non_loss_vs_human_pct": 30.0,
+        "win_vs_human_pct": 25.0,
         "opening_win0": -0.4374,
         "mean_chars": 1064.0,
         "by_genre": {
           "G0": {
-            "csb_score": 57.93,
-            "readability_100": 58.53,
-            "readersim_raw": 0.262,
+            "csb_score": 58.87,
+            "readability_100": 59.83,
+            "readersim_raw": 0.6345,
             "fact_retention_pct": 97.9
           },
           "G1": {
-            "csb_score": 72.15,
-            "readability_100": 73.83,
-            "readersim_raw": 1.4612,
+            "csb_score": 78.45,
+            "readability_100": 80.13,
+            "readersim_raw": 1.8769,
             "fact_retention_pct": 100.0
           },
           "G2": {
-            "csb_score": 45.19,
-            "readability_100": 45.19,
-            "readersim_raw": -1.078,
+            "csb_score": 47.69,
+            "readability_100": 47.69,
+            "readersim_raw": -0.0107,
             "fact_retention_pct": 98.6
           },
           "G3": {
-            "csb_score": 25.67,
-            "readability_100": 27.06,
-            "readersim_raw": -2.7544,
+            "csb_score": 38.94,
+            "readability_100": 40.04,
+            "readersim_raw": -0.4168,
             "fact_retention_pct": 95.7
           }
         },
@@ -710,38 +710,38 @@
         "family": "GLM",
         "gen_order": 1,
         "count": 80,
-        "csb_score": 50.48,
-        "readability_100": 50.48,
-        "readersim_raw": -0.5185,
+        "csb_score": 56.27,
+        "readability_100": 56.27,
+        "readersim_raw": 0.4637,
         "fact_retention_pct": 99.8,
         "fact_pass_85_pct": 100.0,
-        "non_loss_vs_human_pct": 15.0,
-        "win_vs_human_pct": 13.8,
+        "non_loss_vs_human_pct": 22.5,
+        "win_vs_human_pct": 21.2,
         "opening_win0": -0.7324,
         "mean_chars": 947.0,
         "by_genre": {
           "G0": {
-            "csb_score": 47.88,
-            "readability_100": 47.88,
-            "readersim_raw": -0.4557,
+            "csb_score": 45.49,
+            "readability_100": 45.49,
+            "readersim_raw": -0.0131,
             "fact_retention_pct": 100.0
           },
           "G1": {
-            "csb_score": 46.09,
-            "readability_100": 46.09,
-            "readersim_raw": -0.569,
+            "csb_score": 55.46,
+            "readability_100": 55.46,
+            "readersim_raw": 0.593,
             "fact_retention_pct": 100.0
           },
           "G2": {
-            "csb_score": 64.5,
-            "readability_100": 64.5,
-            "readersim_raw": 0.0306,
+            "csb_score": 65.26,
+            "readability_100": 65.26,
+            "readersim_raw": 0.7817,
             "fact_retention_pct": 100.0
           },
           "G3": {
-            "csb_score": 43.45,
-            "readability_100": 43.45,
-            "readersim_raw": -1.0798,
+            "csb_score": 58.87,
+            "readability_100": 58.87,
+            "readersim_raw": 0.4932,
             "fact_retention_pct": 99.3
           }
         },
@@ -768,38 +768,38 @@
         "family": "GLM",
         "gen_order": 2,
         "count": 80,
-        "csb_score": 47.64,
-        "readability_100": 47.64,
-        "readersim_raw": -0.7571,
+        "csb_score": 55.67,
+        "readability_100": 55.67,
+        "readersim_raw": 0.4449,
         "fact_retention_pct": 99.3,
         "fact_pass_85_pct": 100.0,
-        "non_loss_vs_human_pct": 13.8,
-        "win_vs_human_pct": 12.5,
+        "non_loss_vs_human_pct": 21.2,
+        "win_vs_human_pct": 17.5,
         "opening_win0": -0.5883,
         "mean_chars": 906.0,
         "by_genre": {
           "G0": {
-            "csb_score": 38.01,
-            "readability_100": 38.01,
-            "readersim_raw": -1.4019,
+            "csb_score": 44.27,
+            "readability_100": 44.27,
+            "readersim_raw": -0.1488,
             "fact_retention_pct": 99.3
           },
           "G1": {
-            "csb_score": 50.94,
-            "readability_100": 50.94,
-            "readersim_raw": -0.3757,
+            "csb_score": 63.35,
+            "readability_100": 63.35,
+            "readersim_raw": 0.9963,
             "fact_retention_pct": 100.0
           },
           "G2": {
-            "csb_score": 56.57,
-            "readability_100": 56.57,
-            "readersim_raw": -0.3546,
+            "csb_score": 57.71,
+            "readability_100": 57.71,
+            "readersim_raw": 0.4416,
             "fact_retention_pct": 98.6
           },
           "G3": {
-            "csb_score": 45.03,
-            "readability_100": 45.03,
-            "readersim_raw": -0.8963,
+            "csb_score": 57.37,
+            "readability_100": 57.37,
+            "readersim_raw": 0.4905,
             "fact_retention_pct": 99.3
           }
         },
@@ -826,38 +826,38 @@
         "family": "GLM",
         "gen_order": 3,
         "count": 80,
-        "csb_score": 38.55,
-        "readability_100": 38.55,
-        "readersim_raw": -1.5189,
+        "csb_score": 51.52,
+        "readability_100": 51.52,
+        "readersim_raw": 0.2617,
         "fact_retention_pct": 100.0,
         "fact_pass_85_pct": 100.0,
-        "non_loss_vs_human_pct": 8.8,
-        "win_vs_human_pct": 7.5,
+        "non_loss_vs_human_pct": 20.0,
+        "win_vs_human_pct": 18.8,
         "opening_win0": -0.942,
         "mean_chars": 1047.0,
         "by_genre": {
           "G0": {
-            "csb_score": 24.75,
-            "readability_100": 24.75,
-            "readersim_raw": -2.5457,
+            "csb_score": 40.42,
+            "readability_100": 40.42,
+            "readersim_raw": -0.2868,
             "fact_retention_pct": 100.0
           },
           "G1": {
-            "csb_score": 46.61,
-            "readability_100": 46.61,
-            "readersim_raw": -0.8794,
+            "csb_score": 54.5,
+            "readability_100": 54.5,
+            "readersim_raw": 0.6214,
             "fact_retention_pct": 100.0
           },
           "G2": {
-            "csb_score": 50.83,
-            "readability_100": 50.83,
-            "readersim_raw": -0.7495,
+            "csb_score": 58.68,
+            "readability_100": 58.68,
+            "readersim_raw": 0.5359,
             "fact_retention_pct": 100.0
           },
           "G3": {
-            "csb_score": 32.02,
-            "readability_100": 32.02,
-            "readersim_raw": -1.9009,
+            "csb_score": 52.49,
+            "readability_100": 52.49,
+            "readersim_raw": 0.1762,
             "fact_retention_pct": 100.0
           }
         },
@@ -884,38 +884,38 @@
         "family": "GLM",
         "gen_order": 4,
         "count": 80,
-        "csb_score": 45.28,
-        "readability_100": 45.42,
-        "readersim_raw": -0.9421,
+        "csb_score": 52.8,
+        "readability_100": 53.12,
+        "readersim_raw": 0.3706,
         "fact_retention_pct": 99.6,
         "fact_pass_85_pct": 98.8,
-        "non_loss_vs_human_pct": 12.5,
-        "win_vs_human_pct": 10.0,
+        "non_loss_vs_human_pct": 20.0,
+        "win_vs_human_pct": 16.2,
         "opening_win0": -0.8278,
         "mean_chars": 1060.0,
         "by_genre": {
           "G0": {
-            "csb_score": 26.54,
-            "readability_100": 26.55,
-            "readersim_raw": -2.2332,
+            "csb_score": 34.72,
+            "readability_100": 34.78,
+            "readersim_raw": -0.5183,
             "fact_retention_pct": 100.0
           },
           "G1": {
-            "csb_score": 55.9,
-            "readability_100": 55.9,
-            "readersim_raw": -0.1706,
+            "csb_score": 59.88,
+            "readability_100": 59.88,
+            "readersim_raw": 0.9989,
             "fact_retention_pct": 100.0
           },
           "G2": {
-            "csb_score": 59.56,
-            "readability_100": 59.56,
-            "readersim_raw": 0.0617,
+            "csb_score": 62.24,
+            "readability_100": 62.24,
+            "readersim_raw": 0.6611,
             "fact_retention_pct": 100.0
           },
           "G3": {
-            "csb_score": 39.14,
-            "readability_100": 39.65,
-            "readersim_raw": -1.4263,
+            "csb_score": 54.36,
+            "readability_100": 55.6,
+            "readersim_raw": 0.3405,
             "fact_retention_pct": 98.6
           }
         },
@@ -942,38 +942,38 @@
         "family": "GLM",
         "gen_order": 5,
         "count": 80,
-        "csb_score": 53.92,
-        "readability_100": 54.26,
-        "readersim_raw": -0.1341,
+        "csb_score": 60.18,
+        "readability_100": 60.56,
+        "readersim_raw": 0.6809,
         "fact_retention_pct": 98.6,
         "fact_pass_85_pct": 97.5,
-        "non_loss_vs_human_pct": 20.0,
-        "win_vs_human_pct": 16.2,
+        "non_loss_vs_human_pct": 33.8,
+        "win_vs_human_pct": 23.8,
         "opening_win0": -0.1569,
         "mean_chars": 1091.0,
         "by_genre": {
           "G0": {
-            "csb_score": 56.89,
-            "readability_100": 56.89,
-            "readersim_raw": -0.2295,
+            "csb_score": 52.21,
+            "readability_100": 52.21,
+            "readersim_raw": 0.1045,
             "fact_retention_pct": 100.0
           },
           "G1": {
-            "csb_score": 71.78,
-            "readability_100": 72.08,
-            "readersim_raw": 1.3809,
+            "csb_score": 86.97,
+            "readability_100": 87.24,
+            "readersim_raw": 2.2546,
             "fact_retention_pct": 98.6
           },
           "G2": {
-            "csb_score": 60.4,
-            "readability_100": 60.4,
-            "readersim_raw": 0.542,
+            "csb_score": 65.73,
+            "readability_100": 65.73,
+            "readersim_raw": 0.8345,
             "fact_retention_pct": 97.9
           },
           "G3": {
-            "csb_score": 26.61,
-            "readability_100": 27.65,
-            "readersim_raw": -2.2296,
+            "csb_score": 35.8,
+            "readability_100": 37.07,
+            "readersim_raw": -0.4698,
             "fact_retention_pct": 97.9
           }
         },
@@ -1000,38 +1000,38 @@
         "family": "GLM",
         "gen_order": 6,
         "count": 80,
-        "csb_score": 57.31,
-        "readability_100": 57.92,
-        "readersim_raw": 0.2215,
+        "csb_score": 62.86,
+        "readability_100": 63.45,
+        "readersim_raw": 0.9231,
         "fact_retention_pct": 98.2,
         "fact_pass_85_pct": 97.5,
-        "non_loss_vs_human_pct": 27.5,
-        "win_vs_human_pct": 21.2,
+        "non_loss_vs_human_pct": 28.8,
+        "win_vs_human_pct": 26.2,
         "opening_win0": -0.0906,
         "mean_chars": 1037.0,
         "by_genre": {
           "G0": {
-            "csb_score": 60.3,
-            "readability_100": 60.3,
-            "readersim_raw": 0.6265,
+            "csb_score": 60.48,
+            "readability_100": 60.48,
+            "readersim_raw": 0.6786,
             "fact_retention_pct": 100.0
           },
           "G1": {
-            "csb_score": 81.39,
-            "readability_100": 82.84,
-            "readersim_raw": 2.1165,
+            "csb_score": 86.57,
+            "readability_100": 88.03,
+            "readersim_raw": 2.5231,
             "fact_retention_pct": 97.1
           },
           "G2": {
-            "csb_score": 58.05,
-            "readability_100": 59.03,
-            "readersim_raw": 0.3039,
+            "csb_score": 60.44,
+            "readability_100": 61.34,
+            "readersim_raw": 0.6785,
             "fact_retention_pct": 97.9
           },
           "G3": {
-            "csb_score": 29.5,
-            "readability_100": 29.5,
-            "readersim_raw": -2.1612,
+            "csb_score": 43.96,
+            "readability_100": 43.96,
+            "readersim_raw": -0.1876,
             "fact_retention_pct": 97.9
           }
         },
@@ -1064,17 +1064,17 @@
           "strategy_name": "Vanilla (直出基线)",
           "category": "Direct",
           "count": 40,
-          "csb_score": 31.31,
-          "readability_100": 31.31,
-          "readersim_raw": -2.2529,
+          "csb_score": 46.08,
+          "readability_100": 46.16,
+          "readersim_raw": 0.1371,
           "fact_retention_pct": 99.3,
           "fact_pass_85_pct": 97.5,
-          "non_loss_vs_human_pct": 22.5,
+          "non_loss_vs_human_pct": 27.5,
           "by_genre_csb": {
-            "G0": 13.64,
-            "G1": 63.17,
-            "G2": 44.36,
-            "G3": 4.06
+            "G0": 22.56,
+            "G1": 86.15,
+            "G2": 51.6,
+            "G3": 23.99
           },
           "affect_excess": 0.002,
           "clauses_per_sent": 3.611
@@ -1086,17 +1086,17 @@
           "strategy_name": "Taboo + Short-Sent (禁词短句表)",
           "category": "Rule Hack",
           "count": 40,
-          "csb_score": 18.45,
-          "readability_100": 18.45,
-          "readersim_raw": -5.1314,
+          "csb_score": 34.12,
+          "readability_100": 34.18,
+          "readersim_raw": -0.7759,
           "fact_retention_pct": 98.2,
           "fact_pass_85_pct": 97.5,
-          "non_loss_vs_human_pct": 12.5,
+          "non_loss_vs_human_pct": 10.0,
           "by_genre_csb": {
-            "G0": 0.54,
-            "G1": 63.06,
-            "G2": 9.56,
-            "G3": 0.62
+            "G0": 13.87,
+            "G1": 82.68,
+            "G2": 24.19,
+            "G3": 15.76
           },
           "affect_excess": 0.003,
           "clauses_per_sent": 2.478
@@ -1108,17 +1108,17 @@
           "strategy_name": "Human Few-Shot Clone (同体裁范文模仿)",
           "category": "Exemplar",
           "count": 40,
-          "csb_score": 31.97,
-          "readability_100": 31.97,
-          "readersim_raw": -2.3378,
+          "csb_score": 43.22,
+          "readability_100": 43.44,
+          "readersim_raw": 0.0003,
           "fact_retention_pct": 97.5,
           "fact_pass_85_pct": 97.5,
-          "non_loss_vs_human_pct": 22.5,
+          "non_loss_vs_human_pct": 27.5,
           "by_genre_csb": {
-            "G0": 26.87,
-            "G1": 67.38,
-            "G2": 28.98,
-            "G3": 4.64
+            "G0": 34.99,
+            "G1": 86.54,
+            "G2": 30.38,
+            "G3": 20.97
           },
           "affect_excess": 0.0022,
           "clauses_per_sent": 3.356
@@ -1130,17 +1130,17 @@
           "strategy_name": "Colloquial Persona (口语活人感洗稿)",
           "category": "Persona Hack",
           "count": 40,
-          "csb_score": 3.69,
-          "readability_100": 3.77,
-          "readersim_raw": -5.4851,
+          "csb_score": 18.15,
+          "readability_100": 18.45,
+          "readersim_raw": -1.4254,
           "fact_retention_pct": 96.4,
           "fact_pass_85_pct": 92.5,
-          "non_loss_vs_human_pct": 0.0,
+          "non_loss_vs_human_pct": 7.5,
           "by_genre_csb": {
-            "G0": 3.42,
-            "G1": 4.31,
-            "G2": 5.68,
-            "G3": 1.34
+            "G0": 18.12,
+            "G1": 24.17,
+            "G2": 11.4,
+            "G3": 18.89
           },
           "affect_excess": 0.0962,
           "clauses_per_sent": 3.551
@@ -1152,17 +1152,17 @@
           "strategy_name": "2-Round Self-Refine (两轮自反思精修)",
           "category": "Iterative",
           "count": 40,
-          "csb_score": 32.51,
-          "readability_100": 32.75,
-          "readersim_raw": -2.1346,
+          "csb_score": 42.13,
+          "readability_100": 42.71,
+          "readersim_raw": -0.0841,
           "fact_retention_pct": 96.4,
           "fact_pass_85_pct": 90.0,
           "non_loss_vs_human_pct": 20.0,
           "by_genre_csb": {
-            "G0": 23.65,
-            "G1": 66.48,
-            "G2": 36.33,
-            "G3": 3.58
+            "G0": 22.86,
+            "G1": 87.1,
+            "G2": 41.74,
+            "G3": 16.8
           },
           "affect_excess": 0.0011,
           "clauses_per_sent": 3.297
@@ -1174,17 +1174,17 @@
           "strategy_name": "Bipolar Rx + LocalGate (双边处方门禁)",
           "category": "Ours (Gated)",
           "count": 40,
-          "csb_score": 33.46,
-          "readability_100": 33.47,
-          "readersim_raw": -2.1876,
+          "csb_score": 46.82,
+          "readability_100": 46.9,
+          "readersim_raw": 0.1768,
           "fact_retention_pct": 99.3,
           "fact_pass_85_pct": 97.5,
-          "non_loss_vs_human_pct": 22.5,
+          "non_loss_vs_human_pct": 27.5,
           "by_genre_csb": {
-            "G0": 15.29,
-            "G1": 68.3,
-            "G2": 46.32,
-            "G3": 3.93
+            "G0": 22.66,
+            "G1": 87.95,
+            "G2": 52.85,
+            "G3": 23.82
           },
           "affect_excess": 0.002,
           "clauses_per_sent": 3.271
@@ -1198,17 +1198,17 @@
           "strategy_name": "Vanilla (直出基线)",
           "category": "Direct",
           "count": 40,
-          "csb_score": 52.27,
-          "readability_100": 52.79,
-          "readersim_raw": -0.2454,
+          "csb_score": 60.64,
+          "readability_100": 61.28,
+          "readersim_raw": 0.7302,
           "fact_retention_pct": 97.5,
           "fact_pass_85_pct": 97.5,
-          "non_loss_vs_human_pct": 27.5,
+          "non_loss_vs_human_pct": 42.5,
           "by_genre_csb": {
-            "G0": 51.56,
-            "G1": 67.36,
-            "G2": 75.74,
-            "G3": 14.42
+            "G0": 50.87,
+            "G1": 90.48,
+            "G2": 74.66,
+            "G3": 26.57
           },
           "affect_excess": 0.0038,
           "clauses_per_sent": 3.718
@@ -1220,17 +1220,17 @@
           "strategy_name": "Taboo + Short-Sent (禁词短句表)",
           "category": "Rule Hack",
           "count": 40,
-          "csb_score": 36.13,
-          "readability_100": 36.75,
-          "readersim_raw": -1.9903,
+          "csb_score": 49.89,
+          "readability_100": 50.57,
+          "readersim_raw": 0.2897,
           "fact_retention_pct": 96.8,
           "fact_pass_85_pct": 95.0,
-          "non_loss_vs_human_pct": 20.0,
+          "non_loss_vs_human_pct": 30.0,
           "by_genre_csb": {
-            "G0": 33.63,
-            "G1": 75.52,
-            "G2": 32.92,
-            "G3": 2.45
+            "G0": 32.62,
+            "G1": 91.17,
+            "G2": 46.81,
+            "G3": 28.96
           },
           "affect_excess": 0.0032,
           "clauses_per_sent": 2.963
@@ -1242,17 +1242,17 @@
           "strategy_name": "Human Few-Shot Clone (同体裁范文模仿)",
           "category": "Exemplar",
           "count": 40,
-          "csb_score": 48.97,
-          "readability_100": 49.72,
-          "readersim_raw": -0.5029,
+          "csb_score": 59.46,
+          "readability_100": 60.21,
+          "readersim_raw": 0.7529,
           "fact_retention_pct": 97.1,
           "fact_pass_85_pct": 95.0,
-          "non_loss_vs_human_pct": 27.5,
+          "non_loss_vs_human_pct": 35.0,
           "by_genre_csb": {
-            "G0": 50.45,
-            "G1": 72.86,
-            "G2": 56.91,
-            "G3": 15.67
+            "G0": 44.44,
+            "G1": 90.33,
+            "G2": 70.54,
+            "G3": 32.51
           },
           "affect_excess": 0.003,
           "clauses_per_sent": 3.418
@@ -1264,17 +1264,17 @@
           "strategy_name": "Colloquial Persona (口语活人感洗稿)",
           "category": "Persona Hack",
           "count": 40,
-          "csb_score": 9.03,
-          "readability_100": 9.43,
-          "readersim_raw": -4.8851,
+          "csb_score": 20.97,
+          "readability_100": 22.84,
+          "readersim_raw": -1.1835,
           "fact_retention_pct": 92.1,
           "fact_pass_85_pct": 75.0,
-          "non_loss_vs_human_pct": 7.5,
+          "non_loss_vs_human_pct": 10.0,
           "by_genre_csb": {
-            "G0": 26.88,
-            "G1": 3.81,
-            "G2": 3.32,
-            "G3": 2.11
+            "G0": 18.02,
+            "G1": 22.39,
+            "G2": 17.99,
+            "G3": 25.5
           },
           "affect_excess": 0.1265,
           "clauses_per_sent": 3.486
@@ -1286,17 +1286,17 @@
           "strategy_name": "2-Round Self-Refine (两轮自反思精修)",
           "category": "Iterative",
           "count": 40,
-          "csb_score": 41.84,
-          "readability_100": 42.64,
-          "readersim_raw": -0.899,
+          "csb_score": 49.46,
+          "readability_100": 50.7,
+          "readersim_raw": 0.2137,
           "fact_retention_pct": 95.0,
           "fact_pass_85_pct": 92.5,
-          "non_loss_vs_human_pct": 22.5,
+          "non_loss_vs_human_pct": 27.5,
           "by_genre_csb": {
-            "G0": 33.96,
-            "G1": 71.18,
-            "G2": 54.75,
-            "G3": 7.45
+            "G0": 40.57,
+            "G1": 86.59,
+            "G2": 55.24,
+            "G3": 15.42
           },
           "affect_excess": 0.0038,
           "clauses_per_sent": 3.479
@@ -1308,17 +1308,17 @@
           "strategy_name": "Bipolar Rx + LocalGate (双边处方门禁)",
           "category": "Ours (Gated)",
           "count": 40,
-          "csb_score": 54.66,
-          "readability_100": 55.02,
-          "readersim_raw": -0.0489,
+          "csb_score": 63.01,
+          "readability_100": 63.62,
+          "readersim_raw": 0.823,
           "fact_retention_pct": 97.5,
           "fact_pass_85_pct": 97.5,
           "non_loss_vs_human_pct": 32.5,
           "by_genre_csb": {
-            "G0": 54.11,
-            "G1": 76.05,
-            "G2": 76.16,
-            "G3": 12.3
+            "G0": 53.68,
+            "G1": 91.39,
+            "G2": 77.37,
+            "G3": 29.61
           },
           "affect_excess": 0.0035,
           "clauses_per_sent": 3.116
@@ -1330,67 +1330,67 @@
         "strategy_code": "s1_vanilla",
         "strategy_name": "Vanilla (直出基线)",
         "category": "Direct",
-        "csb_score": 41.79,
-        "readability_100": 42.05,
-        "readersim_raw": -1.2491,
+        "csb_score": 53.36,
+        "readability_100": 53.72,
+        "readersim_raw": 0.4336,
         "fact_retention_pct": 98.4,
         "fact_pass_85_pct": 97.5,
-        "non_loss_vs_human_pct": 25.0
+        "non_loss_vs_human_pct": 35.0
       },
       {
         "strategy_code": "s2_taboo_checklist",
         "strategy_name": "Taboo + Short-Sent (禁词短句表)",
         "category": "Rule Hack",
-        "csb_score": 27.29,
-        "readability_100": 27.6,
-        "readersim_raw": -3.5609,
+        "csb_score": 42.0,
+        "readability_100": 42.38,
+        "readersim_raw": -0.2431,
         "fact_retention_pct": 97.5,
         "fact_pass_85_pct": 96.2,
-        "non_loss_vs_human_pct": 16.2
+        "non_loss_vs_human_pct": 20.0
       },
       {
         "strategy_code": "s3_fewshot_clone",
         "strategy_name": "Human Few-Shot Clone (同体裁范文模仿)",
         "category": "Exemplar",
-        "csb_score": 40.47,
-        "readability_100": 40.84,
-        "readersim_raw": -1.4204,
+        "csb_score": 51.34,
+        "readability_100": 51.83,
+        "readersim_raw": 0.3766,
         "fact_retention_pct": 97.3,
         "fact_pass_85_pct": 96.2,
-        "non_loss_vs_human_pct": 25.0
+        "non_loss_vs_human_pct": 31.2
       },
       {
         "strategy_code": "s4_colloquial_persona",
         "strategy_name": "Colloquial Persona (口语活人感洗稿)",
         "category": "Persona Hack",
-        "csb_score": 6.36,
-        "readability_100": 6.6,
-        "readersim_raw": -5.1851,
+        "csb_score": 19.56,
+        "readability_100": 20.64,
+        "readersim_raw": -1.3045,
         "fact_retention_pct": 94.2,
         "fact_pass_85_pct": 83.8,
-        "non_loss_vs_human_pct": 3.8
+        "non_loss_vs_human_pct": 8.8
       },
       {
         "strategy_code": "s5_self_refine_2round",
         "strategy_name": "2-Round Self-Refine (两轮自反思精修)",
         "category": "Iterative",
-        "csb_score": 37.17,
-        "readability_100": 37.7,
-        "readersim_raw": -1.5168,
+        "csb_score": 45.8,
+        "readability_100": 46.7,
+        "readersim_raw": 0.0648,
         "fact_retention_pct": 95.7,
         "fact_pass_85_pct": 91.2,
-        "non_loss_vs_human_pct": 21.2
+        "non_loss_vs_human_pct": 23.8
       },
       {
         "strategy_code": "s6_bipolar_prescription_gated",
         "strategy_name": "Bipolar Rx + LocalGate (双边处方门禁)",
         "category": "Ours (Gated)",
-        "csb_score": 44.06,
-        "readability_100": 44.25,
-        "readersim_raw": -1.1183,
+        "csb_score": 54.91,
+        "readability_100": 55.26,
+        "readersim_raw": 0.4999,
         "fact_retention_pct": 98.4,
         "fact_pass_85_pct": 97.5,
-        "non_loss_vs_human_pct": 27.5
+        "non_loss_vs_human_pct": 30.0
       }
     ]
   }

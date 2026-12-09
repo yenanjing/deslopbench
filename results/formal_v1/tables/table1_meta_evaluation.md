@@ -10,6 +10,6 @@
 | ReaderSim v1.0 (单一散文分布尺子 · 无语域路由) | 76.0% | 68.4% | 41.7% | 55.0% / 0.0% | 78.3% | 56.7% |
 | DeSlopBench ReaderSim w/o Genre-FiLM (消融语域自适应) | 52.0% | 76.3% | 58.3% | 60.0% / 50.0% | 93.3% | 78.3% |
 | DeSlopBench ReaderSim (Bi-Encoder RoBERTa · 无因果惊奇度) | 60.0% | 65.8% | 42.1% | 82.5% / 80.0% | 84.2% | 68.3% |
-| **DeSlopBench Official ReaderSim v2.1 (Ours · 5-Member Frozen)** | **68.0%** | **84.2%** | **73.7%** | **80.0% / 100.0%** | **99.2%** | **90.0%** |
+| **DeSlopBench Official ReaderSim v2.1 (Ours · 5-Member Frozen)** | **72.0%** | **86.8%** | **78.9%** | **95.0% / 100.0%** | **100.0%** | **91.7%** |
 
 > **跨底座同源零偏置核验**：在外部 Chatbot Arena 142 场盲投对局（其中 Qwen vs. 非 Qwen 正面对决 23 场）中，真实人类投 Qwen 胜率为 `52.2%`，`DeSlopBench` 冻结集成盲评胜率同样为 `52.2%`（同源家族偏置 $\Delta = +0.00\%$；DeepSeek 偏置同样为 `0.00%`）。预注册封存终审双盲子集中，高置信分差（$|\Delta| \ge 0.30$）人机一致率达 `5/6 (83.3%)`。

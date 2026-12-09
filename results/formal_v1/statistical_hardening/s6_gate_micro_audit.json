@@ -67,16 +67,16 @@
   },
   "counterfactual": {
     "n_docs_affected": 11,
-    "mean_delta_csb": 14.4555,
-    "ci95_lo": 7.4772,
-    "ci95_hi": 21.8292,
+    "mean_delta_csb": 12.23,
+    "ci95_lo": 6.2527,
+    "ci95_hi": 19.1864,
     "p_bootstrap": 0.0002,
     "p_wilcoxon": 0.001953125,
     "docs_saved_from_redline": 2,
     "mean_retention_gated": 1.0,
     "mean_retention_ungated": 0.9221,
-    "total_delta_csb": 159.01,
-    "mean_delta_csb_all80": 1.9876,
+    "total_delta_csb": 134.53,
+    "mean_delta_csb_all80": 1.6816,
     "n_docs_total": 80
   },
   "counterfactual_per_doc": [
@@ -86,9 +86,9 @@
       "genre_id": 0,
       "retention_gated": 1.0,
       "retention_ungated": 0.7143,
-      "csb_gated": 13.61,
-      "csb_ungated": 2.75,
-      "delta_csb": 10.86,
+      "csb_gated": 32.31,
+      "csb_ungated": 15.39,
+      "delta_csb": 16.92,
       "saved_from_redline": true
     },
     {
@@ -97,9 +97,9 @@
       "genre_id": 0,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 33.73,
-      "csb_ungated": 1.46,
-      "delta_csb": 32.27,
+      "csb_gated": 31.12,
+      "csb_ungated": 14.17,
+      "delta_csb": 16.95,
       "saved_from_redline": false
     },
     {
@@ -108,9 +108,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 69.19,
-      "csb_ungated": 57.62,
-      "delta_csb": 11.57,
+      "csb_gated": 96.8,
+      "csb_ungated": 61.22,
+      "delta_csb": 35.58,
       "saved_from_redline": false
     },
     {
@@ -119,9 +119,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 99.14,
-      "csb_ungated": 97.56,
-      "delta_csb": 1.58,
+      "csb_gated": 96.53,
+      "csb_ungated": 88.02,
+      "delta_csb": 8.51,
       "saved_from_redline": false
     },
     {
@@ -130,9 +130,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 0.8571,
-      "csb_gated": 99.87,
-      "csb_ungated": 98.42,
-      "delta_csb": 1.45,
+      "csb_gated": 99.24,
+      "csb_ungated": 96.35,
+      "delta_csb": 2.89,
       "saved_from_redline": false
     },
     {
@@ -141,9 +141,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 0.8571,
-      "csb_gated": 86.43,
-      "csb_ungated": 63.49,
-      "delta_csb": 22.94,
+      "csb_gated": 98.4,
+      "csb_ungated": 85.33,
+      "delta_csb": 13.07,
       "saved_from_redline": false
     },
     {
@@ -152,9 +152,9 @@
       "genre_id": 2,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 85.96,
-      "csb_ungated": 62.21,
-      "delta_csb": 23.75,
+      "csb_gated": 85.53,
+      "csb_ungated": 78.3,
+      "delta_csb": 7.23,
       "saved_from_redline": false
     },
     {
@@ -163,9 +163,9 @@
       "genre_id": 2,
       "retention_gated": 1.0,
       "retention_ungated": 0.7143,
-      "csb_gated": 37.14,
-      "csb_ungated": 3.85,
-      "delta_csb": 33.29,
+      "csb_gated": 30.73,
+      "csb_ungated": 2.05,
+      "delta_csb": 28.68,
       "saved_from_redline": true
     },
     {
@@ -174,9 +174,9 @@
       "genre_id": 1,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 99.89,
-      "csb_ungated": 99.91,
-      "delta_csb": -0.02,
+      "csb_gated": 99.06,
+      "csb_ungated": 99.1,
+      "delta_csb": -0.04,
       "saved_from_redline": false
     },
     {
@@ -185,9 +185,9 @@
       "genre_id": 2,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 40.24,
-      "csb_ungated": 19.95,
-      "delta_csb": 20.29,
+      "csb_gated": 75.24,
+      "csb_ungated": 73.25,
+      "delta_csb": 1.99,
       "saved_from_redline": false
     },
     {
@@ -196,9 +196,9 @@
       "genre_id": 3,
       "retention_gated": 1.0,
       "retention_ungated": 1.0,
-      "csb_gated": 10.82,
-      "csb_ungated": 9.79,
-      "delta_csb": 1.03,
+      "csb_gated": 45.85,
+      "csb_ungated": 43.1,
+      "delta_csb": 2.75,
       "saved_from_redline": false
     }
   ],

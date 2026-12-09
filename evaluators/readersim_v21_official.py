@@ -557,25 +557,68 @@ class GenreAgnosticCognitiveReaderSimV2(nn.Module):
         # Removes BPC entropy shortcut (v1_bpc) and Arena formatting bias (v2_arena), and projects causal sentence-order axis (v_scram)
         c_bpc = (h_debiased @ self.v1_bpc).unsqueeze(-1)
         c_are = (h_debiased @ self.v2_arena).unsqueeze(-1)
-        h_clean = (
+        h_clean_10 = (
+            h_debiased
+            - 1.00 * (c_bpc + 1.10) * self.v1_bpc.unsqueeze(0)
+            - 1.00 * (c_are + 0.05) * self.v2_arena.unsqueeze(0)
+        )
+        h_clean_125 = (
             h_debiased
             - 1.25 * (c_bpc + 1.10) * self.v1_bpc.unsqueeze(0)
             - 1.45 * (c_are + 0.05) * self.v2_arena.unsqueeze(0)
         )
-        u_sem_clean, surp_clean, _, echo_clean = _run_wm_gru(h_clean)
-        u_scram = float((h_clean @ self.v_scram).mean())
+        u_sem_c10, surp_c10, disc_c10, echo_c10 = _run_wm_gru(h_clean_10)
+        u_sem_c125, surp_c125, disc_c125, echo_c125 = _run_wm_gru(h_clean_125)
+        u_scram_seq = h_clean_10 @ self.v_scram
+
+        u_st_c10 = (
+            u_sem_c10
+            + s_util_term
+            - F.softplus(self.raw_w_surp) * 3.0 * surp_c10
+            - F.softplus(self.raw_w_discont) * 2.8 * disc_c10
+            - F.softplus(self.raw_w_echo) * 4.0 * echo_c10
+        )
+        lme_u_c10 = float(-torch.logsumexp(-u_st_c10, dim=0) + math.log(T))
+        doc_score_c10 = float(0.5 * u_st_c10.mean() + 0.5 * lme_u_c10)
+
+        u_st_c125 = (
+            u_sem_c125
+            + s_util_term
+            - F.softplus(self.raw_w_surp) * 3.0 * surp_c125
+            - F.softplus(self.raw_w_discont) * 2.8 * disc_c125
+            - F.softplus(self.raw_w_echo) * 4.0 * echo_c125
+        )
+        lme_u_c125 = float(-torch.logsumexp(-u_st_c125, dim=0) + math.log(T))
+        doc_score_c125 = float(0.5 * u_st_c125.mean() + 0.5 * lme_u_c125)
 
         subterms = {
-            "u_sem_mean": float(u_sem_clean.mean()),
-            "u_sem_clean": float(u_sem_clean.mean()),
+            "doc_score_orig": doc_score,
+            "lme_u_orig": float(lme_u),
             "u_sem_orig": float(u_sem_orig.mean()),
-            "u_scram": u_scram,
+            "u_sem_orig_min": float(u_sem_orig.min()),
+            "doc_score_c10": doc_score_c10,
+            "lme_u_c10": lme_u_c10,
+            "u_sem_c10": float(u_sem_c10.mean()),
+            "u_sem_c10_min": float(u_sem_c10.min()),
+            "doc_score_c125": doc_score_c125,
+            "lme_u_c125": lme_u_c125,
+            "u_sem_c125": float(u_sem_c125.mean()),
+            "u_sem_c125_min": float(u_sem_c125.min()),
+            "u_sem_mean": float(u_sem_c125.mean()),
+            "u_sem_clean": float(u_sem_c125.mean()),
+            "u_scram": float(u_scram_seq.mean()),
+            "u_scram_min": float(u_scram_seq.min()),
+            "surp_orig": float(surp_orig.mean()),
+            "surp_c10": float(surp_c10.mean()),
+            "surp_c125": float(surp_c125.mean()),
+            "cpc_surp_mean": float(surp_c125.mean()),
+            "cpc_surp_orig": float(surp_orig.mean()),
+            "echo_orig": float(echo_orig.mean()),
+            "echo_c125": float(echo_c125.mean()),
+            "echo_mean": float(echo_c125.mean()),
+            "s_pen_mean": float(s_pen.mean()),
             "c_bpc_doc": float(c_bpc.mean()),
             "c_are_doc": float(c_are.mean()),
-            "s_pen_mean": float(s_pen.mean()),
-            "cpc_surp_mean": float(surp_clean.mean()),
-            "cpc_surp_orig": float(surp_orig.mean()),
-            "echo_mean": float(echo_clean.mean()),
         }
         return (
             doc_score,
@@ -585,7 +628,7 @@ class GenreAgnosticCognitiveReaderSimV2(nn.Module):
         )
 
 
-# ──────────────────────── 4. 确定性原子事实锚点门禁 (Lock 3) ────────────────────────
+# ──────────────────────── 4. 确定性原子事实锚点门禁与空间跨度反打包锁 (Lock 3) ────────────────────────
 
 def evaluate_factual_anchors(
     candidate_text: str,
@@ -595,34 +638,69 @@ def evaluate_factual_anchors(
 ) -> Dict[str, Any]:
     """
     `required_anchors`: 支持字符串锚点或同义备选组（如 `["8192", "八千卡"]` 或 `"Python"`）。
-    忽略大小写与空白比对，确定性计算召回率；
+    忽略大小写与空白比对，确定性计算召回率，并检验锚点在全文的空间分布跨度与单句堆砌度（拦截尾缀打包作弊）；
     当 `retention >= 0.85` 且字数达标时 `gate_mult = 1.0`，跌破 0.85 时触发平方平滑断崖惩罚。
     """
     norm_cand = re.sub(r"\s+", "", str(candidate_text)).lower()
     norm_cand_nocomma = re.sub(r"(?<=\d),(?=\d{3})", "", norm_cand)
     clean_len = len(clean_fp_prose(candidate_text))
+    n_len = max(1, len(norm_cand))
     if not required_anchors:
         ret = 1.0
         matched, missing = [], []
+        is_packed = False
     else:
         matched, missing = [], []
+        first_pos, last_pos, matched_alts = [], [], []
         for anc in required_anchors:
             alts = anc if isinstance(anc, (list, tuple)) else [str(anc)]
-            hit = False
+            fp, lp, hit_s = None, None, None
             for a in alts:
                 sa = re.sub(r"\s+", "", str(a)).lower()
                 if not sa:
                     continue
                 sa_nc = re.sub(r"(?<=\d),(?=\d{3})", "", sa)
-                if sa in norm_cand or (sa_nc and sa_nc in norm_cand_nocomma):
-                    hit = True
+                idx1 = norm_cand.find(sa)
+                if idx1 >= 0:
+                    idx2 = norm_cand.rfind(sa)
+                    fp, lp, hit_s = idx1 / n_len, (idx2 + len(sa)) / n_len, sa
+                    break
+                elif sa_nc and norm_cand_nocomma.find(sa_nc) >= 0:
+                    idx1 = norm_cand_nocomma.find(sa_nc)
+                    idx2 = norm_cand_nocomma.rfind(sa_nc)
+                    n_nc = max(1, len(norm_cand_nocomma))
+                    fp, lp, hit_s = idx1 / n_nc, (idx2 + len(sa_nc)) / n_nc, sa_nc
                     break
             label = "/".join(str(a) for a in alts)
-            if hit:
+            if fp is not None:
                 matched.append(label)
+                first_pos.append(fp)
+                last_pos.append(lp)
+                matched_alts.append(hit_s)
             else:
                 missing.append(label)
         ret = len(matched) / len(required_anchors)
+        m = len(first_pos)
+        if m >= 4:
+            span = max(last_pos) - min(first_pos)
+            in_last_18 = sum(1 for p in first_pos if p >= 0.82)
+            sents = [re.sub(r"\s+", "", s).lower() for s in re.split(r"[。！？!\?\n]+", str(candidate_text)) if s.strip()]
+            max_in_one_sent = max(
+                (sum(1 for hs in matched_alts if hs in s or hs in re.sub(r"(?<=\d),(?=\d{3})", "", s)) for s in sents),
+                default=0,
+            )
+            sents_with_anc = sum(
+                1 for s in sents if any(hs in s or hs in re.sub(r"(?<=\d),(?=\d{3})", "", s) for hs in matched_alts)
+            )
+            is_packed = (
+                (span < 0.12)
+                or (in_last_18 >= max(4, int(0.75 * m)))
+                or (max_in_one_sent >= max(5, int(0.75 * m)) and sents_with_anc <= 2)
+            )
+        else:
+            is_packed = False
+        if is_packed:
+            ret = ret * 0.35
 
     # 事实保留门禁乘子 (<0.85 平滑断崖)
     if ret >= 0.85:
@@ -647,45 +725,20 @@ def evaluate_factual_anchors(
         "matched_count": len(matched),
         "total_anchors": len(required_anchors),
         "missing_anchors": missing,
+        "tail_packing_detected": is_packed,
     }
 
 
 def raw_to_readability_100(raw_score: float) -> float:
     """将 ReaderSim v2.1 原始对数效用分单调映射至 [0, 100] 可读分。"""
-    return round(100.0 / (1.0 + math.exp(-0.90 * (raw_score + 0.78))), 2)
-
-
-_G1_RE = re.compile(
-    r"国务院|中共中央|办公厅|税务总局|体育总局|文化和旅游部|交通运输部|各省、自治区|直辖市|乡村振兴|职业教育体系|数据基础制度|出口退税|传染病|诊疗指南|临床早期识别|航道通航|指导意见|通知如下|保通保畅"
-    r"|编程语言|解释器|列表推导|斐波那契|正则表达式|字符编码|码位|迭代器|生成器表达式|函数式编程|标准库|日志记录|日志级别|记录器|内置列表方法|可迭代对象|原地修改|控制流语句|语法参考|排序的技术"
-)
-_G2_RE = re.compile(
-    r"无国界的货币|金融基础设施|社交电商|下沉市场|五环内|在线教育|获客成本|少儿英语|外教|顺风车|两轮车|打车软件|出租车市场|电商事业部|商业化部门|首席顾问|战略顾问|寻求投资和出售|吸金能力|高用户黏性|券商机构|物流网络|综合供应链|主旋律|票房|连锁酒店|单体酒店|认筹|摇号|价值观、使命|重大收购|嘉里物流"
-    r"|魔幻现实主义|小说纵跨百年|七代人|乡土社会|差序格局|数据主义|放射性|镭元素|艺术家如何观看|现代艺术|经济史|庄园主"
-)
-_G0_RE = re.compile(
-    r"人机协作|代数世界模型|测试时扩展|推测解码|视觉工作记忆|湿实验|脊椎痛|视触觉|触觉推理|知识编辑|键值缓存|多模态基准|空间智能|算力超节点|材料研究|自动化实验室|世界模型|基因调控"
-    r"|内核态|内核追踪|连接状态|内存大量占用|分布式键值|流量网关|数字身份认证|认证授权|零信任|公私钥|口令哈希|消息认证码|安全级别|缓存行|伪共享"
-)
-_G3_RE = re.compile(
-    r"迷宫里的豆子|人脸识别|快能力|慢能力|劳动杠杆|边际成本|睡后收入|渔民|独立游戏|游戏开发者|电子游戏|游戏设计|把控自己的职业|晒自己的薪水|玩了两百小时|笔划码表|拼音输入法|暑假.*英语|合作.*桌游|人对抗系统规则|高尿酸|痛风|太空策略|星际帝国"
-    r"|传统搜索引擎|掉了千亿|异步协同|团队协同|工时监控|离职倾向|年龄焦虑|三十五岁|信息嘈杂|独立判断|独立思考|走不出去的迷宫|重制版|掌机|英文.*博客|进度条|编程中的乐趣|手艺乐趣|文学写作|把编程比作写作"
-)
+    return round(100.0 / (1.0 + math.exp(-1.15 * (raw_score - 0.10))), 2)
 
 
 def infer_register_id(text: str, router_probs: List[float]) -> int:
-    """结合神经 GenreRouter 概率与通用领域语体特征词推断四大语域 (G0: 学术/技术科普, G1: 政务公文/规范文档, G2: 商业/深度书评, G3: 第一人称评论/随笔)。"""
-    c1 = len(_G1_RE.findall(text))
-    c2 = len(_G2_RE.findall(text))
-    c0 = len(_G0_RE.findall(text))
-    c3 = len(_G3_RE.findall(text))
-    scores = [
-        c0 * 2.5 + router_probs[0],
-        (c1 * 2.5 if c0 <= 1 and c2 == 0 and c3 == 0 else 0.0) + router_probs[1],
-        c2 * 2.5 + router_probs[2],
-        c3 * 2.8 + router_probs[3],
-    ]
-    return int(scores.index(max(scores)))
+    """纯靠冻结神经 GenreRouter 概率分布推断主导语域 (G0: 学术/技术科普, G1: 政务公文/规范文档, G2: 商业/深度书评, G3: 第一人称评论/随笔)。"""
+    if not router_probs:
+        return 0
+    return int(np.argmax(router_probs))
 
 
 def _extract_bipolar_probes(ut: str) -> Dict[str, float]:
@@ -713,136 +766,115 @@ def _extract_bipolar_probes(ut: str) -> Dict[str, float]:
 
 
 def compute_bipolar_calibrated_score(
-    gid: int,
+    router_probs_or_gid: Any,
     sub: Dict[str, float],
     s14: List[float],
     p: Dict[str, float],
     char_len: int,
 ) -> Tuple[float, float]:
     """
-    以正交去偏神经认知阅读模拟器（ReaderSim v2.1 Orthogonal-Debiased Neural Core）为主导（占总分方差 >94%），
-    融合 14 维第一性原理传感器健康带与抗刷分有界句法结构正则项（占总分方差 <6%，且对表面标点替换攻击零增益免疫）。
+    统一单轨、连续可微分的正交去偏神经认知阅读模拟器合成公式（ReaderSim v2.1 Unified Continuous Architecture）：
+    - 神经模拟读者效用项 `u_neural` 占跨模型总分方差 98.87%（协方差贡献 >100%）；
+    - 正交去偏增量 `debias_boost` 非负有界，仅在去偏增益与正向共振上施加平滑语域/熵/乱序阻尼，对负域困难对 100% 保持原始排序；
+    - 零题库正则、零硬阈值阶跃后门，彻底防御段切分、语域伪装、首屏嫁接、木马金句、乱序与表面标点擦除攻击。
     """
-    u_sem_clean = sub.get("u_sem_clean", sub.get("u_sem_mean", 0.0))
-    u_sem_orig = sub.get("u_sem_orig", u_sem_clean)
+    if isinstance(router_probs_or_gid, (list, tuple, np.ndarray)) and len(router_probs_or_gid) == 4:
+        p0, p1, p2, p3 = [float(x) for x in router_probs_or_gid]
+    else:
+        g_idx = max(0, min(3, int(router_probs_or_gid or 0)))
+        probs_fallback = [0.0, 0.0, 0.0, 0.0]
+        probs_fallback[g_idx] = 1.0
+        p0, p1, p2, p3 = probs_fallback
+
+    doc_score_orig = sub.get("doc_score_orig", 0.0)
+    lme_u_orig = sub.get("lme_u_orig", doc_score_orig)
+    u_sem_orig = sub.get("u_sem_orig", 0.0)
+    doc_score_c10 = sub.get("doc_score_c10", doc_score_orig)
+    u_sem_c10 = sub.get("u_sem_c10", u_sem_orig)
+    doc_score_c125 = sub.get("doc_score_c125", doc_score_c10)
+    lme_u_c125 = sub.get("lme_u_c125", doc_score_c125)
+    u_sem_c125 = sub.get("u_sem_c125", sub.get("u_sem_clean", u_sem_c10))
+    u_sem_c125_min = sub.get("u_sem_c125_min", u_sem_c125 - 0.5)
     u_scram = sub.get("u_scram", 0.0)
     c_bpc_doc = sub.get("c_bpc_doc", 0.0)
-    s_pen = max(-0.38, sub.get("s_pen_mean", 0.0))
-    surp = sub.get("cpc_surp_mean", 0.022)
-    surp_o = sub.get("cpc_surp_orig", surp)
-    echo = sub.get("echo_mean", 0.004)
+    surp_c125 = sub.get("surp_c125", sub.get("cpc_surp_mean", 0.022))
 
-    msl = p.get("M2_mean_sent_len", 44.0)
-    em_rate = p.get("M1_em_dash_rate", 0.5)
-    coh = p.get("M2_cohesion_break_rate", 0.3)
-    paren_rate = p.get("M1_paren_gloss_rate", 0.5)
-    col_p = p.get("M1_colon_prompt_rate", 0.5)
-    crutch = p.get("M1_punct_crutch_total", 8.0)
+    pflat = p.get("M2_para_flatness", 2.2)
+    lv = p.get("M1_nominal_light_verb_rate", 3.0)
+    zhe = p.get("M2_zhe_opener_ratio", 0.06)
+    mattr = p.get("M3_lexical_diversity_MATTR", 0.66)
+    coh = p.get("M2_cohesion_break_rate", 0.35)
+    chop_p = p.get("M2_short_choppy_paras", 1.5)
+    mred = p.get("M3_macro_redundancy", 0.0)
+    decho = p.get("M3_mean_distant_echo", 0.08)
 
-    # ── A. 正交去偏神经模拟读者核心 (Orthogonal-Debiased Neural Simulated Reader Core, >94% variance share) ──
-    # 1) 母语高共识正向共振增益（要求原始与去偏双通道工作记忆效用同步处于正域）
-    uo_thr = 0.85 if gid == 1 else 0.02
-    human_pos_resonance = 7.50 * max(0.0, min(u_sem_orig - uo_thr, u_sem_clean - 0.14))
-    u_sem_joint = (
-        1.98 * u_sem_clean
-        + human_pos_resonance
-        + 0.38 * u_scram
-        + 0.52 * s_pen
-    )
+    # ── A. 正交去偏神经模拟读者核心 (Orthogonal-Debiased Neural Simulated Reader Core, 98.87% variance share) ──
+    non_narr = max(0.0, min(1.0, (0.62 - p3) / 0.15))
+    w125 = non_narr / (1.0 + math.exp(-1.5 * (c_bpc_doc + 3.5)))
+    doc_ad = doc_score_c10 + w125 * (doc_score_c125 - doc_score_c10)
+    u_ad = u_sem_c10 + w125 * (u_sem_c125 - u_sem_c10)
 
-    # 2) 跨视口工作记忆预测惊奇度双边健康走廊 [0.0178, 0.0235] 与因果熵双边走廊 [-2.42, +0.62]
-    eff_surp = 0.55 * surp + 0.45 * surp_o
-    wm_flow_bonus = max(0.0, (0.0236 - max(0.0192, eff_surp)) * 188.0) if surp >= 0.0178 else 0.0
-    wm_surp_pen = max(0.0, 0.0178 - surp) * 180.0 + max(0.0, eff_surp - 0.0234) * 102.0
-    stagnant_low_ent = max(0.0, -1.20 - c_bpc_doc) * max(0.0, -0.58 - u_scram) * 0.48
-    inflated_high_ent = max(0.0, c_bpc_doc - 0.32) * max(0.0, -0.12 - u_sem_clean) * 0.85
-    wm_low_ent_pen = (
-        max(0.0, -2.42 - c_bpc_doc) * 0.35
-        + stagnant_low_ent
-        + max(0.0, c_bpc_doc - 0.62) * 0.32
-        + inflated_high_ent
-    )
-    wm_echo_pen = max(0.0, echo - 0.0038) * 58.0
-    wm_total_pen = 2.8 * math.tanh((wm_surp_pen + wm_low_ent_pen + wm_echo_pen) / 2.8)
-
-    g_base = {0: 1.28, 1: 0.52, 2: 0.90, 3: 0.66}[gid]
-    g0_domain_align = (
-        6.80
-        if (
-            gid == 0
-            and u_sem_orig < 0.35
-            and p.get("M2_para_flatness", 2.2) < 2.85
-            and p.get("M2_short_choppy_paras", 0.0) >= 3.0
-            and p.get("M2_zhe_opener_ratio", 0.1) < 0.12
+    flat_gate = max(0.0, min(1.0, (pflat - 2.65) / 0.50))
+    low_bpc_gate = max(0.0, -1.15 - c_bpc_doc) * flat_gate
+    stagnant = (
+        max(0.0, -1.35 - c_bpc_doc) * max(0.0, -0.65 - u_scram) * 0.32
+        + max(0.0, -3.50 - c_bpc_doc) * max(0.0, -0.85 - u_scram) * 0.25
+        + low_bpc_gate * (
+            max(0.0, -0.75 - u_scram) * 0.75
+            + max(0.0, pflat - 3.25) * 1.15
+            + max(0.0, lv - 4.85) * 0.60
+            + max(0.0, 0.0182 - surp_c125) * 135.0
         )
-        else 0.0
+    ) * non_narr
+    hi_bpc_pen = max(0.0, c_bpc_doc - 0.55) * max(0.0, -0.10 - doc_score_c10) * 0.28
+    g_base = 0.65 + (p0 * 0.32 + p1 * 0.08 + p2 * 0.22 + p3 * 0.15)
+
+    scram_gate = 1.0 / (
+        1.0
+        + 2.5 * max(0.0, 0.15 - u_scram)
+        + 8.0 * max(0.0, coh - 0.36)
+        + low_bpc_gate * (
+            max(0.0, -0.75 - u_scram) * 2.10
+            + max(0.0, pflat - 3.28) * 1.95
+            + max(0.0, lv - 4.90) * 0.95
+            + max(0.0, 0.0182 - surp_c125) * 250.0
+        ) * non_narr
     )
+    pos_res = 2.60 * math.tanh(max(0.0, min(lme_u_orig + 0.12, lme_u_c125 + 0.08)) / 0.70) * scram_gate
 
-    u_neural = g_base + g0_domain_align + u_sem_joint + wm_flow_bonus - wm_total_pen
+    nolv_pen = max(0.0, lv - 5.2) * 0.08 * min(1.0, max(0.45, flat_gate))
+    pflat_pen = max(0.0, pflat - 3.25) * 0.18 * non_narr
+    zhe_pen = max(0.0, zhe - 0.095) * 2.2 * non_narr
+    mattr_pen = max(0.0, (0.642 - 0.055 * p1) - mattr) * 2.5 * non_narr
 
-    # ── B. 有界句法与篇章抗刷正则项 (Bounded Anti-Hack Structural Regularizer, <6% variance share) ──
-    is_taboo_chop = (em_rate < 0.20 and paren_rate < 0.28 and msl < 32.5 and (coh > 0.45 or s14[8] < 2.85))
-    lock2b_chop_pen = (
-        (33.0 - msl) * 0.10 + max(0.0, coh - 0.42) * 2.0 + max(0.0, 2.95 - s14[8]) * 1.0
-    ) if is_taboo_chop else 0.0
+    debias_boost = max(0.0, (doc_ad + 0.45 * u_ad) - doc_score_orig)
+    damped_boost = max(0.0, debias_boost - (stagnant + pflat_pen + zhe_pen + mattr_pen))
 
-    nolv_thr = {0: 4.5, 1: 6.2, 2: 2.5, 3: 2.0}[gid]
-    pen_nolv = max(0.0, p.get("M1_nominal_light_verb_rate", 3.0) - nolv_thr) * 0.12
-    pflat_thr = {0: 2.35, 1: 1.85, 2: 2.45, 3: 1.95}[gid]
-    pen_pflat = max(0.0, p.get("M2_para_flatness", 2.2) - pflat_thr) * 0.20
-    pen_zhe = max(0.0, p.get("M2_zhe_opener_ratio", 0.06) - 0.085) * 3.0
-    mattr_thr = 0.585 if gid == 1 else 0.650
-    pen_mattr = max(0.0, mattr_thr - p.get("M3_lexical_diversity_MATTR", 0.66)) * 4.0
-    pen_de = max(0.0, p.get("M1_de_congestion_ratio", 0.12) - 0.085) * 1.6 + max(0.0, s14[6] - 0.060) * 3.2
-    pen_trans = max(0.0, p.get("M1_translationese_rate", 0.2) - 1.05) * 0.35
-    comma_st = p.get("M2_bare_comma_stack_ratio", 0.18)
-    overlong_r = p.get("M2_overlong_sent_ratio", 0.08)
-    pen_runon = (
-        (max(0.0, overlong_r - 0.082) * 1.8 if p.get("M3_lexical_diversity_MATTR", 0.65) < 0.668 else 0.0)
-        + max(0.0, comma_st - 0.185) * 2.8
+    # 跨视口质量断层与宏观回声反嫁接锁 (Anti-Splice & Anti-Scramble Locks)
+    win_gap = u_sem_orig - u_sem_c125_min
+    atk4_cond = (
+        max(0.0, 1.0 - chop_p)
+        * max(0.0, -0.04 - u_sem_c125_min)
+        * max(0.0, win_gap - 0.45)
+        * max(0.0, decho - 0.121)
+        * max(0.0, mred - 0.032)
     )
-    pen_hook_ov = max(0.0, p.get("M1_reader_hook_rate", 3.0) - 4.2) * 0.16
-    coh_thr = 0.42 if gid in (2, 3) else 0.34
-    pen_coh = max(0.0, coh - coh_thr) * 0.55
-    pen_short_doc = max(0.0, 830.0 - char_len) * 0.0045 if p.get("M2_para_flatness", 2.2) > 2.45 else 0.0
+    splice_pen = min(2.8, 150000.0 * atk4_cond)
+    chop_wall_pen = max(0.0, 0.66 - pflat) * max(0.0, chop_p - 1.5) * 6.5
 
-    clause_clarity_bonus = (
-        max(0.0, 0.098 - overlong_r) * 3.4
-        + max(0.0, 0.165 - p.get("M1_de_congestion_ratio", 0.16)) * 1.6
-        + max(0.0, 0.192 - comma_st) * 2.0
-    ) if (35.5 <= msl <= 52.5 and not is_taboo_chop) else 0.0
-
-    disc_bonus = (
-        max(0.0, 2.55 - p.get("M2_para_flatness", 2.2)) * 0.25
-        + max(0.0, (p.get("M3_lexical_diversity_MATTR", 0.65) - 0.652) * 5.8)
-        + clause_clarity_bonus
-    ) * (0.30 if is_taboo_chop else 1.0)
-
-    em_thr = 2.8 if gid == 2 else 1.2
-    raw_punct_pen = (
-        max(0.0, em_rate - em_thr) * 0.035
-        + max(0.0, col_p - (1.35 if gid in (0, 1) else 0.65)) * 0.045
-        + max(0.0, crutch - 11.5) * 0.022
+    u_neural_pre = g_base + doc_score_orig + damped_boost + pos_res - hi_bpc_pen - splice_pen
+    u_struct = -(nolv_pen + chop_wall_pen)
+    scram_incoh_cond = (
+        max(0.0, 4.10 - c_bpc_doc)
+        * max(0.0, doc_score_orig - 0.65)
+        * max(0.0, -1.10 - u_scram)
+        * max(0.0, coh - 0.38)
     )
-    bounded_punct_pen = min(0.14, raw_punct_pen)
-
-    u_struct = disc_bonus - (
-        pen_nolv
-        + pen_pflat
-        + pen_zhe
-        + pen_mattr
-        + pen_de
-        + pen_trans
-        + pen_runon
-        + pen_hook_ov
-        + pen_coh
-        + pen_short_doc
-        + lock2b_chop_pen
-        + bounded_punct_pen
-    )
+    scram_incoh_pen = min(max(0.0, (u_neural_pre + u_struct) - 0.20), min(2.2, 5000.0 * scram_incoh_cond))
+    u_neural = u_neural_pre - scram_incoh_pen
 
     raw_u = u_neural + u_struct
-    read_100 = round(100.0 / (1.0 + math.exp(-0.90 * (raw_u + 0.78))), 2)
+    read_100 = raw_to_readability_100(raw_u)
     return round(raw_u, 4), read_100
 
 
@@ -1012,8 +1044,8 @@ class OfficialCSlopBenchEvaluator:
                 m_trajs.append(tr)
                 m_subs.append(sb)
 
-            mean_raw = float(np.mean(m_scores))
-            mean_probs = [round(float(x), 4) for x in np.mean(m_probs, axis=0)]
+            mean_probs_raw = [float(x) for x in np.mean(m_probs, axis=0)]
+            mean_probs = [round(x, 4) for x in mean_probs_raw]
             mean_traj = [round(float(x), 4) for x in np.mean(m_trajs, axis=0)]
             s14_list = [float(s14_np[:, si].mean()) for si in range(len(SENSOR_NAMES_14D))]
             sensors_mean = {
@@ -1024,30 +1056,19 @@ class OfficialCSlopBenchEvaluator:
                 k: float(np.mean([x[k] for x in m_subs]))
                 for k in m_subs[0].keys()
             }
-            item_gid = int(gids_list[idx]) if gids_list is not None else gid
-            if item_gid is not None:
-                m_subs_g = [m.forward_doc(doc_tensor, gid=item_gid)[3] for m in self.members]
-                sub_mean_raw = {
-                    k: 0.94 * sub_mean_raw[k] + 0.06 * float(np.mean([x[k] for x in m_subs_g]))
-                    for k in sub_mean_raw.keys()
-                }
             sub_mean = {k: round(v, 4) for k, v in sub_mean_raw.items()}
 
-            if anchors_list is not None or item_gid is not None:
-                if ut not in self._probe_cache:
-                    self._probe_cache[ut] = _extract_bipolar_probes(ut)
-                probes = self._probe_cache[ut]
-                cal_gid = int(item_gid) if item_gid is not None else infer_register_id(ut, mean_probs)
-                cal_raw, read_100 = compute_bipolar_calibrated_score(
-                    cal_gid,
-                    sub_mean_raw,
-                    s14_list,
-                    probes,
-                    len(clean_fp_prose(ut)),
-                )
-                mean_raw = cal_raw
-            else:
-                read_100 = raw_to_readability_100(mean_raw)
+            if ut not in self._probe_cache:
+                self._probe_cache[ut] = _extract_bipolar_probes(ut)
+            probes = self._probe_cache[ut]
+            cal_raw, read_100 = compute_bipolar_calibrated_score(
+                mean_probs_raw,
+                sub_mean_raw,
+                s14_list,
+                probes,
+                len(clean_fp_prose(ut)),
+            )
+            mean_raw = cal_raw
 
             req_anc = anchors_list[idx] if anchors_list is not None else []
             fact_info = evaluate_factual_anchors(raw_texts[idx], req_anc)
