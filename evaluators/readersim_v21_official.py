@@ -742,8 +742,12 @@ def infer_register_id(text: str, router_probs: List[float]) -> int:
 
 
 def _extract_bipolar_probes(ut: str) -> Dict[str, float]:
-    from probes_core import compute_probes, clean_markdown_header
-    from antihack_scorer import extract_compensatory_probes
+    try:
+        from evaluators.probes_core import compute_probes, clean_markdown_header
+        from evaluators.antihack_scorer import extract_compensatory_probes
+    except ImportError:
+        from probes_core import compute_probes, clean_markdown_header
+        from antihack_scorer import extract_compensatory_probes
 
     p1 = compute_probes(ut) or {}
     p3 = extract_compensatory_probes(ut) or {}
