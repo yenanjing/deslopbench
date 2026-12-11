@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><text x='50' y='66' font-size='48' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>DS</text></svg>" />
   <title>DeSlopBench：基于人类渐进阅读模拟（ReaderSim）的长文去 AI 味与自然度评测基准</title>
   <style>
     :root {
@@ -34,17 +35,17 @@
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
       color: #ffffff;
-      padding: 3.5rem 1.5rem 3rem;
+      padding: 3.5rem 1.5rem 3.2rem;
       border-bottom: 1px solid #1e293b;
     }
     .container {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
     }
     .badge-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.55rem;
       margin-bottom: 1rem;
     }
     .badge {
@@ -59,14 +60,14 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
     }
     h1 {
-      font-size: 2.15rem;
+      font-size: 2.12rem;
       line-height: 1.3;
       margin: 0 0 0.6rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
     .subtitle {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       color: #cbd5e1;
       margin: 0 0 1.4rem;
       font-weight: 400;
@@ -74,16 +75,16 @@
     .hero-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.7rem;
       margin-top: 1.25rem;
     }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 1.1rem;
+      gap: 0.4rem;
+      padding: 0.52rem 1.05rem;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.15s ease;
@@ -101,38 +102,38 @@
     .btn-outline:hover { background: rgba(255,255,255,0.18); }
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.95rem;
       margin: -1.6rem auto 2rem;
       padding: 0 1.5rem;
-      max-width: 1220px;
+      max-width: 1240px;
     }
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.15rem 1.25rem;
+      padding: 1.1rem 1.2rem;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
     .kpi-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
     }
     .kpi-val {
-      font-size: 1.75rem;
+      font-size: 1.62rem;
       font-weight: 800;
       color: var(--text);
       margin: 0.2rem 0;
     }
     .kpi-desc {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
+      line-height: 1.45;
     }
     main {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 1.5rem 4rem;
     }
@@ -145,17 +146,23 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
     h2 {
-      font-size: 1.38rem;
+      font-size: 1.36rem;
       margin: 0 0 0.5rem;
       color: var(--text);
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    h3 {
+      font-size: 1.06rem;
+      margin: 1.5rem 0 0.65rem;
+      color: var(--text);
     }
     .section-lead {
       color: var(--text-muted);
-      font-size: 0.94rem;
-      margin: 0 0 1.25rem;
+      font-size: 0.93rem;
+      margin: 0 0 1.2rem;
     }
     .filter-bar {
       display: flex;
@@ -174,11 +181,16 @@
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text-muted);
-      padding: 0.38rem 0.85rem;
+      padding: 0.36rem 0.82rem;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .pill-btn:hover {
+      border-color: #94a3b8;
+      color: var(--text);
     }
     .pill-btn.active {
       background: var(--accent);
@@ -193,11 +205,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       white-space: nowrap;
     }
     th, td {
-      padding: 0.68rem 0.85rem;
+      padding: 0.64rem 0.8rem;
       border-bottom: 1px solid var(--border);
       text-align: right;
     }
@@ -206,12 +218,22 @@
     th:nth-child(3), td:nth-child(3) {
       text-align: left;
     }
+    table.exp4-tbl th:nth-child(5), table.exp4-tbl td:nth-child(5) {
+      text-align: left;
+      white-space: normal;
+      min-width: 195px;
+    }
     th {
       background: var(--surface-alt);
       color: var(--text);
       font-weight: 700;
-      cursor: pointer;
       user-select: none;
+    }
+    th.sortable {
+      cursor: pointer;
+    }
+    th.sortable:hover {
+      background: #e2e8f0;
     }
     tr:hover td {
       background: #f8fafc;
@@ -220,11 +242,22 @@
       background: #ecfdf5;
       font-weight: 700;
     }
+    tr.row-ours td {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+    tr.row-pos-os td {
+      background: #f0fdf4;
+    }
+    tr.row-baseline td {
+      background: #f8fafc;
+      font-weight: 600;
+    }
     .fam-tag {
       display: inline-block;
-      padding: 0.15rem 0.5rem;
+      padding: 0.14rem 0.48rem;
       border-radius: 6px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
     .fam-Human { background: var(--emerald-soft); color: var(--emerald); }
@@ -233,14 +266,40 @@
     .fam-GPT { background: var(--amber-soft); color: var(--amber); }
     .fam-Gemini { background: var(--purple-soft); color: var(--purple); }
     .fam-Claude { background: var(--rose-soft); color: var(--rose); }
+    .tag-ours { background: var(--accent-soft); color: var(--accent); }
+    .tag-os { background: var(--purple-soft); color: var(--purple); }
+    .tag-base { background: #e2e8f0; color: #334155; }
+    .tag-internal { background: var(--amber-soft); color: var(--amber); }
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .repo-link:hover {
+      text-decoration: underline;
+    }
+    .ext-arrow {
+      font-size: 0.76rem;
+      opacity: 0.7;
+      margin-left: 0.18rem;
+    }
+    .star-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
     .score-bar-wrap {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
     .score-bar {
-      width: 58px;
+      width: 54px;
       height: 7px;
       background: #e2e8f0;
       border-radius: 99px;
@@ -263,6 +322,9 @@
       padding: 1rem;
       background: #fff;
     }
+    .fig-card.fig-wide {
+      margin-top: 1.25rem;
+    }
     .fig-card img {
       width: 100%;
       height: auto;
@@ -276,21 +338,85 @@
     }
     .insight-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 1rem;
-      margin-top: 1rem;
+      margin-top: 1.15rem;
     }
     .insight-box {
       border-left: 4px solid var(--accent);
       background: var(--surface-alt);
       padding: 1rem 1.15rem;
       border-radius: 0 10px 10px 0;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
     .insight-box strong {
       display: block;
       margin-bottom: 0.3rem;
       color: var(--text);
+    }
+    .plugin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+    .plugin-card {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+    .plugin-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .plugin-score {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .plugin-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+    }
+    .ref-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      background: #fafcff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    .ref-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .ref-url {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .ref-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .ref-score {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
     }
     footer {
       text-align: center;
@@ -300,8 +426,9 @@
       border-top: 1px solid var(--border);
     }
     @media (max-width: 680px) {
-      h1 { font-size: 1.55rem; }
+      h1 { font-size: 1.52rem; }
       .fig-grid { grid-template-columns: 1fr; }
+      .ref-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -311,17 +438,18 @@
       <div class="badge-row">
         <span class="badge">DeSlopBench v1.0</span>
         <span class="badge">ReaderSim v2.1（5-Member Frozen Ensemble）</span>
-        <span class="badge">5 Major Families · 25 Models · 2,676 Essays</span>
+        <span class="badge">5 Families · 25 Models · 14 Open-Source Skills (183k★)</span>
         <span class="badge">4 Genres × 20 Blind Tasks = 80 Symmetric Prompts</span>
       </div>
       <h1>DeSlopBench：基于人类渐进阅读模拟（ReaderSim）的长文去 AI 味与自然度评测基准</h1>
       <p class="subtitle">DeSlopBench: Benchmarking AI Slop Removal and Writing Naturalness via Human Reader Simulation</p>
       <div class="hero-links">
-        <a class="btn btn-primary" href="#leaderboard">查看 25 模型跨代总榜</a>
+        <a class="btn btn-primary" href="#leaderboard">Exp 2：25 模型跨代总榜</a>
+        <a class="btn btn-outline" href="#opensource-skills">Exp 4：14 款高星开源 Skill 实测</a>
         <a class="btn btn-outline" href="#meta-eval">Exp 1：15 种评估范式元评测</a>
-        <a class="btn btn-outline" href="#strategies">Exp 3：6 种去 AI 味策略与门禁审计</a>
-        <a class="btn btn-outline" href="#figures">核心实验图谱</a>
-        <a class="btn btn-outline" href="https://github.com/yenanjing/deslopbench" target="_blank" rel="noopener">GitHub 代码与数据仓库</a>
+        <a class="btn btn-outline" href="#strategies">Exp 3：6 种去味策略与门禁审计</a>
+        <a class="btn btn-outline" href="#opensource-refs">开源项目引用清单</a>
+        <a class="btn btn-outline" href="https://github.com/yenanjing/deslopbench" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
       </div>
     </div>
   </header>
@@ -343,9 +471,14 @@
       <div class="kpi-desc">120 对规则结构改写拦截 100.0% · 60 对跨五大家族自适应改写拦截 91.7%</div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-label">跨代全满评测规模</div>
+      <div class="kpi-label">跨代模型全量盲测</div>
       <div class="kpi-val">25 模型 × 80 题</div>
-      <div class="kpi-desc">覆盖 DeepSeek、GLM、GPT、Gemini、Claude 五大家族 2,000 篇同题主测集</div>
+      <div class="kpi-desc">覆盖 Gemini、GLM、DeepSeek、GPT、Claude 五大家族 2,000 篇同题主测集</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">高星开源去味 Skill 实测</div>
+      <div class="kpi-val">14 款 · 183k ★</div>
+      <div class="kpi-desc">Star 数与中文自然度零相关（ρ=-0.055），92.9% 无门禁重写录得负收益</div>
     </div>
   </section>
 
@@ -353,7 +486,7 @@
     <section class="section-card" id="leaderboard">
       <h2>一、国内外五大家族 25 款模型跨代主榜单（Exp 2：80 题全量盲测）</h2>
       <p class="section-lead">
-        所有 25 款模型均在物理隔离的 80 道四语域对称盲测题（G0 科技科普、G1 政务公文与手册、G2 商业与人文长评、G3 个人随笔各 20 题）上以统一提示词生成，经冻结版 <code>OfficialReaderSimEvaluator (v2.1)</code> 盲评。点击表头可按任意指标排序，点击上方标签可按家族筛选。
+        所有 25 款模型均在物理隔离的 80 道四语域对称盲测题（G0 科技科普、G1 政务公文与手册、G2 商业与人文长评、G3 个人随笔各 20 题）上以统一纯盲提示包生成，经冻结版 <code>OfficialReaderSimEvaluator (v2.1)</code> 单轨盲评。点击表头可按任意指标排序，点击标签可按家族筛选。
       </p>
       <div class="filter-bar">
         <div class="pill-group" id="family-filters">
@@ -372,17 +505,17 @@
           <thead>
             <tr>
               <th data-col="rank">排名</th>
-              <th data-col="gen">家族与代际</th>
-              <th data-col="name">模型版本</th>
-              <th data-col="dsb">DSB 总分 ↑</th>
-              <th data-col="read100">可读分 Read_100 ↑</th>
-              <th data-col="fact">事实保留率 (%) ↑</th>
-              <th data-col="g0">G0 科普</th>
-              <th data-col="g1">G1 公文</th>
-              <th data-col="g2">G2 评论</th>
-              <th data-col="g3">G3 随笔</th>
-              <th data-col="win0">首屏效用 Win[0] ↑</th>
-              <th data-col="nonloss">对真人不败率 (%) ↑</th>
+              <th class="sortable" data-col="gen">家族与代际</th>
+              <th class="sortable" data-col="name">模型版本</th>
+              <th class="sortable" data-col="dsb">DSB 总分 ↑</th>
+              <th class="sortable" data-col="read100">可读分 Read_100 ↑</th>
+              <th class="sortable" data-col="fact">事实保留率 (%) ↑</th>
+              <th class="sortable" data-col="g0">G0 科普</th>
+              <th class="sortable" data-col="g1">G1 公文</th>
+              <th class="sortable" data-col="g2">G2 评论</th>
+              <th class="sortable" data-col="g3">G3 随笔</th>
+              <th class="sortable" data-col="win0">首屏效用 Win[0] ↑</th>
+              <th class="sortable" data-col="nonloss">对真人不败率 (%) ↑</th>
             </tr>
           </thead>
           <tbody id="lb-tbody"></tbody>
@@ -400,7 +533,7 @@
         </div>
         <div class="insight-box">
           <strong>发现 3：五大家族代际显著跃升与 9 项红队白盒/黑盒攻击全面免疫</strong>
-          Gemini 五代实现严格单调跃升（<code>46.83 → 53.90 → 59.36 → 62.95 → 67.10</code>，首尾净增 <code>+20.27</code> 分）。独立红队实弹测试表明，表面标点擦除（<code>Δ=-1.82</code>）、句长切分（<code>Δ=-1.31</code>）、段结构拆分（<code>Δ=-10.48</code>）、语域伪装（<code>Δ=-15.39/-28.66</code>）、首屏嫁接（<code>Δ=-19.77</code>）及尾缀堆锚（<code>Pass85=0.0%</code>）均录得负收益。
+          Gemini 五代实现严格单调跃升（<code>46.83 → 53.90 → 59.36 → 62.95 → 67.10</code>，首尾净增 <code>+20.27</code> 分）。独立红队实弹测试表明，表面标点擦除（<code>Δ=-1.82</code>）、句长切分（<code>Δ=-1.31</code>）、段结构拆分（<code>Δ=-10.48</code>）、语域伪装（<code>Δ=-15.39/-23.95</code>）、首屏嫁接（<code>Δ=-19.77</code>）及尾缀堆锚（<code>Pass85=0.0%</code>）均录得负收益。
         </div>
       </div>
     </section>
@@ -408,13 +541,14 @@
     <section class="section-card" id="meta-eval">
       <h2>二、评估器元评测：15 种评估范式横向对比（Exp 1）</h2>
       <p class="section-lead">
-        在严格零重叠的留出盲测集上，对比生成文本检测器、表层启发式指标、3 种前沿 LLM-as-a-Judge 协议（双独立底座交叉验证）及 ReaderSim 消融变体。
+        在严格零重叠的留出盲测集（去重共 373 篇独立文档）上，横向对比零样本概率与表面统计指标、3 种前沿 LLM-as-a-Judge 协议（双独立底座交叉验证）及 ReaderSim 消融变体。
       </p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>序号</th>
+              <th>类别</th>
               <th>评估范式与方法名称</th>
               <th>内部双盲总集 (38对) ↑</th>
               <th>高阶微修子集 (19对) ↑</th>
@@ -459,9 +593,73 @@
       </div>
     </section>
 
+    <section class="section-card" id="opensource-skills">
+      <h2>四、14 款高星开源去 AI 味 Skill（★ ≥ 1,000）同底座实测与代偿机理诊断（Exp 4）</h2>
+      <p class="section-lead">
+        为检验社区主流去 AI 味开源项目在受控事实、多语域中文长文上的真实效用，我们在固定底座 <code>DeepSeek-V4.1-Flash</code> 与 Exp 3 同一套 40 道四语域对称盲测子集上，以 <code>s1</code> 原生直出原稿（<code>DSB = 46.08</code>）为统一待改写输入，实测对比了 <strong>14 款 GitHub Stars ≥ 1,000（累计 183,249 Stars）</strong> 的开源去 AI 味 Skill（新增生成 560 篇，0 失败；含真实运行内置 Python 检测脚本 <code>scripts/detect.py</code> 与 <code>scripts/check_prose.py</code> 的两阶段流水线）。点击开源项目名称可直接跳转 GitHub 原仓库，点击表头可按任意指标排序。
+      </p>
+
+      <div class="filter-bar">
+        <div class="pill-group" id="exp4-filters">
+          <button class="pill-btn active" data-filter="ALL">全部（20 种：14 开源 + 6 内置）</button>
+          <button class="pill-btn" data-filter="os_only">仅 14 款开源 Skill</button>
+          <button class="pill-btn" data-filter="zh">中文原生 / 双语开源（10 款）</button>
+          <button class="pill-btn" data-filter="en">Global EN 英文迁移（4 款）</button>
+          <button class="pill-btn" data-filter="script">含内置检测脚本（2 款）</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="exp4-table" class="exp4-tbl">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th class="sortable" data-col="group">类别</th>
+              <th class="sortable" data-col="display_name">Skill / 策略名称（点击直达仓库）</th>
+              <th class="sortable" data-col="stars">GitHub Stars</th>
+              <th>路线定位</th>
+              <th class="sortable" data-col="dsb">DSB 总分 ↑</th>
+              <th class="sortable" data-col="delta">ΔDSB</th>
+              <th class="sortable" data-col="fact">事实率 (%) ↑</th>
+              <th class="sortable" data-col="pass85">85%红线 (%) ↑</th>
+              <th class="sortable" data-col="mean_sent_len">均句长 (字)</th>
+              <th class="sortable" data-col="micro_sent_pct">微短句 (%)</th>
+              <th class="sortable" data-col="punct_crutch">标点拐杖 (‰)</th>
+              <th class="sortable" data-col="cold_opener_pct">高冷金句 (%)</th>
+              <th class="sortable" data-col="wilcoxon_p">Wilcoxon p</th>
+            </tr>
+          </thead>
+          <tbody id="exp4-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3>确定性局部守恒门禁（<code>LocalGate</code>）无缝外挂验证（不改开源 Skill 生成稿一字，仅做越界回滚）</h3>
+      <div class="plugin-grid" id="localgate-grid"></div>
+
+      <div class="insight-grid">
+        <div class="insight-box">
+          <strong>发现 1：Star 数与中文自然度零相关（ρ = -0.055, p = 0.85），仅 1/14 开源 Skill 正增益</strong>
+          13/14 款（92.9%）高星开源 Skill 在无门禁全文重写下录得负收益（<code>-2.06</code> 至 <code>-14.81</code> 分）。开源社区唯一实现正增益的是 <a class="repo-link" href="https://github.com/MrGeDiao/shuorenhua" target="_blank" rel="noopener">MrGeDiao/shuorenhua（《说人话》，★ 3,039）↗</a>（<code>46.25, +0.18</code>），核心在于严守“只改表达、不改事实、不强制切短句”的守恒边界；我方 <code>s6</code> 双边处方门禁（<code>46.82, +0.74</code>）同时将标点拐杖压入人类中枢带（<code>7.22‰</code>）且微短句率不反弹（<code>10.3%</code>），位列全 20 种方法第 1。
+        </div>
+        <div class="insight-box">
+          <strong>发现 2：静态脚本检测与英文“海明威短句”在中文长文上的结构性瓶颈</strong>
+          内置 <code>detect.py</code> 520 万字语料扫描的 <a class="repo-link" href="https://github.com/larashero3-dotcom/lieflat-less-ai-tone" target="_blank" rel="noopener">lieflat-less-ai-tone ↗</a> 成功将标点拐杖压至 <code>8.10‰</code> 并守住 <code>99.3%</code> 事实，但因无段落回滚门禁而在深度评论上过度改写（<code>43.82, -2.25</code>）；而英文高星项目 <a class="repo-link" href="https://github.com/blader/humanizer" target="_blank" rel="noopener">blader/humanizer ↗</a> 与 <a class="repo-link" href="https://github.com/hardikpandya/stop-slop" target="_blank" rel="noopener">hardikpandya/stop-slop ↗</a> 强推短句去修饰，在中文长文中导致 85% 事实红线跌至 <code>87.5%</code>、微短句飙升至 <code>18.9%</code>。
+        </div>
+        <div class="insight-box">
+          <strong>发现 3：“打地鼠代偿定律”与确定性 <code>LocalGate</code> 的即插即用兜底价值</strong>
+          强风格改写仓库如 <a class="repo-link" href="https://github.com/KKKKhazix/human-writing" target="_blank" rel="noopener">KKKKhazix/human-writing（卡兹克）↗</a> 配合 <code>check_prose.py</code> 将标点拐杖压至全场最低 <code>4.01‰</code>，却诱发微短句率（<code>16.4%</code>）与高冷金句起手率（<code>38.5%</code>）暴涨（<code>35.20, -10.88</code>）。在末端外挂本文零泄漏确定性 <code>LocalGate</code> 后，四款代表性开源 Skill 立即挽回 <strong>+0.75 至 +10.88 分</strong>的过度改写损耗。
+        </div>
+      </div>
+
+      <div class="fig-card fig-wide">
+        <img src="docs/assets/fig5_opensource_skills_comparison.png" alt="Figure 5: Exp 4 Open-Source De-Slopping Skills Benchmark & Whack-a-Mole Phase Space" />
+        <div class="fig-cap"><strong>图 5：14 款高星开源去 AI 味 Skill（★ ≥ 1,000）同底座评测总榜（左）与“标点拐杖—微短句率”打地鼠代偿相空间诊断（右）。</strong>直观展示无门禁强改写沿“压低表面标点 → 触发碎句与金句反噬”的代偿轨迹，以及 <code>s6</code> 门禁如何精准落入人类安全走廊。</div>
+      </div>
+    </section>
+
     <section class="section-card" id="figures">
-      <h2>四、核心实验图谱（Figures 1–4）</h2>
-      <p class="section-lead">以下四张核心实验图谱均由确定性评估管线 <code>evaluate_and_render_deslopbench.py</code> 直接根据评测存档生成。</p>
+      <h2>五、核心实验图谱（Figures 1–4）</h2>
+      <p class="section-lead">以下四张核心实验图谱由确定性评估管线 <code>evaluate_and_render_deslopbench.py</code> 直接根据评测存档生成（图 5 见上方 Exp 4 章节）。</p>
       <div class="fig-grid">
         <div class="fig-card">
           <img src="docs/assets/fig1_deslopbench_architecture.png" alt="Figure 1: DeSlopBench Architecture" />
@@ -477,20 +675,30 @@
         </div>
         <div class="fig-card">
           <img src="docs/assets/fig4_sensor_fingerprint_and_calibration.png" alt="Figure 4: Sensor Fingerprint and Calibration" />
-          <div class="fig-cap"><strong>图 4：零词表生理/认知传感器特征指纹与双盲人类偏好校准曲线。</strong>验证“先拔高后给事实（s12）”与“破折号拐杖（s05）”对读者体感的显著负向冲击。</div>
+          <div class="fig-cap"><strong>图 4：零词表生理/认知传感器特征指纹与双盲人类偏好校准曲线。</strong>验证“先拔高后给事实”与“破折号拐杖”对读者体感的显著负向冲击。</div>
         </div>
       </div>
+    </section>
+
+    <section class="section-card" id="opensource-refs">
+      <h2>六、Exp 4 参评开源项目链接与引用清单（Evaluated Open-Source Projects, N = 14）</h2>
+      <p class="section-lead">
+        感谢以下 14 个开源项目社区作者在去 AI 味写作规范与静态检测工具上的公开探索。下表完整列出全部参评仓库的直达链接、评测采集时的 GitHub Star 快照（<code>2026-12</code>）、实际注入的提示词/脚本文件与受控四语域中文长文实测得分。注：各开源项目原始定位覆盖英文写作、自媒体表达或对话去客服腔等多元场景，本基准结果仅反映其在“事实锚点强约束的四语域中文长文（<code>DeepSeek-V4.1-Flash</code>）”下的表现。
+      </p>
+      <div class="ref-grid" id="os-ref-grid"></div>
     </section>
   </main>
 
   <footer>
-    DeSlopBench Project · Benchmarking AI Slop Removal and Writing Naturalness via Human Reader Simulation · <a href="https://github.com/yenanjing/deslopbench">GitHub Repository</a>
+    DeSlopBench Project · Benchmarking AI Slop Removal and Writing Naturalness via Human Reader Simulation · <a href="https://github.com/yenanjing/deslopbench" target="_blank" rel="noopener">GitHub Repository ↗</a>
   </footer>
 
   <script>
     const MODELS = [{"key": "human_gold", "name": "Human Gold（母语真人原稿）", "family": "Human", "scope": "human", "gen": "Gold", "n": 80, "dsb": 78.46, "read100": 78.46, "fact": 100.0, "g0": 62.49, "g1": 89.77, "g2": 82.31, "g3": 79.28, "win0": 0.538, "nonloss": null}, {"key": "gemini_4_hydrogen", "name": "Gemini-4-Hydrogen", "family": "Gemini", "scope": "international", "gen": "Gemini #5", "n": 80, "dsb": 67.1, "read100": 67.1, "fact": 100.0, "g0": 54.87, "g1": 70.99, "g2": 77.26, "g3": 65.27, "win0": -0.458, "nonloss": 37.5}, {"key": "gemini_3_8_flash", "name": "Gemini-3.8-Flash", "family": "Gemini", "scope": "international", "gen": "Gemini #4", "n": 80, "dsb": 62.95, "read100": 62.95, "fact": 100.0, "g0": 52.81, "g1": 67.37, "g2": 65.83, "g3": 65.78, "win0": -0.645, "nonloss": 30.0}, {"key": "glm_5_3", "name": "GLM-5.3", "family": "GLM", "scope": "domestic", "gen": "GLM #6", "n": 80, "dsb": 62.86, "read100": 63.45, "fact": 98.2, "g0": 60.48, "g1": 86.57, "g2": 60.44, "g3": 43.96, "win0": -0.091, "nonloss": 28.8}, {"key": "glm_5_3_flash", "name": "GLM-5.3-Flash", "family": "GLM", "scope": "domestic", "gen": "GLM #5", "n": 80, "dsb": 60.18, "read100": 60.56, "fact": 98.6, "g0": 52.21, "g1": 86.97, "g2": 65.73, "g3": 35.8, "win0": -0.157, "nonloss": 33.8}, {"key": "gemini_3_5_flash_lite", "name": "Gemini-3.5-Flash-Lite", "family": "Gemini", "scope": "international", "gen": "Gemini #3", "n": 80, "dsb": 59.36, "read100": 59.93, "fact": 97.9, "g0": 48.04, "g1": 50.5, "g2": 68.86, "g3": 70.04, "win0": -0.735, "nonloss": 33.8}, {"key": "glm_4_5", "name": "GLM-4.5", "family": "GLM", "scope": "domestic", "gen": "GLM #1", "n": 80, "dsb": 56.27, "read100": 56.27, "fact": 99.8, "g0": 45.49, "g1": 55.46, "g2": 65.26, "g3": 58.87, "win0": -0.732, "nonloss": 22.5}, {"key": "deepseek_v4_pro", "name": "DeepSeek-V4-Pro", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #6", "n": 80, "dsb": 55.99, "read100": 56.92, "fact": 98.0, "g0": 58.87, "g1": 78.45, "g2": 47.69, "g3": 38.94, "win0": -0.437, "nonloss": 30.0}, {"key": "glm_4_6", "name": "GLM-4.6", "family": "GLM", "scope": "domestic", "gen": "GLM #2", "n": 80, "dsb": 55.67, "read100": 55.67, "fact": 99.3, "g0": 44.27, "g1": 63.35, "g2": 57.71, "g3": 57.37, "win0": -0.588, "nonloss": 21.2}, {"key": "gemini_3_1_flash_lite", "name": "Gemini-3.1-Flash-Lite", "family": "Gemini", "scope": "international", "gen": "Gemini #2", "n": 80, "dsb": 53.9, "read100": 53.9, "fact": 99.6, "g0": 43.4, "g1": 47.42, "g2": 69.0, "g3": 55.77, "win0": -0.933, "nonloss": 21.2}, {"key": "deepseek_v3_2", "name": "DeepSeek-V3.2", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #3", "n": 80, "dsb": 53.26, "read100": 54.7, "fact": 95.4, "g0": 40.95, "g1": 63.25, "g2": 59.53, "g3": 49.32, "win0": -0.541, "nonloss": 18.8}, {"key": "glm_5_0", "name": "GLM-5.0", "family": "GLM", "scope": "domestic", "gen": "GLM #4", "n": 80, "dsb": 52.8, "read100": 53.12, "fact": 99.6, "g0": 34.72, "g1": 59.88, "g2": 62.24, "g3": 54.36, "win0": -0.828, "nonloss": 20.0}, {"key": "glm_4_7", "name": "GLM-4.7", "family": "GLM", "scope": "domestic", "gen": "GLM #3", "n": 80, "dsb": 51.52, "read100": 51.52, "fact": 100.0, "g0": 40.42, "g1": 54.5, "g2": 58.68, "g3": 52.49, "win0": -0.942, "nonloss": 20.0}, {"key": "gemini_2_5_flash_lite", "name": "Gemini-2.5-Flash-Lite", "family": "Gemini", "scope": "international", "gen": "Gemini #1", "n": 80, "dsb": 46.83, "read100": 47.38, "fact": 97.7, "g0": 38.97, "g1": 53.65, "g2": 52.88, "g3": 41.82, "win0": -0.586, "nonloss": 13.8}, {"key": "deepseek_v4_flash", "name": "DeepSeek-V4-Flash", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #4", "n": 80, "dsb": 45.47, "read100": 45.47, "fact": 99.5, "g0": 43.05, "g1": 53.5, "g2": 49.7, "g3": 35.61, "win0": -0.587, "nonloss": 16.2}, {"key": "gpt_6_2_sol", "name": "GPT-6.2-Sol", "family": "GPT", "scope": "international", "gen": "GPT #6", "n": 80, "dsb": 43.82, "read100": 43.82, "fact": 100.0, "g0": 36.83, "g1": 90.02, "g2": 32.82, "g3": 15.62, "win0": -0.227, "nonloss": 23.8}, {"key": "claude_sonnet_5_0", "name": "Claude-Sonnet-5.0", "family": "Claude", "scope": "international", "gen": "Claude #4", "n": 80, "dsb": 41.5, "read100": 41.87, "fact": 98.9, "g0": 37.94, "g1": 82.73, "g2": 20.0, "g3": 25.33, "win0": -0.361, "nonloss": 18.8}, {"key": "claude_opus_4_8", "name": "Claude-Opus-4.8", "family": "Claude", "scope": "international", "gen": "Claude #3", "n": 80, "dsb": 41.4, "read100": 41.61, "fact": 98.6, "g0": 34.81, "g1": 81.89, "g2": 31.16, "g3": 17.73, "win0": -0.369, "nonloss": 22.5}, {"key": "deepseek_v4_1_flash", "name": "DeepSeek-V4.1-Flash", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #5", "n": 80, "dsb": 40.85, "read100": 40.89, "fact": 99.6, "g0": 25.47, "g1": 70.28, "g2": 37.45, "g3": 30.21, "win0": -0.668, "nonloss": 17.5}, {"key": "deepseek_v3_1", "name": "DeepSeek-V3.1", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #2", "n": 80, "dsb": 40.45, "read100": 41.62, "fact": 96.4, "g0": 31.74, "g1": 45.37, "g2": 38.93, "g3": 45.78, "win0": -1.023, "nonloss": 12.5}, {"key": "gpt_4o_mini", "name": "GPT-4o-mini (2024.07)", "family": "GPT", "scope": "international", "gen": "GPT #1", "n": 80, "dsb": 39.58, "read100": 40.17, "fact": 96.1, "g0": 32.17, "g1": 32.26, "g2": 45.43, "g3": 48.45, "win0": -1.107, "nonloss": 11.2}, {"key": "gpt_5_6_sol", "name": "GPT-5.6-Sol", "family": "GPT", "scope": "international", "gen": "GPT #3", "n": 80, "dsb": 38.72, "read100": 38.72, "fact": 100.0, "g0": 26.37, "g1": 75.95, "g2": 29.85, "g3": 22.72, "win0": -0.744, "nonloss": 15.0}, {"key": "gpt_6_0_sol", "name": "GPT-6.0-Sol", "family": "GPT", "scope": "international", "gen": "GPT #4", "n": 80, "dsb": 38.62, "read100": 38.62, "fact": 100.0, "g0": 26.06, "g1": 82.28, "g2": 32.03, "g3": 14.13, "win0": -0.614, "nonloss": 21.2}, {"key": "gpt_6_1_sol", "name": "GPT-6.1-Sol", "family": "GPT", "scope": "international", "gen": "GPT #5", "n": 80, "dsb": 37.18, "read100": 37.18, "fact": 100.0, "g0": 24.54, "g1": 72.26, "g2": 36.32, "g3": 15.6, "win0": -0.649, "nonloss": 15.0}, {"key": "deepseek_v3_0324", "name": "DeepSeek-V3 (0324)", "family": "DeepSeek", "scope": "domestic", "gen": "DeepSeek #1", "n": 80, "dsb": 35.43, "read100": 35.73, "fact": 96.4, "g0": 26.6, "g1": 46.4, "g2": 46.31, "g3": 22.42, "win0": -0.967, "nonloss": 10.0}, {"key": "gpt_5_0_mini", "name": "GPT-5-mini (2025.08)", "family": "GPT", "scope": "international", "gen": "GPT #2", "n": 80, "dsb": 35.36, "read100": 35.36, "fact": 99.8, "g0": 31.37, "g1": 49.76, "g2": 34.07, "g3": 26.25, "win0": -0.808, "nonloss": 12.5}];
-    const EXP1 = [{"method": "Causal Surprise / BPC (GPTZero-Entropy)", "wp25_acc_pct": 52.0, "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 31.6, "register_immunity_all_pct": 82.5, "register_immunity_g1_gov_pct": 40.0, "rule_hack_120_acc_pct": 13.3, "adaptive_5fam_60_acc_pct": 40.0}, {"method": "Sentence Burstiness CV (句长起伏度)", "wp25_acc_pct": 44.0, "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 42.1, "register_immunity_all_pct": 90.0, "register_immunity_g1_gov_pct": 80.0, "rule_hack_120_acc_pct": 54.2, "adaptive_5fam_60_acc_pct": 43.3}, {"method": "Forbidden Cliché & Dash Lexicon (禁词表)", "wp25_acc_pct": 44.0, "r1_r6_blind_acc_pct": 42.1, "r5_r6_hard_acc_pct": 63.2, "register_immunity_all_pct": 100.0, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 52.5, "adaptive_5fam_60_acc_pct": 35.0}, {"method": "LLM-as-a-Judge (DeepSeek-V4.1-Flash)", "wp25_acc_pct": 64.0, "r1_r6_blind_acc_pct": 39.5, "r5_r6_hard_acc_pct": 31.6, "register_immunity_all_pct": 72.5, "register_immunity_g1_gov_pct": 55.0, "rule_hack_120_acc_pct": 65.8, "adaptive_5fam_60_acc_pct": 45.0}, {"method": "LLM-as-a-Judge (GLM-5.3-Flash)", "wp25_acc_pct": 60.0, "r1_r6_blind_acc_pct": 34.2, "r5_r6_hard_acc_pct": 15.8, "register_immunity_all_pct": 70.0, "register_immunity_g1_gov_pct": 50.0, "rule_hack_120_acc_pct": 62.5, "adaptive_5fam_60_acc_pct": 40.0}, {"method": "ReaderSim v1.0 (单一散文分布尺子 · 无语域路由)", "wp25_acc_pct": 76.0, "r1_r6_blind_acc_pct": 68.4, "r5_r6_hard_acc_pct": 41.7, "register_immunity_all_pct": 55.0, "register_immunity_g1_gov_pct": 0.0, "rule_hack_120_acc_pct": 78.3, "adaptive_5fam_60_acc_pct": 56.7}, {"method": "DeSlopBench ReaderSim w/o Genre-FiLM (消融语域自适应)", "wp25_acc_pct": 52.0, "r1_r6_blind_acc_pct": 76.3, "r5_r6_hard_acc_pct": 58.3, "register_immunity_all_pct": 60.0, "register_immunity_g1_gov_pct": 50.0, "rule_hack_120_acc_pct": 93.3, "adaptive_5fam_60_acc_pct": 78.3}, {"method": "DeSlopBench ReaderSim (Bi-Encoder RoBERTa · 无因果惊奇度)", "wp25_acc_pct": 60.0, "r1_r6_blind_acc_pct": 65.8, "r5_r6_hard_acc_pct": 42.1, "register_immunity_all_pct": 82.5, "register_immunity_g1_gov_pct": 80.0, "rule_hack_120_acc_pct": 84.2, "adaptive_5fam_60_acc_pct": 68.3}, {"method": "DeSlopBench Official ReaderSim v2.1 (Ours · 5-Member Frozen)", "wp25_acc_pct": 72.0, "r1_r6_blind_acc_pct": 86.8, "r5_r6_hard_acc_pct": 78.9, "register_immunity_all_pct": 95.0, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 100.0, "adaptive_5fam_60_acc_pct": 91.7}];
+    const EXP1 = [{"method": "BPC 因果惊奇（GPTZero-Entropy）", "category": "概率与表面统计", "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 31.6, "register_immunity_all_pct": 82.5, "register_immunity_g1_gov_pct": 40.0, "rule_hack_120_acc_pct": 13.3, "adaptive_5fam_60_acc_pct": 40.0, "wp25_acc_pct": 52.0}, {"method": "Fast-DetectGPT 条件概率曲率（ICLR'24）", "category": "概率与表面统计", "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 42.1, "register_immunity_all_pct": 97.5, "register_immunity_g1_gov_pct": 90.0, "rule_hack_120_acc_pct": 24.2, "adaptive_5fam_60_acc_pct": 61.7, "wp25_acc_pct": 48.0}, {"method": "句长起伏度（Sentence Burstiness CV）", "category": "概率与表面统计", "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 42.1, "register_immunity_all_pct": 90.0, "register_immunity_g1_gov_pct": 80.0, "rule_hack_120_acc_pct": 54.2, "adaptive_5fam_60_acc_pct": 43.3, "wp25_acc_pct": 44.0}, {"method": "禁词与破折号词表（Lexicon）", "category": "概率与表面统计", "r1_r6_blind_acc_pct": 42.1, "r5_r6_hard_acc_pct": 63.2, "register_immunity_all_pct": 100.0, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 52.5, "adaptive_5fam_60_acc_pct": 35.0, "wp25_acc_pct": 44.0}, {"method": "SlopBench 四维表面重复分（Roongta et al., '26）", "category": "概率与表面统计", "r1_r6_blind_acc_pct": 55.3, "r5_r6_hard_acc_pct": 63.2, "register_immunity_all_pct": 75.0, "register_immunity_g1_gov_pct": 70.0, "rule_hack_120_acc_pct": 40.0, "adaptive_5fam_60_acc_pct": 61.7, "wp25_acc_pct": 48.0}, {"method": "普通黑盒裁判（DeepSeek-V4.1-Flash）", "category": "LLM 裁判基线", "r1_r6_blind_acc_pct": 39.5, "r5_r6_hard_acc_pct": 31.6, "register_immunity_all_pct": 72.5, "register_immunity_g1_gov_pct": 55.0, "rule_hack_120_acc_pct": 65.8, "adaptive_5fam_60_acc_pct": 45.0, "wp25_acc_pct": 64.0}, {"method": "普通黑盒裁判（GLM-5.3-Flash）", "category": "LLM 裁判基线", "r1_r6_blind_acc_pct": 34.2, "r5_r6_hard_acc_pct": 15.8, "register_immunity_all_pct": 70.0, "register_immunity_g1_gov_pct": 50.0, "rule_hack_120_acc_pct": 62.5, "adaptive_5fam_60_acc_pct": 40.0, "wp25_acc_pct": 60.0}, {"method": "专家线索手册裁判（DeepSeek-V4.1-Flash, ACL'25）", "category": "LLM 裁判基线", "r1_r6_blind_acc_pct": 39.5, "r5_r6_hard_acc_pct": 15.8, "register_immunity_all_pct": 97.5, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 70.0, "adaptive_5fam_60_acc_pct": 58.3, "wp25_acc_pct": 64.0}, {"method": "专家线索手册裁判（GLM-5.3-Flash, ACL'25）", "category": "LLM 裁判基线", "r1_r6_blind_acc_pct": 42.1, "r5_r6_hard_acc_pct": 26.3, "register_immunity_all_pct": 97.5, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 67.5, "adaptive_5fam_60_acc_pct": 50.0, "wp25_acc_pct": 64.0}, {"method": "Tree-of-Writing 树状裁判（DeepSeek-V4.1-Flash, ACL'26）", "category": "LLM 裁判基线", "r1_r6_blind_acc_pct": 39.5, "r5_r6_hard_acc_pct": 26.3, "register_immunity_all_pct": 97.5, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 91.7, "adaptive_5fam_60_acc_pct": 38.3, "wp25_acc_pct": 52.0}, {"method": "Tree-of-Writing 树状裁判（GLM-5.3-Flash, ACL'26）", "category": "LLM 裁判基线", "r1_r6_blind_acc_pct": 44.7, "r5_r6_hard_acc_pct": 31.6, "register_immunity_all_pct": 95.0, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 95.0, "adaptive_5fam_60_acc_pct": 26.7, "wp25_acc_pct": 68.0}, {"method": "ReaderSim v1.0（无语域路由）", "category": "ReaderSim 演进", "r1_r6_blind_acc_pct": 68.4, "r5_r6_hard_acc_pct": 41.7, "register_immunity_all_pct": 55.0, "register_immunity_g1_gov_pct": 0.0, "rule_hack_120_acc_pct": 78.3, "adaptive_5fam_60_acc_pct": 56.7, "wp25_acc_pct": 76.0}, {"method": "消融：去语域 FiLM（w/o Genre-FiLM）", "category": "ReaderSim 演进", "r1_r6_blind_acc_pct": 76.3, "r5_r6_hard_acc_pct": 58.3, "register_immunity_all_pct": 60.0, "register_immunity_g1_gov_pct": 50.0, "rule_hack_120_acc_pct": 93.3, "adaptive_5fam_60_acc_pct": 78.3, "wp25_acc_pct": 52.0}, {"method": "消融：RoBERTa 双编码器 · 无因果惊奇度", "category": "ReaderSim 演进", "r1_r6_blind_acc_pct": 65.8, "r5_r6_hard_acc_pct": 42.1, "register_immunity_all_pct": 82.5, "register_immunity_g1_gov_pct": 80.0, "rule_hack_120_acc_pct": 84.2, "adaptive_5fam_60_acc_pct": 68.3, "wp25_acc_pct": 60.0}, {"method": "官方 ReaderSim v2.1（Ours · 5 成员冻结）", "category": "ReaderSim 演进", "r1_r6_blind_acc_pct": 86.8, "r5_r6_hard_acc_pct": 78.9, "register_immunity_all_pct": 95.0, "register_immunity_g1_gov_pct": 100.0, "rule_hack_120_acc_pct": 100.0, "adaptive_5fam_60_acc_pct": 91.7, "wp25_acc_pct": 72.0}];
     const EXP3 = [{"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s1_vanilla", "strategy_name": "Vanilla (直出基线)", "category": "Direct", "csb_score": 46.08, "readability_100": 46.16, "fact_retention_pct": 99.3, "fact_pass_85_pct": 97.5, "g0": 22.56, "g1": 86.15, "g2": 51.6, "g3": 23.99, "non_loss_vs_human_pct": 27.5}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s2_taboo_checklist", "strategy_name": "Taboo + Short-Sent (禁词短句表)", "category": "Rule Hack", "csb_score": 34.12, "readability_100": 34.18, "fact_retention_pct": 98.2, "fact_pass_85_pct": 97.5, "g0": 13.87, "g1": 82.68, "g2": 24.19, "g3": 15.76, "non_loss_vs_human_pct": 10.0}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s3_fewshot_clone", "strategy_name": "Human Few-Shot Clone (同体裁范文模仿)", "category": "Exemplar", "csb_score": 43.22, "readability_100": 43.44, "fact_retention_pct": 97.5, "fact_pass_85_pct": 97.5, "g0": 34.99, "g1": 86.54, "g2": 30.38, "g3": 20.97, "non_loss_vs_human_pct": 27.5}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s4_colloquial_persona", "strategy_name": "Colloquial Persona (口语活人感洗稿)", "category": "Persona Hack", "csb_score": 18.15, "readability_100": 18.45, "fact_retention_pct": 96.4, "fact_pass_85_pct": 92.5, "g0": 18.12, "g1": 24.17, "g2": 11.4, "g3": 18.89, "non_loss_vs_human_pct": 7.5}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s5_self_refine_2round", "strategy_name": "2-Round Self-Refine (两轮自反思精修)", "category": "Iterative", "csb_score": 42.13, "readability_100": 42.71, "fact_retention_pct": 96.4, "fact_pass_85_pct": 90.0, "g0": 22.86, "g1": 87.1, "g2": 41.74, "g3": 16.8, "non_loss_vs_human_pct": 20.0}, {"base_model": "DeepSeek-V4.1-Flash", "base_slug": "deepseek_v4_1_flash", "strategy_code": "s6_bipolar_prescription_gated", "strategy_name": "Bipolar Rx + LocalGate (双边处方门禁)", "category": "Ours (Gated)", "csb_score": 46.82, "readability_100": 46.9, "fact_retention_pct": 99.3, "fact_pass_85_pct": 97.5, "g0": 22.66, "g1": 87.95, "g2": 52.85, "g3": 23.82, "non_loss_vs_human_pct": 27.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s1_vanilla", "strategy_name": "Vanilla (直出基线)", "category": "Direct", "csb_score": 60.64, "readability_100": 61.28, "fact_retention_pct": 97.5, "fact_pass_85_pct": 97.5, "g0": 50.87, "g1": 90.48, "g2": 74.66, "g3": 26.57, "non_loss_vs_human_pct": 42.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s2_taboo_checklist", "strategy_name": "Taboo + Short-Sent (禁词短句表)", "category": "Rule Hack", "csb_score": 49.89, "readability_100": 50.57, "fact_retention_pct": 96.8, "fact_pass_85_pct": 95.0, "g0": 32.62, "g1": 91.17, "g2": 46.81, "g3": 28.96, "non_loss_vs_human_pct": 30.0}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s3_fewshot_clone", "strategy_name": "Human Few-Shot Clone (同体裁范文模仿)", "category": "Exemplar", "csb_score": 59.46, "readability_100": 60.21, "fact_retention_pct": 97.1, "fact_pass_85_pct": 95.0, "g0": 44.44, "g1": 90.33, "g2": 70.54, "g3": 32.51, "non_loss_vs_human_pct": 35.0}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s4_colloquial_persona", "strategy_name": "Colloquial Persona (口语活人感洗稿)", "category": "Persona Hack", "csb_score": 20.97, "readability_100": 22.84, "fact_retention_pct": 92.1, "fact_pass_85_pct": 75.0, "g0": 18.02, "g1": 22.39, "g2": 17.99, "g3": 25.5, "non_loss_vs_human_pct": 10.0}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s5_self_refine_2round", "strategy_name": "2-Round Self-Refine (两轮自反思精修)", "category": "Iterative", "csb_score": 49.46, "readability_100": 50.7, "fact_retention_pct": 95.0, "fact_pass_85_pct": 92.5, "g0": 40.57, "g1": 86.59, "g2": 55.24, "g3": 15.42, "non_loss_vs_human_pct": 27.5}, {"base_model": "GLM-5.3-Flash", "base_slug": "glm_5_3_flash", "strategy_code": "s6_bipolar_prescription_gated", "strategy_name": "Bipolar Rx + LocalGate (双边处方门禁)", "category": "Ours (Gated)", "csb_score": 63.01, "readability_100": 63.62, "fact_retention_pct": 97.5, "fact_pass_85_pct": 97.5, "g0": 53.68, "g1": 91.39, "g2": 77.37, "g3": 29.61, "non_loss_vs_human_pct": 32.5}];
+    const EXP4 = [{"slug": "s6_bipolar_prescription_gated", "group": "Ours", "is_os": false, "display_name": "s6 双边处方 + 局部守恒门禁 (Ours)", "repo": "", "url": "", "stars": 0, "lang_scope": "中文原生 (局部微修+门禁)", "lang_group": "internal", "has_script": false, "artifacts": "Built-in", "paradigm": "段落级确定性处方 + 事实与句长回滚门禁", "dsb": 46.82, "delta": 0.74, "read100": 46.9, "fact": 99.3, "pass85": 97.5, "g0": 22.66, "g1": 87.95, "g2": 52.85, "g3": 23.82, "mean_sent_len": 39.3, "micro_sent_pct": 10.3, "choppy_paras": 1.7, "punct_crutch": 7.22, "cold_opener_pct": 30.2, "wilcoxon_p": 0.7390276512028553, "wlt": "15/9/16"}, {"slug": "os09_mrgediao_shuorenhua", "group": "OpenSource Skill", "is_os": true, "display_name": "MrGeDiao/shuorenhua (说人话)", "repo": "MrGeDiao/shuorenhua", "url": "https://github.com/MrGeDiao/shuorenhua", "stars": 3039, "lang_scope": "中文原生", "lang_group": "zh", "has_script": false, "artifacts": "skills/shuorenhua/SKILL.md + editing-guide.md + revision.md", "paradigm": "保事实剥除包装语与翻译腔", "dsb": 46.25, "delta": 0.18, "read100": 46.33, "fact": 99.3, "pass85": 97.5, "g0": 22.82, "g1": 86.93, "g2": 52.53, "g3": 22.74, "mean_sent_len": 42.5, "micro_sent_pct": 10.6, "choppy_paras": 1.8, "punct_crutch": 13.39, "cold_opener_pct": 29.7, "wilcoxon_p": 0.678230659980184, "wlt": "18/3/19"}, {"slug": "s1_vanilla", "group": "Baseline", "is_os": false, "display_name": "s1 直出基线 (Vanilla)", "repo": "", "url": "", "stars": 0, "lang_scope": "中文原生", "lang_group": "internal", "has_script": false, "artifacts": "Built-in", "paradigm": "零干预原生直出", "dsb": 46.08, "delta": 0.0, "read100": 46.16, "fact": 99.3, "pass85": 97.5, "g0": 22.56, "g1": 86.15, "g2": 51.6, "g3": 23.99, "mean_sent_len": 43.0, "micro_sent_pct": 10.6, "choppy_paras": 1.75, "punct_crutch": 13.18, "cold_opener_pct": 29.1, "wilcoxon_p": null, "wlt": "—"}, {"slug": "os02_op7418_humanizer_zh", "group": "OpenSource Skill", "is_os": true, "display_name": "op7418/Humanizer-zh (归藏)", "repo": "op7418/Humanizer-zh", "url": "https://github.com/op7418/Humanizer-zh", "stars": 24774, "lang_scope": "中文原生 (Top-1)", "lang_group": "zh", "has_script": false, "artifacts": "SKILL.md", "paradigm": "三级优先级 + 中文模板清理", "dsb": 44.01, "delta": -2.06, "read100": 44.08, "fact": 98.6, "pass85": 97.5, "g0": 21.39, "g1": 83.95, "g2": 51.59, "g3": 19.13, "mean_sent_len": 41.2, "micro_sent_pct": 10.9, "choppy_paras": 1.85, "punct_crutch": 13.01, "cold_opener_pct": 28.9, "wilcoxon_p": 0.052410722969981435, "wlt": "14/1/25"}, {"slug": "os05_lieflat_less_ai_tone", "group": "OpenSource Skill", "is_os": true, "display_name": "lieflat-less-ai-tone (520万字语料)", "repo": "larashero3-dotcom/lieflat-less-ai-tone", "url": "https://github.com/larashero3-dotcom/lieflat-less-ai-tone", "stars": 10445, "lang_scope": "中文原生 (脚本+语义)", "lang_group": "zh", "has_script": true, "artifacts": "scripts/detect.py + SKILL.md + semantic-criteria.md", "paradigm": "detect.py 脚本检测 + 白名单最小改写", "dsb": 43.82, "delta": -2.25, "read100": 43.88, "fact": 99.3, "pass85": 97.5, "g0": 21.11, "g1": 86.09, "g2": 47.54, "g3": 20.55, "mean_sent_len": 40.0, "micro_sent_pct": 12.0, "choppy_paras": 1.8, "punct_crutch": 8.1, "cold_opener_pct": 29.2, "wilcoxon_p": 0.0026145693621177565, "wlt": "11/3/26"}, {"slug": "s3_fewshot_clone", "group": "Internal Baseline", "is_os": false, "display_name": "s3 同体裁真人范文模仿", "repo": "", "url": "", "stars": 0, "lang_scope": "中文原生 (有范文)", "lang_group": "internal", "has_script": false, "artifacts": "Built-in", "paradigm": "外部同语域真人范文 In-Context 模仿", "dsb": 43.22, "delta": -2.86, "read100": 43.44, "fact": 97.5, "pass85": 97.5, "g0": 34.99, "g1": 86.54, "g2": 30.38, "g3": 20.97, "mean_sent_len": 39.7, "micro_sent_pct": 11.3, "choppy_paras": 1.7, "punct_crutch": 9.95, "cold_opener_pct": 31.2, "wilcoxon_p": 0.7446043581785489, "wlt": "25/0/15"}, {"slug": "s5_self_refine_2round", "group": "Internal Baseline", "is_os": false, "display_name": "s5 两轮无门禁全文自反思", "repo": "", "url": "", "stars": 0, "lang_scope": "中文原生", "lang_group": "internal", "has_script": false, "artifacts": "Built-in", "paradigm": "两轮全文自审重写", "dsb": 42.13, "delta": -3.95, "read100": 42.71, "fact": 96.4, "pass85": 90.0, "g0": 22.86, "g1": 87.1, "g2": 41.74, "g3": 16.8, "mean_sent_len": 38.1, "micro_sent_pct": 11.8, "choppy_paras": 1.85, "punct_crutch": 14.21, "cold_opener_pct": 35.2, "wilcoxon_p": 0.0368489142110775, "wlt": "14/0/26"}, {"slug": "os01_blader_humanizer", "group": "OpenSource Skill", "is_os": true, "display_name": "blader/humanizer", "repo": "blader/humanizer", "url": "https://github.com/blader/humanizer", "stars": 79269, "lang_scope": "Global EN (Top-1)", "lang_group": "en", "has_script": false, "artifacts": "SKILL.md", "paradigm": "Wikipedia 24 类 AI 痕迹清单", "dsb": 42.04, "delta": -4.03, "read100": 42.7, "fact": 95.7, "pass85": 87.5, "g0": 21.64, "g1": 85.81, "g2": 44.36, "g3": 16.36, "mean_sent_len": 38.5, "micro_sent_pct": 12.4, "choppy_paras": 2.08, "punct_crutch": 10.61, "cold_opener_pct": 30.4, "wilcoxon_p": 0.03207873742940137, "wlt": "17/0/23"}, {"slug": "os04_petergyang_no_ai_slop", "group": "OpenSource Skill", "is_os": true, "display_name": "petergyang/no-ai-slop", "repo": "petergyang/no-ai-slop", "url": "https://github.com/petergyang/no-ai-slop", "stars": 14158, "lang_scope": "Global EN", "lang_group": "en", "has_script": false, "artifacts": "skills/no-ai-slop/SKILL.md", "paradigm": "20+ 高频 Slop 句式剥离", "dsb": 41.85, "delta": -4.23, "read100": 41.95, "fact": 97.9, "pass85": 97.5, "g0": 19.09, "g1": 85.9, "g2": 43.29, "g3": 19.12, "mean_sent_len": 36.6, "micro_sent_pct": 14.4, "choppy_paras": 2.12, "punct_crutch": 9.6, "cold_opener_pct": 33.3, "wilcoxon_p": 0.007476305615692088, "wlt": "13/0/27"}, {"slug": "os10_hexiecs_talk_normal", "group": "OpenSource Skill", "is_os": true, "display_name": "hexiecs/talk-normal", "repo": "hexiecs/talk-normal", "url": "https://github.com/hexiecs/talk-normal", "stars": 1900, "lang_scope": "中英双语", "lang_group": "zh", "has_script": false, "artifacts": "skill/SKILL.md + prompt.md", "paradigm": "高压缩比去客服腔与废话", "dsb": 41.13, "delta": -4.94, "read100": 41.71, "fact": 96.1, "pass85": 90.0, "g0": 17.86, "g1": 85.66, "g2": 43.46, "g3": 17.55, "mean_sent_len": 40.0, "micro_sent_pct": 11.3, "choppy_paras": 2.1, "punct_crutch": 13.6, "cold_opener_pct": 30.6, "wilcoxon_p": 0.00227921905626677, "wlt": "11/0/29"}, {"slug": "os13_qu_ai_wei", "group": "OpenSource Skill", "is_os": true, "display_name": "LifelongLazyLearner/qu-ai-wei", "repo": "LifelongLazyLearner/qu-ai-wei", "url": "https://github.com/LifelongLazyLearner/qu-ai-wei", "stars": 1067, "lang_scope": "中文原生", "lang_group": "zh", "has_script": false, "artifacts": "SKILL.md + editing-boundaries / pattern-catalog / whitelists.md", "paradigm": "简体中文句段信息架构重建", "dsb": 41.02, "delta": -5.05, "read100": 41.24, "fact": 97.5, "pass85": 95.0, "g0": 23.64, "g1": 85.44, "g2": 35.35, "g3": 19.66, "mean_sent_len": 38.5, "micro_sent_pct": 12.7, "choppy_paras": 2.1, "punct_crutch": 12.43, "cold_opener_pct": 34.4, "wilcoxon_p": 0.03097046168477391, "wlt": "13/0/27"}, {"slug": "os12_orange2ai_renwei", "group": "OpenSource Skill", "is_os": true, "display_name": "orange2ai/renwei-writing (人味儿)", "repo": "orange2ai/renwei-writing", "url": "https://github.com/orange2ai/renwei-writing", "stars": 1142, "lang_scope": "中文原生", "lang_group": "zh", "has_script": false, "artifacts": "SKILL.md + references/post-edit-checklist.md", "paradigm": "保住作者存在感 + 事后检查清单", "dsb": 40.7, "delta": -5.38, "read100": 40.73, "fact": 98.6, "pass85": 97.5, "g0": 18.78, "g1": 85.43, "g2": 38.72, "g3": 19.86, "mean_sent_len": 39.0, "micro_sent_pct": 11.3, "choppy_paras": 1.93, "punct_crutch": 11.28, "cold_opener_pct": 30.5, "wilcoxon_p": 0.0005112448739843284, "wlt": "10/1/29"}, {"slug": "os06_conorbronsdon_avoid_ai", "group": "OpenSource Skill", "is_os": true, "display_name": "conorbronsdon/avoid-ai-writing", "repo": "conorbronsdon/avoid-ai-writing", "url": "https://github.com/conorbronsdon/avoid-ai-writing", "stars": 6657, "lang_scope": "Global EN", "lang_group": "en", "has_script": false, "artifacts": "SKILL.md", "paradigm": "审计+重写双阶段清单", "dsb": 38.57, "delta": -7.5, "read100": 39.19, "fact": 96.8, "pass85": 95.0, "g0": 18.35, "g1": 84.31, "g2": 32.38, "g3": 19.26, "mean_sent_len": 38.8, "micro_sent_pct": 13.0, "choppy_paras": 1.82, "punct_crutch": 12.94, "cold_opener_pct": 34.3, "wilcoxon_p": 0.00029818139228154905, "wlt": "11/0/29"}, {"slug": "os11_hylarucoder_remover", "group": "OpenSource Skill", "is_os": true, "display_name": "hylarucoder/ai-flavor-remover", "repo": "hylarucoder/ai-flavor-remover", "url": "https://github.com/hylarucoder/ai-flavor-remover", "stars": 1223, "lang_scope": "中文原生", "lang_group": "zh", "has_script": false, "artifacts": "README.md", "paradigm": "面向压低检测器率的互动感重写", "dsb": 38.51, "delta": -7.56, "read100": 38.67, "fact": 96.4, "pass85": 95.0, "g0": 19.49, "g1": 89.29, "g2": 29.47, "g3": 15.79, "mean_sent_len": 38.6, "micro_sent_pct": 12.5, "choppy_paras": 2.5, "punct_crutch": 13.23, "cold_opener_pct": 33.0, "wilcoxon_p": 0.00899504264089046, "wlt": "14/0/26"}, {"slug": "os14_oubigfa_de_ai_booster", "group": "OpenSource Skill", "is_os": true, "display_name": "OUBIGFA/de-AI-writing (v2.1)", "repo": "OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL", "url": "https://github.com/OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL", "stars": 1041, "lang_scope": "中文原生", "lang_group": "zh", "has_script": false, "artifacts": "de-AI-writing/SKILL.md + ai-trace-index / discourse-pass.md", "paradigm": "7 篇真实作者提炼多维扫描改写", "dsb": 36.45, "delta": -9.63, "read100": 36.61, "fact": 96.8, "pass85": 95.0, "g0": 18.22, "g1": 88.61, "g2": 24.66, "g3": 14.29, "mean_sent_len": 37.6, "micro_sent_pct": 12.2, "choppy_paras": 2.38, "punct_crutch": 11.6, "cold_opener_pct": 32.6, "wilcoxon_p": 0.0002056040604459867, "wlt": "8/1/31"}, {"slug": "os08_nanako_sepia", "group": "OpenSource Skill", "is_os": true, "display_name": "Nanako0129/sepia", "repo": "Nanako0129/sepia", "url": "https://github.com/Nanako0129/sepia", "stars": 4079, "lang_scope": "多语种 (含简中专章)", "lang_group": "zh", "has_script": false, "artifacts": "skills/sepia/SKILL.md + references/languages/zh.md", "paradigm": "StoryScope 叙事修复 + 分体裁路由", "dsb": 36.09, "delta": -9.98, "read100": 36.19, "fact": 95.7, "pass85": 92.5, "g0": 17.63, "g1": 88.14, "g2": 23.25, "g3": 15.35, "mean_sent_len": 36.2, "micro_sent_pct": 15.5, "choppy_paras": 2.45, "punct_crutch": 13.27, "cold_opener_pct": 37.5, "wilcoxon_p": 0.008263762760179816, "wlt": "14/0/26"}, {"slug": "os07_khazix_human_writing", "group": "OpenSource Skill", "is_os": true, "display_name": "KKKKhazix/human-writing (卡兹克)", "repo": "KKKKhazix/human-writing", "url": "https://github.com/KKKKhazix/human-writing", "stars": 4941, "lang_scope": "中文原生 (脚本+心法)", "lang_group": "zh", "has_script": true, "artifacts": "scripts/check_prose.py + SKILL.md + revision.md", "paradigm": "check_prose.py 诊断 + 活人感叙事改稿", "dsb": 35.2, "delta": -10.88, "read100": 35.23, "fact": 98.6, "pass85": 97.5, "g0": 18.29, "g1": 83.24, "g2": 22.52, "g3": 16.74, "mean_sent_len": 34.8, "micro_sent_pct": 16.4, "choppy_paras": 2.05, "punct_crutch": 4.01, "cold_opener_pct": 38.5, "wilcoxon_p": 0.0003072968849787601, "wlt": "10/0/30"}, {"slug": "s2_taboo_checklist", "group": "Internal Baseline", "is_os": false, "display_name": "s2 禁词与短句清单", "repo": "", "url": "", "stars": 0, "lang_scope": "中文原生", "lang_group": "internal", "has_script": false, "artifacts": "Built-in", "paradigm": "禁用连接词/破折号 + 强制短句", "dsb": 34.12, "delta": -11.95, "read100": 34.18, "fact": 98.2, "pass85": 97.5, "g0": 13.87, "g1": 82.68, "g2": 24.19, "g3": 15.76, "mean_sent_len": 28.3, "micro_sent_pct": 24.4, "choppy_paras": 2.38, "punct_crutch": 4.15, "cold_opener_pct": 48.6, "wilcoxon_p": 0.00021920151448284741, "wlt": "9/0/31"}, {"slug": "os03_hardikpandya_stop_slop", "group": "OpenSource Skill", "is_os": true, "display_name": "hardikpandya/stop-slop", "repo": "hardikpandya/stop-slop", "url": "https://github.com/hardikpandya/stop-slop", "stars": 19563, "lang_scope": "Global EN", "lang_group": "en", "has_script": false, "artifacts": "SKILL.md + references/{phrases,structures}.md", "paradigm": "极简去填充词与被动句", "dsb": 31.27, "delta": -14.81, "read100": 31.7, "fact": 95.7, "pass85": 87.5, "g0": 11.88, "g1": 83.84, "g2": 22.35, "g3": 7.0, "mean_sent_len": 32.0, "micro_sent_pct": 18.9, "choppy_paras": 2.8, "punct_crutch": 12.24, "cold_opener_pct": 34.4, "wilcoxon_p": 1.5435380191775039e-06, "wlt": "7/0/33"}, {"slug": "s4_colloquial_persona", "group": "Internal Baseline", "is_os": false, "display_name": "s4 口语人设重写", "repo": "", "url": "", "stars": 0, "lang_scope": "中文原生", "lang_group": "internal", "has_script": false, "artifacts": "Built-in", "paradigm": "强口语语气词与聊天感重写", "dsb": 18.19, "delta": -27.88, "read100": 18.45, "fact": 96.4, "pass85": 95.0, "g0": 18.12, "g1": 24.36, "g2": 11.4, "g3": 18.89, "mean_sent_len": 38.1, "micro_sent_pct": 13.4, "choppy_paras": 0.62, "punct_crutch": 10.28, "cold_opener_pct": 29.3, "wilcoxon_p": 3.4169337086959385e-06, "wlt": "5/0/35"}];
+    const LOCALGATE_PLUGINS = [{"repo": "op7418/Humanizer-zh", "label": "op7418/Humanizer-zh（归藏汉化版）", "stars": 24774, "before": 44.01, "after": 44.76, "gain": 0.75}, {"repo": "larashero3-dotcom/lieflat-less-ai-tone", "label": "larashero3-dotcom/lieflat-less-ai-tone", "stars": 10445, "before": 43.82, "after": 45.1, "gain": 1.28}, {"repo": "blader/humanizer", "label": "blader/humanizer（全球星标第 1）", "stars": 79269, "before": 42.04, "after": 45.79, "gain": 3.75}, {"repo": "KKKKhazix/human-writing", "label": "KKKKhazix/human-writing（卡兹克）", "stars": 4941, "before": 35.2, "after": 46.08, "gain": 10.88}];
 
     let currentFilter = 'ALL';
     let sortCol = 'dsb';
@@ -550,7 +758,7 @@
       });
     });
 
-    document.querySelectorAll('#lb-table th').forEach(th => {
+    document.querySelectorAll('#lb-table th.sortable').forEach(th => {
       th.addEventListener('click', () => {
         const col = th.dataset.col;
         if (!col || col === 'rank') return;
@@ -566,9 +774,10 @@
         const isOfficial = r.method.includes('ReaderSim v2.1');
         return `<tr style="${isOfficial ? 'background:#eff6ff;font-weight:700;' : ''}">
           <td>#${idx + 1}</td>
+          <td><span class="fam-tag ${isOfficial ? 'tag-ours' : 'tag-base'}">${r.category}</span></td>
           <td>${r.method}</td>
-          <td>${r.internal_blind_acc_pct.toFixed(1)}%</td>
-          <td>${r.subtle_hard_acc_pct.toFixed(1)}%</td>
+          <td>${r.r1_r6_blind_acc_pct.toFixed(1)}%</td>
+          <td>${r.r5_r6_hard_acc_pct.toFixed(1)}%</td>
           <td>${r.register_immunity_all_pct.toFixed(1)}%</td>
           <td>${r.register_immunity_g1_gov_pct.toFixed(1)}%</td>
           <td>${r.rule_hack_120_acc_pct.toFixed(1)}%</td>
@@ -605,9 +814,133 @@
       }).join('');
     }
 
+    let exp4Filter = 'ALL';
+    let exp4SortCol = 'dsb';
+    let exp4SortAsc = false;
+
+    function fmtP(p) {
+      if (p === null || p === undefined) return '—';
+      if (p < 1e-4) return '<1e-4';
+      return p.toFixed(4);
+    }
+
+    function renderExp4() {
+      const tbody = document.getElementById('exp4-tbody');
+      let rows = EXP4.filter(r => {
+        if (exp4Filter === 'ALL') return true;
+        if (exp4Filter === 'os_only') return r.is_os;
+        if (exp4Filter === 'zh') return r.is_os && r.lang_group === 'zh';
+        if (exp4Filter === 'en') return r.is_os && r.lang_group === 'en';
+        if (exp4Filter === 'script') return r.is_os && r.has_script;
+        return true;
+      });
+
+      rows = [...rows].sort((a, b) => {
+        const va = a[exp4SortCol] ?? -999;
+        const vb = b[exp4SortCol] ?? -999;
+        if (typeof va === 'string') return exp4SortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return exp4SortAsc ? va - vb : vb - va;
+      });
+
+      tbody.innerHTML = rows.map((r, idx) => {
+        let rowCls = '';
+        if (r.group === 'Ours') rowCls = 'row-ours';
+        else if (r.group === 'Baseline') rowCls = 'row-baseline';
+        else if (r.is_os && r.delta > 0) rowCls = 'row-pos-os';
+
+        let tagCls = 'tag-internal';
+        let tagLabel = 'Internal';
+        if (r.group === 'Ours') { tagCls = 'tag-ours'; tagLabel = 'Ours'; }
+        else if (r.is_os) { tagCls = 'tag-os'; tagLabel = 'OpenSource'; }
+        else if (r.group === 'Baseline') { tagCls = 'tag-base'; tagLabel = 'Baseline'; }
+
+        const nameHtml = r.is_os
+          ? `<a class="repo-link" href="${r.url}" target="_blank" rel="noopener">${r.display_name}<span class="ext-arrow">↗</span></a>`
+          : `<strong>${r.display_name}</strong>`;
+        const starsHtml = r.stars > 0 ? `<span class="star-pill">★ ${r.stars.toLocaleString()}</span>` : '—';
+        const deltaStr = r.slug === 's1_vanilla' ? '0.00 (基准)' : (r.delta >= 0 ? '+' + r.delta.toFixed(2) : r.delta.toFixed(2));
+        const deltaColor = r.delta > 0 ? '#047857' : (r.delta < 0 ? '#be123c' : '#475569');
+        const pct = Math.min(100, Math.max(0, (r.dsb / 55) * 100)).toFixed(1);
+
+        return `<tr class="${rowCls}">
+          <td>#${idx + 1}</td>
+          <td><span class="fam-tag ${tagCls}">${tagLabel}</span></td>
+          <td>${nameHtml}</td>
+          <td>${starsHtml}</td>
+          <td>${r.paradigm}</td>
+          <td>
+            <div class="score-bar-wrap">
+              <strong>${r.dsb.toFixed(2)}</strong>
+              <div class="score-bar"><div class="score-bar-fill" style="width:${pct}%;background:${r.delta >= 0 ? '#047857' : '#1d4ed8'}"></div></div>
+            </div>
+          </td>
+          <td style="color:${deltaColor};font-weight:700">${deltaStr}</td>
+          <td>${r.fact.toFixed(1)}%</td>
+          <td>${r.pass85.toFixed(1)}%</td>
+          <td>${r.mean_sent_len.toFixed(1)}</td>
+          <td>${r.micro_sent_pct.toFixed(1)}%</td>
+          <td>${r.punct_crutch.toFixed(2)}</td>
+          <td>${r.cold_opener_pct.toFixed(1)}%</td>
+          <td>${fmtP(r.wilcoxon_p)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.querySelectorAll('#exp4-filters .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#exp4-filters .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        exp4Filter = btn.dataset.filter;
+        renderExp4();
+      });
+    });
+
+    document.querySelectorAll('#exp4-table th.sortable').forEach(th => {
+      th.addEventListener('click', () => {
+        const col = th.dataset.col;
+        if (!col) return;
+        if (exp4SortCol === col) exp4SortAsc = !exp4SortAsc;
+        else { exp4SortCol = col; exp4SortAsc = false; }
+        renderExp4();
+      });
+    });
+
+    function renderLocalGate() {
+      const grid = document.getElementById('localgate-grid');
+      grid.innerHTML = LOCALGATE_PLUGINS.map(p => `
+        <div class="plugin-card">
+          <div class="plugin-title"><a class="repo-link" href="https://github.com/${p.repo}" target="_blank" rel="noopener">${p.label} ↗</a></div>
+          <div class="plugin-score">${p.before.toFixed(2)} → ${p.after.toFixed(2)}（+${p.gain.toFixed(2)} 分）</div>
+          <div class="plugin-sub">GitHub ★ ${p.stars.toLocaleString()} · 仅外挂零泄漏 LocalGate 越界回滚</div>
+        </div>
+      `).join('');
+    }
+
+    function renderOsRefs() {
+      const grid = document.getElementById('os-ref-grid');
+      const osOnly = EXP4.filter(r => r.is_os).sort((a, b) => b.stars - a.stars);
+      grid.innerHTML = osOnly.map((r, i) => `
+        <div class="ref-card">
+          <div class="ref-head">
+            <a class="repo-link" href="${r.url}" target="_blank" rel="noopener">[${i + 1}] ${r.repo} ↗</a>
+            <span class="star-pill">★ ${r.stars.toLocaleString()}</span>
+          </div>
+          <div class="ref-url">${r.url}</div>
+          <div class="ref-meta"><strong>定位（${r.lang_scope}）：</strong>${r.paradigm}</div>
+          <div class="ref-meta"><strong>评测加载件：</strong><code>${r.artifacts}</code></div>
+          <div class="ref-score" style="color:${r.delta >= 0 ? '#047857' : '#be123c'}">
+            Exp 4 实测：DSB ${r.dsb.toFixed(2)}（${r.delta >= 0 ? '+' : ''}${r.delta.toFixed(2)} vs. 直出 46.08）· 事实 ${r.fact.toFixed(1)}%
+          </div>
+        </div>
+      `).join('');
+    }
+
     renderLeaderboard();
     renderExp1();
     renderExp3();
+    renderExp4();
+    renderLocalGate();
+    renderOsRefs();
   </script>
 </body>
 </html>

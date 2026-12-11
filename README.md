@@ -139,24 +139,24 @@ $$\mathrm{DSB} = M_{\text{fact}} \times M_{\text{len}} \times \mathrm{Readabilit
 | 总排名 | 类别 | Skill / 策略名称 | GitHub Stars | 路线定位 | **DSB 总分** ↑ | $\Delta\text{DSB}$ | 可读分 ↑ | 事实保留率 (%) ↑ | 85% 红线 (%) ↑ | 平均句长 (字) | 微短句率 (%) | 标点拐杖 (‰) | 高冷金句率 (%) | Wilcoxon $p$ |
 |:---:|:---:|:---|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **1** | **Ours** | **`s6` 双边处方 + 局部守恒门禁 (Ours)** | — | **段落级确定性处方 + 事实与句长回滚门禁** | **46.82** | **+0.74** | **46.90** | **99.3** | **97.5** | 39.3 | **10.3%** | **7.22** | 30.2% | 0.7390 |
-| **2** | **OpenSource** | **`MrGeDiao/shuorenhua` (说人话)** | ★ 3,039 | **保事实剥除包装语与翻译腔（不强制短句）** | **46.25** | **+0.18** | **46.33** | **99.3** | **97.5** | 42.5 | 10.6% | 13.39 | 29.7% | 0.6782 |
+| **2** | **OpenSource** | **[`MrGeDiao/shuorenhua`](https://github.com/MrGeDiao/shuorenhua) (说人话)** | ★ 3,039 | **保事实剥除包装语与翻译腔（不强制短句）** | **46.25** | **+0.18** | **46.33** | **99.3** | **97.5** | 42.5 | 10.6% | 13.39 | 29.7% | 0.6782 |
 | 3 | Baseline | **`s1` 直出基线 (Vanilla)** | — | 零干预原生直出 | **46.08** | 0.00 | 46.16 | **99.3** | **97.5** | 43.0 | 10.6% | 13.18 | 29.1% | — |
-| 4 | OpenSource | `op7418/Humanizer-zh` (归藏汉化版) | ★ 24,774 | 三级优先级（保事实优先）+ 中文模板清理 | 44.01 | -2.06 | 44.08 | 98.6 | **97.5** | 41.2 | 10.9% | 13.01 | 28.9% | 0.0524 |
-| 5 | OpenSource | `larashero3-dotcom/lieflat-less-ai-tone` | ★ 10,445 | `detect.py` 520万字语料检测 + 白名单最小改写 | 43.82 | -2.25 | 43.88 | **99.3** | **97.5** | 40.0 | 12.0% | 8.10 | 29.2% | 0.0026 |
+| 4 | OpenSource | [`op7418/Humanizer-zh`](https://github.com/op7418/Humanizer-zh) (归藏汉化版) | ★ 24,774 | 三级优先级（保事实优先）+ 中文模板清理 | 44.01 | -2.06 | 44.08 | 98.6 | **97.5** | 41.2 | 10.9% | 13.01 | 28.9% | 0.0524 |
+| 5 | OpenSource | [`larashero3-dotcom/lieflat-less-ai-tone`](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) | ★ 10,445 | `detect.py` 520万字语料检测 + 白名单最小改写 | 43.82 | -2.25 | 43.88 | **99.3** | **97.5** | 40.0 | 12.0% | 8.10 | 29.2% | 0.0026 |
 | 6 | Internal | `s3` 同体裁真人范文模仿 | — | 外部同语域真人范文 In-Context 模仿 | 43.22 | -2.86 | 43.44 | 97.5 | **97.5** | 39.7 | 11.3% | 9.95 | 31.2% | 0.7446 |
 | 7 | Internal | `s5` 两轮无门禁全文自反思 | — | 两轮全文自审重写 | 42.13 | -3.95 | 42.71 | 96.4 | 90.0 | 38.1 | 11.8% | 14.21 | 35.2% | 0.0368 |
-| 8 | OpenSource | `blader/humanizer` (全球第 1 原版) | ★ 79,269 | Wikipedia 24 类 AI 痕迹清单 | 42.04 | -4.03 | 42.70 | 95.7 | 87.5 | 38.5 | 12.4% | 10.61 | 30.4% | 0.0321 |
-| 9 | OpenSource | `petergyang/no-ai-slop` | ★ 14,158 | 20+ 高频 Slop 句式剥离 | 41.85 | -4.23 | 41.95 | 97.9 | **97.5** | 36.6 | 14.4% | 9.60 | 33.3% | 0.0075 |
-| 10 | OpenSource | `hexiecs/talk-normal` | ★ 1,900 | 高压缩比去客服腔与废话 | 41.13 | -4.94 | 41.71 | 96.1 | 90.0 | 40.0 | 11.3% | 13.60 | 30.6% | 0.0023 |
-| 11 | OpenSource | `LifelongLazyLearner/qu-ai-wei` | ★ 1,067 | 简体中文句段信息架构重建 | 41.02 | -5.05 | 41.24 | 97.5 | 95.0 | 38.5 | 12.7% | 12.43 | 34.4% | 0.0310 |
-| 12 | OpenSource | `orange2ai/renwei-writing` (人味儿) | ★ 1,142 | 保住作者存在感 + 事后检查清单 | 40.70 | -5.38 | 40.73 | 98.6 | **97.5** | 39.0 | 11.3% | 11.28 | 30.5% | 0.0005 |
-| 13 | OpenSource | `conorbronsdon/avoid-ai-writing` | ★ 6,657 | 审计 + 重写双阶段清单 | 38.57 | -7.50 | 39.19 | 96.8 | 95.0 | 38.8 | 13.0% | 12.94 | 34.3% | 0.0003 |
-| 14 | OpenSource | `hylarucoder/ai-flavor-remover` | ★ 1,223 | 面向压低检测器率的互动感重写 | 38.51 | -7.56 | 38.67 | 96.4 | 95.0 | 38.6 | 12.5% | 13.23 | 33.0% | 0.0090 |
-| 15 | OpenSource | `OUBIGFA/de-AI-writing` (v2.1) | ★ 1,041 | 7 篇真实作者提炼多维扫描改写 | 36.45 | -9.63 | 36.61 | 96.8 | 95.0 | 37.6 | 12.2% | 11.60 | 32.6% | 0.0002 |
-| 16 | OpenSource | `Nanako0129/sepia` | ★ 4,079 | `StoryScope` 叙事修复 + 分体裁路由 | 36.09 | -9.98 | 36.19 | 95.7 | 92.5 | 36.2 | 15.5% | 13.27 | 37.5% | 0.0083 |
-| 17 | OpenSource | `KKKKhazix/human-writing` (卡兹克) | ★ 4,941 | `check_prose.py` 诊断 + 活人感叙事改稿 | 35.20 | -10.88 | 35.23 | 98.6 | **97.5** | 34.8 | 16.4% | 4.01 | 38.5% | 0.0003 |
+| 8 | OpenSource | [`blader/humanizer`](https://github.com/blader/humanizer) (全球第 1 原版) | ★ 79,269 | Wikipedia 24 类 AI 痕迹清单 | 42.04 | -4.03 | 42.70 | 95.7 | 87.5 | 38.5 | 12.4% | 10.61 | 30.4% | 0.0321 |
+| 9 | OpenSource | [`petergyang/no-ai-slop`](https://github.com/petergyang/no-ai-slop) | ★ 14,158 | 20+ 高频 Slop 句式剥离 | 41.85 | -4.23 | 41.95 | 97.9 | **97.5** | 36.6 | 14.4% | 9.60 | 33.3% | 0.0075 |
+| 10 | OpenSource | [`hexiecs/talk-normal`](https://github.com/hexiecs/talk-normal) | ★ 1,900 | 高压缩比去客服腔与废话 | 41.13 | -4.94 | 41.71 | 96.1 | 90.0 | 40.0 | 11.3% | 13.60 | 30.6% | 0.0023 |
+| 11 | OpenSource | [`LifelongLazyLearner/qu-ai-wei`](https://github.com/LifelongLazyLearner/qu-ai-wei) | ★ 1,067 | 简体中文句段信息架构重建 | 41.02 | -5.05 | 41.24 | 97.5 | 95.0 | 38.5 | 12.7% | 12.43 | 34.4% | 0.0310 |
+| 12 | OpenSource | [`orange2ai/renwei-writing`](https://github.com/orange2ai/renwei-writing) (人味儿) | ★ 1,142 | 保住作者存在感 + 事后检查清单 | 40.70 | -5.38 | 40.73 | 98.6 | **97.5** | 39.0 | 11.3% | 11.28 | 30.5% | 0.0005 |
+| 13 | OpenSource | [`conorbronsdon/avoid-ai-writing`](https://github.com/conorbronsdon/avoid-ai-writing) | ★ 6,657 | 审计 + 重写双阶段清单 | 38.57 | -7.50 | 39.19 | 96.8 | 95.0 | 38.8 | 13.0% | 12.94 | 34.3% | 0.0003 |
+| 14 | OpenSource | [`hylarucoder/ai-flavor-remover`](https://github.com/hylarucoder/ai-flavor-remover) | ★ 1,223 | 面向压低检测器率的互动感重写 | 38.51 | -7.56 | 38.67 | 96.4 | 95.0 | 38.6 | 12.5% | 13.23 | 33.0% | 0.0090 |
+| 15 | OpenSource | [`OUBIGFA/de-AI-writing`](https://github.com/OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL) (v2.1) | ★ 1,041 | 7 篇真实作者提炼多维扫描改写 | 36.45 | -9.63 | 36.61 | 96.8 | 95.0 | 37.6 | 12.2% | 11.60 | 32.6% | 0.0002 |
+| 16 | OpenSource | [`Nanako0129/sepia`](https://github.com/Nanako0129/sepia) | ★ 4,079 | `StoryScope` 叙事修复 + 分体裁路由 | 36.09 | -9.98 | 36.19 | 95.7 | 92.5 | 36.2 | 15.5% | 13.27 | 37.5% | 0.0083 |
+| 17 | OpenSource | [`KKKKhazix/human-writing`](https://github.com/KKKKhazix/human-writing) (卡兹克) | ★ 4,941 | `check_prose.py` 诊断 + 活人感叙事改稿 | 35.20 | -10.88 | 35.23 | 98.6 | **97.5** | 34.8 | 16.4% | 4.01 | 38.5% | 0.0003 |
 | 18 | Internal | `s2` 禁词与短句清单 | — | 禁用连接词/破折号 + 强制短句 | 34.12 | -11.95 | 34.18 | 98.2 | **97.5** | 28.3 | 24.4% | 4.15 | 48.6% | 0.0002 |
-| 19 | OpenSource | `hardikpandya/stop-slop` | ★ 19,563 | 极简去填充词与被动句 | 31.27 | -14.81 | 31.70 | 95.7 | 87.5 | 32.0 | 18.9% | 12.24 | 34.4% | <1e-4 |
+| 19 | OpenSource | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | ★ 19,563 | 极简去填充词与被动句 | 31.27 | -14.81 | 31.70 | 95.7 | 87.5 | 32.0 | 18.9% | 12.24 | 34.4% | <1e-4 |
 | 20 | Internal | `s4` 口语人设重写 | — | 强口语语气词与聊天感重写 | 18.19 | -27.88 | 18.45 | 96.4 | 95.0 | 38.1 | 13.4% | 10.28 | 29.3% | <1e-4 |
 
 ![14 款高星开源去 AI 味 Skill 同底座评测总榜与打地鼠代偿相空间诊断](docs/assets/fig5_opensource_skills_comparison.png)
