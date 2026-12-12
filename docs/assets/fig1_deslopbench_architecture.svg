@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-12T10:58:21.397692</dc:date>
+    <dc:date>2026-12-12T12:38:10.211358</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 20.592 75.9456 20.592 84.816
 L 20.592 342.612 
 Q 20.592 351.4824 29.52 351.4824 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #eff6ff; stroke: #2563eb; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 29.52 112.536 
@@ -53,7 +53,7 @@ Q 21.708 77.0544 21.708 84.816
 L 21.708 104.7744 
 Q 21.708 112.536 29.52 112.536 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #1d4ed8"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #1d4ed8"/>
    </g>
    <g id="patch_4">
     <path d="M 266.67 222.3072 
@@ -66,7 +66,7 @@ Q 257.742 75.9456 257.742 84.816
 L 257.742 213.4368 
 Q 257.742 222.3072 266.67 222.3072 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #f0fdfa; stroke: #0d9488; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 266.67 112.536 
@@ -79,7 +79,7 @@ Q 258.858 77.0544 258.858 84.816
 L 258.858 104.7744 
 Q 258.858 112.536 266.67 112.536 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #0f766e"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #0f766e"/>
    </g>
    <g id="patch_6">
     <path d="M 266.67 351.4824 
@@ -92,7 +92,7 @@ Q 257.742 232.8408 257.742 241.7112
 L 257.742 342.612 
 Q 257.742 351.4824 266.67 351.4824 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #fffbeb; stroke: #d97706; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 266.67 269.4312 
@@ -105,7 +105,7 @@ Q 258.858 233.9496 258.858 241.7112
 L 258.858 261.6696 
 Q 258.858 269.4312 266.67 269.4312 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #b45309"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #b45309"/>
    </g>
    <g id="patch_8">
     <path d="M 662.85 351.4824 
@@ -118,7 +118,7 @@ Q 653.922 75.9456 653.922 84.816
 L 653.922 342.612 
 Q 653.922 351.4824 662.85 351.4824 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #f5f3ff; stroke: #7c3aed; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 662.85 112.536 
@@ -131,7 +131,7 @@ Q 655.038 77.0544 655.038 84.816
 L 655.038 104.7744 
 Q 655.038 112.536 662.85 112.536 
 z
-" clip-path="url(#p78a7232a87)" style="fill: #6d28d9"/>
+" clip-path="url(#pdf8beaa6d7)" style="fill: #6d28d9"/>
    </g>
    <g id="text_1">
     <!-- DeSlopBench：面向中文多语域认知可读性与防刷分评测的双轴基准架构 -->
@@ -1974,8 +1974,8 @@ z
     </g>
    </g>
    <g id="text_2">
-    <!-- Zero-Plagiarism Blind Fact Briefs (4 Registers × 20 Tasks)  ×  Genre-Agnostic Cognitive ReaderSim v2.1  ×  Deterministic Factual Anchor Gate -->
-    <g style="fill: #475569" transform="translate(91.234797 55.948394) scale(0.098 -0.098)">
+    <!-- Zero-Plagiarism Blind Fact Briefs (4 Registers × 20 Tasks)  ×  Genre-Agnostic Cognitive ReaderSim  ×  Deterministic Factual Anchor Gate -->
+    <g style="fill: #475569" transform="translate(103.147156 55.948394) scale(0.098 -0.098)">
      <defs>
       <path id="HiraginoSansGB-W3-3b" d="M 4077 531 
 C 3840 499 3629 486 3328 486 
@@ -2704,28 +2704,6 @@ C 3200 4026 3251 3898 3302 3642
 L 3840 3718 
 z
 " transform="scale(0.015625)"/>
-      <path id="HiraginoSansGB-W3-f" d="M 448 672 
-L 448 38 
-L 1082 38 
-L 1082 672 
-L 448 672 
-z
-" transform="scale(0.015625)"/>
-      <path id="HiraginoSansGB-W3-12" d="M 1030 4429 
-C 1216 4454 1382 4467 1587 4467 
-L 1933 4467 
-L 1933 762 
-C 1933 467 1920 262 1882 38 
-L 2490 38 
-C 2451 275 2438 461 2438 762 
-L 2438 3872 
-C 2438 4218 2458 4544 2496 4934 
-C 2285 4909 2182 4902 1965 4902 
-L 1562 4902 
-C 1318 4902 1197 4909 1030 4934 
-L 1030 4429 
-z
-" transform="scale(0.015625)"/>
       <path id="HiraginoSansGB-W3-25" d="M 544 781 
 C 544 461 531 269 493 19 
 C 717 32 890 38 1197 38 
@@ -2894,48 +2872,43 @@ z
      <use xlink:href="#HiraginoSansGB-W3-4a" transform="translate(4871.890625 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-4e" transform="translate(4895.6875 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(4988.78125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-57" transform="translate(5022.078125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-13" transform="translate(5076.484375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-f" transform="translate(5142.1875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-12" transform="translate(5166.1875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5231.890625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5265.1875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-80" transform="translate(5298.484375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5398.484375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5431.78125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-25" transform="translate(5465.078125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-46" transform="translate(5540.875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(5599.671875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-46" transform="translate(5638.875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-53" transform="translate(5697.671875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-4e" transform="translate(5740.671875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-4a" transform="translate(5833.765625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-4f" transform="translate(5857.5625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-4a" transform="translate(5919.359375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-54" transform="translate(5943.15625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(5996.859375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-4a" transform="translate(6036.0625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-44" transform="translate(6059.859375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(6117.65625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-27" transform="translate(6150.953125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-42" transform="translate(6211.15625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-44" transform="translate(6268.65625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(6326.453125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-56" transform="translate(6365.65625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-42" transform="translate(6427.453125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-4d" transform="translate(6484.953125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(6508.15625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-22" transform="translate(6541.453125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-4f" transform="translate(6616.453125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-44" transform="translate(6678.25 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-49" transform="translate(6736.046875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-50" transform="translate(6797.75 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-53" transform="translate(6860.25 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(6903.25 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-28" transform="translate(6936.546875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-42" transform="translate(7011.953125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(7069.453125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-46" transform="translate(7108.65625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5022.078125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-80" transform="translate(5055.375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5155.375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5188.671875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-25" transform="translate(5221.96875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-46" transform="translate(5297.765625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(5356.5625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-46" transform="translate(5395.765625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-53" transform="translate(5454.5625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-4e" transform="translate(5497.5625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-4a" transform="translate(5590.65625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-4f" transform="translate(5614.453125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-4a" transform="translate(5676.25 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-54" transform="translate(5700.046875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(5753.75 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-4a" transform="translate(5792.953125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-44" transform="translate(5816.75 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(5874.546875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-27" transform="translate(5907.84375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-42" transform="translate(5968.046875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-44" transform="translate(6025.546875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(6083.34375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-56" transform="translate(6122.546875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-42" transform="translate(6184.34375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-4d" transform="translate(6241.84375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(6265.046875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-22" transform="translate(6298.34375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-4f" transform="translate(6373.34375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-44" transform="translate(6435.140625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-49" transform="translate(6492.9375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-50" transform="translate(6554.640625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-53" transform="translate(6617.140625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(6660.140625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-28" transform="translate(6693.4375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-42" transform="translate(6768.84375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-55" transform="translate(6826.34375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-46" transform="translate(6865.546875 0)"/>
     </g>
    </g>
    <g id="text_3">
@@ -5202,6 +5175,21 @@ z
     <!-- • G1 政务法规与技术手册 (20题) -->
     <g style="fill: #1e293b" transform="translate(33.984 179.676067) scale(0.088 -0.088)">
      <defs>
+      <path id="HiraginoSansGB-W3-12" d="M 1030 4429 
+C 1216 4454 1382 4467 1587 4467 
+L 1933 4467 
+L 1933 762 
+C 1933 467 1920 262 1882 38 
+L 2490 38 
+C 2451 275 2438 461 2438 762 
+L 2438 3872 
+C 2438 4218 2458 4544 2496 4934 
+C 2285 4909 2182 4902 1965 4902 
+L 1562 4902 
+C 1318 4902 1197 4909 1030 4934 
+L 1030 4429 
+z
+" transform="scale(0.015625)"/>
       <path id="HiraginoSansGB-W3-119f" d="M 5536 3795 
 C 5805 3795 5965 3789 6112 3763 
 L 6112 4192 
@@ -9067,6 +9055,13 @@ L 3091 486
 L 794 1792 
 z
 " transform="scale(0.015625)"/>
+      <path id="HiraginoSansGB-W3-f" d="M 448 672 
+L 448 38 
+L 1082 38 
+L 1082 672 
+L 448 672 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#HiraginoSansGB-W3-ae"/>
      <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(100 0)"/>
@@ -9897,8 +9892,8 @@ z
     </g>
    </g>
    <g id="text_9">
-    <!-- ② 轴一：内生语域自适应 ReaderSim v2.1 (冻结 5 成员) -->
-    <g style="fill: #ffffff" transform="translate(299.467094 98.526731) scale(0.106 -0.106)">
+    <!-- ② 轴一：内生语域自适应 ReaderSim (冻结 5 成员) -->
+    <g style="fill: #ffffff" transform="translate(313.501328 98.526731) scale(0.106 -0.106)">
      <defs>
       <path id="HiraginoSansGB-W6-e7" d="M 4019 365 
 C 4275 365 4493 352 4768 333 
@@ -10349,70 +10344,6 @@ C 442 410 429 198 397 -77
 L 1299 -77 
 z
 " transform="scale(0.015625)"/>
-      <path id="HiraginoSansGB-W6-57" d="M 2445 -77 
-C 2490 109 2509 166 2637 493 
-L 3622 2925 
-C 3744 3238 3821 3418 3910 3597 
-L 2938 3597 
-C 2912 3418 2880 3302 2778 3002 
-L 2125 1146 
-C 2080 1018 2029 858 1984 717 
-C 1946 851 1888 1043 1850 1146 
-L 1197 3002 
-C 1114 3238 1056 3456 1037 3597 
-L 58 3597 
-C 186 3328 288 3091 358 2925 
-L 1338 493 
-C 1466 173 1491 96 1530 -77 
-L 2445 -77 
-z
-" transform="scale(0.015625)"/>
-      <path id="HiraginoSansGB-W6-13" d="M 3226 -77 
-C 3635 -77 3891 -90 4192 -115 
-L 4192 730 
-C 3981 698 3661 678 3258 678 
-L 1466 678 
-C 1562 922 1638 1050 1830 1254 
-C 1990 1427 2310 1696 2592 1894 
-C 3424 2464 3488 2515 3667 2682 
-C 3981 2976 4122 3283 4122 3706 
-C 4122 4582 3430 5120 2310 5120 
-C 1670 5120 1165 4922 845 4550 
-C 608 4275 493 4013 403 3526 
-L 1318 3418 
-C 1363 3712 1408 3853 1517 4006 
-C 1677 4256 1958 4384 2330 4384 
-C 2874 4384 3213 4115 3213 3680 
-C 3213 3354 3034 3142 2445 2739 
-C 1805 2310 1613 2163 1389 1965 
-C 973 1587 685 1178 512 710 
-C 429 480 384 256 346 -109 
-C 570 -83 672 -77 1171 -77 
-L 3226 -77 
-z
-" transform="scale(0.015625)"/>
-      <path id="HiraginoSansGB-W6-f" d="M 1331 -77 
-L 1331 858 
-L 397 858 
-L 397 -77 
-L 1331 -77 
-z
-" transform="scale(0.015625)"/>
-      <path id="HiraginoSansGB-W6-12" d="M 2867 -77 
-C 2829 186 2816 416 2816 755 
-L 2816 3994 
-C 2816 4378 2829 4672 2867 5050 
-C 2637 5024 2541 5018 2214 5018 
-L 1626 5018 
-C 1325 5018 1184 5024 986 5056 
-L 986 4243 
-C 1222 4269 1408 4282 1645 4282 
-L 1952 4282 
-L 1952 755 
-C 1952 422 1939 173 1901 -77 
-L 2867 -77 
-z
-" transform="scale(0.015625)"/>
       <path id="HiraginoSansGB-W6-5f2" d="M 3712 2010 
 L 3712 301 
 C 3712 166 3699 154 3539 154 
@@ -10729,20 +10660,15 @@ z
      <use xlink:href="#HiraginoSansGB-W6-4a" transform="translate(1626.109375 0)"/>
      <use xlink:href="#HiraginoSansGB-W6-4e" transform="translate(1653.203125 0)"/>
      <use xlink:href="#HiraginoSansGB-W6-1" transform="translate(1754.203125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-57" transform="translate(1787.5 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-13" transform="translate(1849.59375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-f" transform="translate(1920.796875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-12" transform="translate(1947.796875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-1" transform="translate(2019 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-9" transform="translate(2052.296875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-5f2" transform="translate(2092.890625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-8b2" transform="translate(2192.890625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-1" transform="translate(2292.890625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-16" transform="translate(2326.1875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-1" transform="translate(2397.390625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-4ee" transform="translate(2430.6875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-10f4" transform="translate(2530.6875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W6-a" transform="translate(2630.6875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-9" transform="translate(1787.5 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-5f2" transform="translate(1828.09375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-8b2" transform="translate(1928.09375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-1" transform="translate(2028.09375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-16" transform="translate(2061.390625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-1" transform="translate(2132.59375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-4ee" transform="translate(2165.890625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-10f4" transform="translate(2265.890625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W6-a" transform="translate(2365.890625 0)"/>
     </g>
    </g>
    <g id="text_10">
@@ -22030,7 +21956,7 @@ z
      <use xlink:href="#HiraginoSansGB-W3-1012" transform="translate(1163.703125 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-11f" transform="translate(1263.703125 0)"/>
     </g>
-    <!--   高置信决胜一致率 83.3%–100% -->
+    <!--   高置信决胜一致率 86.8%–100% -->
     <g style="fill: #1e293b" transform="translate(667.314 191.644068) scale(0.088 -0.088)">
      <defs>
       <path id="HiraginoSansGB-W3-11c2" d="M 1363 122 
@@ -22437,9 +22363,9 @@ z
      <use xlink:href="#HiraginoSansGB-W3-a71" transform="translate(766.59375 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(866.59375 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-19" transform="translate(899.890625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-14" transform="translate(965.59375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-17" transform="translate(965.59375 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-f" transform="translate(1031.296875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-14" transform="translate(1055.296875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-19" transform="translate(1055.296875 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-6" transform="translate(1121 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-26b6" transform="translate(1208.90625 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-12" transform="translate(1308.90625 0)"/>
@@ -22816,7 +22742,7 @@ z
      <use xlink:href="#HiraginoSansGB-W3-80c" transform="translate(1329.296875 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-11f" transform="translate(1429.296875 0)"/>
     </g>
-    <!--   规则拦截 99.2%｜5大家族拦截 90.0% -->
+    <!--   规则拦截 100.0%｜5大家族拦截 91.7% -->
     <g style="fill: #1e293b" transform="translate(667.314 235.57936) scale(0.088 -0.088)">
      <defs>
       <path id="HiraginoSansGB-W3-9a4" d="M 4826 3936 
@@ -23015,33 +22941,6 @@ C 5069 4723 5184 4602 5485 4186
 L 5773 4403 
 z
 " transform="scale(0.015625)"/>
-      <path id="HiraginoSansGB-W3-1a" d="M 416 934 
-C 582 595 685 448 864 301 
-C 1139 70 1498 -45 1939 -45 
-C 2528 -45 2950 147 3270 550 
-C 3616 979 3802 1702 3802 2592 
-C 3802 3142 3744 3578 3616 3923 
-C 3373 4589 2784 4998 2067 4998 
-C 1018 4998 333 4333 333 3315 
-C 333 2861 493 2438 768 2163 
-C 1043 1888 1446 1741 1920 1741 
-C 2400 1741 2758 1882 3085 2189 
-C 3200 2310 3251 2374 3341 2547 
-C 3328 2221 3309 1958 3283 1798 
-C 3232 1498 3130 1184 3008 979 
-C 2771 576 2438 390 1978 390 
-C 1626 390 1350 493 1171 691 
-C 1069 800 1018 890 941 1101 
-L 416 934 
-z
-M 1978 2170 
-C 1280 2170 838 2624 838 3347 
-C 838 3597 902 3853 1005 4019 
-C 1216 4358 1600 4563 2022 4563 
-C 2707 4563 3219 4045 3219 3354 
-C 3219 2675 2688 2170 1978 2170 
-z
-" transform="scale(0.015625)"/>
       <path id="HiraginoSansGB-W3-161" d="M 3053 -493 
 L 3341 -493 
 L 3341 5357 
@@ -23202,6 +23101,33 @@ C 486 4038 691 4051 858 4051
 L 1011 4051 
 z
 " transform="scale(0.015625)"/>
+      <path id="HiraginoSansGB-W3-1a" d="M 416 934 
+C 582 595 685 448 864 301 
+C 1139 70 1498 -45 1939 -45 
+C 2528 -45 2950 147 3270 550 
+C 3616 979 3802 1702 3802 2592 
+C 3802 3142 3744 3578 3616 3923 
+C 3373 4589 2784 4998 2067 4998 
+C 1018 4998 333 4333 333 3315 
+C 333 2861 493 2438 768 2163 
+C 1043 1888 1446 1741 1920 1741 
+C 2400 1741 2758 1882 3085 2189 
+C 3200 2310 3251 2374 3341 2547 
+C 3328 2221 3309 1958 3283 1798 
+C 3232 1498 3130 1184 3008 979 
+C 2771 576 2438 390 1978 390 
+C 1626 390 1350 493 1171 691 
+C 1069 800 1018 890 941 1101 
+L 416 934 
+z
+M 1978 2170 
+C 1280 2170 838 2624 838 3347 
+C 838 3597 902 3853 1005 4019 
+C 1216 4358 1600 4563 2022 4563 
+C 2707 4563 3219 4045 3219 3354 
+C 3219 2675 2688 2170 1978 2170 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#HiraginoSansGB-W3-1"/>
      <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(33.296875 0)"/>
@@ -23210,24 +23136,25 @@ z
      <use xlink:href="#HiraginoSansGB-W3-9a4" transform="translate(266.59375 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-8a9" transform="translate(366.59375 0)"/>
      <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(466.59375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1a" transform="translate(499.890625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1a" transform="translate(565.59375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-f" transform="translate(631.296875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-13" transform="translate(655.296875 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-6" transform="translate(721 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-161" transform="translate(808.90625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-16" transform="translate(908.90625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-576" transform="translate(974.609375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-845" transform="translate(1074.609375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1242" transform="translate(1174.609375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-9a4" transform="translate(1274.609375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-8a9" transform="translate(1374.609375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(1474.609375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-1a" transform="translate(1507.90625 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-11" transform="translate(1573.609375 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-f" transform="translate(1639.3125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-11" transform="translate(1663.3125 0)"/>
-     <use xlink:href="#HiraginoSansGB-W3-6" transform="translate(1729.015625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-12" transform="translate(499.890625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-11" transform="translate(565.59375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-11" transform="translate(631.296875 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-f" transform="translate(697 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-11" transform="translate(721 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-6" transform="translate(786.703125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-161" transform="translate(874.609375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-16" transform="translate(974.609375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-576" transform="translate(1040.3125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-845" transform="translate(1140.3125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1242" transform="translate(1240.3125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-9a4" transform="translate(1340.3125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-8a9" transform="translate(1440.3125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1" transform="translate(1540.3125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-1a" transform="translate(1573.609375 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-12" transform="translate(1639.3125 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-f" transform="translate(1705.015625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-18" transform="translate(1729.015625 0)"/>
+     <use xlink:href="#HiraginoSansGB-W3-6" transform="translate(1794.71875 0)"/>
     </g>
    </g>
    <g id="text_22">
@@ -25006,7 +24933,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p78a7232a87">
+  <clipPath id="pdf8beaa6d7">
    <rect x="7.2" y="7.2" width="870.48" height="365.904"/>
   </clipPath>
  </defs>

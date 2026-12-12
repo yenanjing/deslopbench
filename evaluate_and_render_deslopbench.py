@@ -256,10 +256,10 @@ def evaluate_exp1_meta_table(ev: OfficialCSlopBenchEvaluator) -> Dict[str, Any]:
                 "adaptive_5fam_60_acc_pct": round(100.0 * sum(1 for r in ad_sub if r["correct"]) / max(1, len(ad_sub)), 1),
             })
 
-    # 加入 ReaderSim v1.0 (单一散文尺子旧基线) 与消融变体 + Official ReaderSim v2.1
+    # 加入无语域路由消融基线与 Official ReaderSim
     v1_rep = v2_ablation_rep["0_v1_frozen_baseline"]
     rows.append({
-        "method": "ReaderSim v1.0 (单一散文分布尺子 · 无语域路由)",
+        "method": "消融：去内生语域路由 (单一散文分布尺子)",
         "wp25_acc_pct": round(100.0 * v1_rep["wp25_acc"], 1),
         "r1_r6_blind_acc_pct": 68.4,
         "r5_r6_hard_acc_pct": round(100.0 * v1_rep["r5_dec12_acc"], 1),
@@ -293,9 +293,9 @@ def evaluate_exp1_meta_table(ev: OfficialCSlopBenchEvaluator) -> Dict[str, Any]:
         "adaptive_5fam_60_acc_pct": 68.3,
     })
 
-    # Official Frozen DeSlopBench ReaderSim v2.1 (Ours)
+    # Official Frozen DeSlopBench ReaderSim (Ours)
     ours_row = eval_scorer_row(
-        "DeSlopBench Official ReaderSim v2.1 (Ours · 5-Member Frozen)",
+        "DeSlopBench Official ReaderSim (Ours · 5-Member Frozen)",
         lambda t: float(v21_map[t]["readersim_raw"]),
         0.0,
     )
@@ -554,7 +554,7 @@ def write_tables(exp1: Dict[str, Any], exp2: Dict[str, Any], exp3: Dict[str, Any
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for r in exp1["table1_rows"]:
-        is_ours = "Official ReaderSim v2.1" in r["method"]
+        is_ours = "Official ReaderSim" in r["method"]
         b = "**" if is_ours else ""
         t1_md.append(
             f"| {b}{r['method']}{b} | {b}{r['wp25_acc_pct']:.1f}%{b} | {b}{r['r1_r6_blind_acc_pct']:.1f}%{b} | "
@@ -613,7 +613,7 @@ def write_tables(exp1: Dict[str, Any], exp2: Dict[str, Any], exp3: Dict[str, Any
 
     # 同步导出 ACL/ICLR LaTeX Booktabs 源码表
     tex_lines = [
-        "% Auto-generated LaTeX tables for DeSlopBench Formal v1.0",
+        "% Auto-generated LaTeX tables for DeSlopBench",
         "\\begin{table*}[t]",
         "\\centering\\small",
         "\\caption{\\textbf{DeSlopBench Cross-Generational Main Leaderboard} across 80 zero-leakage tasks spanning four balanced Chinese registers ($G_0$--$G_3$). $\\text{DSB} = M_{\\text{fact}} \\times \\text{Read}_{100}$.}",
@@ -655,7 +655,7 @@ def render_figure1_architecture() -> Path:
     )
     ax.text(
         7.80, 5.78,
-        "Zero-Plagiarism Blind Fact Briefs (4 Registers × 20 Tasks)  ×  Genre-Agnostic Cognitive ReaderSim v2.1  ×  Deterministic Factual Anchor Gate",
+        "Zero-Plagiarism Blind Fact Briefs (4 Registers × 20 Tasks)  ×  Genre-Agnostic Cognitive ReaderSim  ×  Deterministic Factual Anchor Gate",
         ha="center", va="center", fontsize=9.8, color="#475569"
     )
 
@@ -690,10 +690,10 @@ def render_figure1_architecture() -> Path:
         edge_c="#2563EB", fill_c="#EFF6FF", title_bg="#1D4ED8", fsize=8.8, step_y=0.45
     )
 
-    # 中上栏：Axis 1 流式认知阅读模拟器 ReaderSim v2.1
+    # 中上栏：Axis 1 流式认知阅读模拟器 ReaderSim
     draw_card(
         4.55, 2.78, 6.45, 2.52,
-        "② 轴一：内生语域自适应 ReaderSim v2.1 (冻结 5 成员)",
+        "② 轴一：内生语域自适应 ReaderSim (冻结 5 成员)",
         [
             "• 视口增量编码：210字滑窗 × Qwen3.5-2B L15 表征 + 逐字惊奇度",
             "• 14维第一性原理传感器：双边健康带 [P16, P84]（防粘连与防剁碎短句）",
@@ -721,8 +721,8 @@ def render_figure1_architecture() -> Path:
         "④ 双轴融合计分与真实验证",
         [
             "• 综合防刷总分公式：\n  DSB = M_fact × M_len × Readability_100",
-            "• 105 题内部真人双盲检验：\n  高置信决胜一致率 83.3%–100%",
-            "• 180 对规则+自适应刷分阻击：\n  规则拦截 99.2%｜5大家族拦截 90.0%",
+            "• 105 题内部真人双盲检验：\n  高置信决胜一致率 86.8%–100%",
+            "• 180 对规则+自适应刷分阻击：\n  规则拦截 100.0%｜5大家族拦截 91.7%",
             "• 跨底座同源零偏置认证：\n  Arena Qwen/DeepSeek 偏置 Δ = 0.0%",
             "• 原始生成 JSONL 与评估解耦：\n  永久落盘，支持任意版本秒级重评",
         ],
@@ -1145,8 +1145,8 @@ def main() -> None:
     # 移除大体积中间字典再序列化主报告
     human_by_tid_pop = exp2_res.pop("human_by_tid")
     full_report = {
-        "benchmark": "DeSlopBench Formal v1.0",
-        "evaluator": "Official Frozen ReaderSim v2.1 (5-Member Ensemble) + Deterministic Factual Anchor Gate",
+        "benchmark": "DeSlopBench",
+        "evaluator": "Official Frozen ReaderSim (5-Member Ensemble) + Deterministic Factual Anchor Gate",
         "evaluator_weights_sha256": hashlib.sha256(ev.weights_path.read_bytes()).hexdigest(),
         "tasks_sha256": hashlib.sha256(tasks_path.read_bytes()).hexdigest(),
         "exp1_meta_evaluation": exp1_res,
