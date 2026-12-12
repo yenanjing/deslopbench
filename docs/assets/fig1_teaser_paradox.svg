@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="468" viewBox="0 0 1160 468">
+<defs>
+  <filter id="sh" x="-4%" y="-4%" width="108%" height="112%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+  </filter>
+  <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+  </marker>
+  <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+  </marker>
+  <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#DC2626"/>
+  </marker>
+</defs>
+<style>
+  .title { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #0F172A; }
+  .sub { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 500; fill: #475569; }
+  .lbl { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #0F172A; }
+  .txt { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; fill: #1E293B; }
+  .zh  { font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif; font-weight: 400; fill: #1E293B; }
+  .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 600; }
+</style>
+<rect width="1160" height="468" fill="#FFFFFF"/>
+<text x="16" y="24" class="title" font-size="16">The Anti-Slop Compensation Paradox in Long-Form Chinese Rewriting</text>
+<text x="16" y="42" class="sub" font-size="11.2">Real task CSB-G2-02 (DeepSeek-V4.1-Flash): Scrubbing surface punctuation triggers staccato fragmentation &amp; fact loss; ReaderSim v2.1 + LocalGate resolves both.</text>
+<rect x="16" y="54" width="664" height="402" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="30" y="75" class="lbl" font-size="12.5">(a) Real-World Case Study (CSB-G2-02): Surface Scrubbing Backfires vs. Conserved Local Repair</text>
+<rect x="28" y="86" width="640" height="106" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3" filter="url(#sh)"/>
+<rect x="28" y="86" width="8" height="106" rx="4" fill="#64748B"/>
+<text x="46" y="105" class="lbl" font-size="11.8" fill="#334155">1. Vanilla Draft (s1 · DeepSeek-V4.1-Flash)</text>
+<rect x="412" y="92" width="248" height="20" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="536" y="105.5" text-anchor="middle" class="mono" font-size="9.5" fill="#334155">DSB 46.08 | Fact 99.3% | Crutch 13.2‰</text>
+<text x="46" y="128" class="zh" font-size="11.5">这个场景本身就罕见<tspan fill="#D97706" font-weight="700">——</tspan>一位素来低调的创始人兼CEO，把公司近况摊开来讲。员工并不陌生<tspan fill="#D97706" font-weight="700">：</tspan></text>
+<text x="46" y="147" class="zh" font-size="11.5">稿子写得像小学生朗读作文……问题一个接一个抛出来<tspan fill="#D97706" font-weight="700">——</tspan>投资者对亏损的态度、阿里的二选一。</text>
+<text x="46" y="167" class="txt" font-size="10.3" fill="#475569"><tspan font-weight="700" fill="#B45309">Diagnosis:</tspan> Facts intact (99.3%) &amp; coherent clauses (43.0 chars/sent), but relies heavily on em-dash/colon crutches (13.18‰).</text>
+<text x="46" y="182" class="txt" font-size="9.8" fill="#64748B">Micro-sent: 10.6%  ·  Cold aphorism opener: 29.1%  ·  Pass-85 fact redline: 97.5%</text>
+<line x1="190" y1="192" x2="190" y2="210" stroke="#DC2626" stroke-width="2" marker-end="url(#arrRed)"/>
+<text x="198" y="205" class="txt" font-size="9.6" fill="#B91C1C" font-weight="600">Unconstrained OSS Skill (Full Rewrite)</text>
+<rect x="28" y="213" width="640" height="114" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.4" filter="url(#sh)"/>
+<rect x="28" y="213" width="8" height="114" rx="4" fill="#DC2626"/>
+<text x="46" y="232" class="lbl" font-size="11.8" fill="#991B1B">2. High-Star OSS Skill: KKKKhazix/human-writing (★4.9k + check_prose.py)</text>
+<rect x="478" y="219" width="180" height="20" rx="10" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.9"/>
+<text x="568" y="233" text-anchor="middle" class="mono" font-size="10.2" fill="#991B1B">DSB 35.20 (-10.88 ↓)</text>
+<text x="46" y="255" class="zh" font-size="11.5"><tspan fill="#DC2626" font-weight="700">这个场景少见。</tspan>一位素来低调的创始人兼CEO……稿子却写得像小学生朗读作文，<tspan fill="#DC2626" font-weight="700">朴素，近乎笨拙，诚恳也在里面。</tspan></text>
+<text x="46" y="274" class="zh" font-size="11.5">问题一个接一个抛出来。<tspan fill="#DC2626" font-weight="700">投资者对亏损什么态度，怎么看阿里二选一。这些并不温和的问题，他没回避。</tspan></text>
+<text x="46" y="294" class="txt" font-size="10.3" fill="#7F1D1D"><tspan font-weight="700">Whack-a-Mole Collapse:</tspan> Crutches drop <tspan font-weight="700">-69.6%</tspan> (4.01‰), yet micro-sentences surge <tspan font-weight="700">16.4%</tspan> &amp; cold aphorisms <tspan font-weight="700">38.5%</tspan>!</text>
+<text x="46" y="311" class="txt" font-size="9.8" fill="#991B1B">Similarly, hardikpandya/stop-slop (★19.6k) chops avg sent 43.0→32.0 chars, drops Fact Pass-85 to 87.5% (DSB 31.27, -14.81).</text>
+<line x1="190" y1="327" x2="190" y2="345" stroke="#059669" stroke-width="2" marker-end="url(#arrTeal)"/>
+<text x="198" y="340" class="txt" font-size="9.6" fill="#047857" font-weight="600">Bipolar Local Prescription + Deterministic Conservation Gate (s6, Zero Exemplars)</text>
+<rect x="28" y="348" width="640" height="98" rx="8" fill="#F0FDFA" stroke="#059669" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="28" y="348" width="8" height="98" rx="4" fill="#059669"/>
+<text x="46" y="367" class="lbl" font-size="11.8" fill="#065F46">3. Ours (s6 · Bipolar Prescription + LocalGate)</text>
+<rect x="406" y="354" width="254" height="20" rx="10" fill="#D1FAE5" stroke="#6EE7B7" stroke-width="0.9"/>
+<text x="533" y="367.5" text-anchor="middle" class="mono" font-size="9.5" fill="#065F46">DSB 46.82 (+0.74) | GLM 63.01 (+2.37)</text>
+<text x="46" y="390" class="zh" font-size="11.5">这个场景本身就罕见<tspan fill="#059669" font-weight="700">。</tspan>一位素来低调的创始人兼CEO……员工们围坐进行QA，问题一个接一个抛出来<tspan fill="#059669" font-weight="700">，包括</tspan></text>
+<text x="46" y="409" class="zh" font-size="11.5">投资者对于亏损的态度、如何看待阿里的二选一。 <tspan font-family="Helvetica Neue, sans-serif" font-size="10.2" fill="#047857">(Crutches dissolved in-place; rhythm &amp; facts intact)</tspan></text>
+<text x="46" y="431" class="txt" font-size="10.2" fill="#065F46"><tspan font-weight="700">#1 of 20 Methods:</tspan> Crutches 13.2→<tspan font-weight="700">7.2‰</tspan> · Micro-sent <tspan font-weight="700">10.3%</tspan> · Facts <tspan font-weight="700">99.3%</tspan> · Gate rescues <tspan font-weight="700">+12.23</tspan> DSB on rolled-back docs.</text>
+<rect x="692" y="54" width="452" height="402" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="706" y="75" class="lbl" font-size="12.5">(b) Three Quantitative Findings Across 3,100+ Documents</text>
+<rect x="704" y="86" width="428" height="114" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="716" y="104" class="lbl" font-size="11.2" fill="#1D4ED8">1. Local 2B ReaderSim v2.1 Beats Frontier LLM Judges (Exp 1)</text>
+<text x="886" y="117" class="txt" font-size="9.0" fill="#475569" font-weight="700">Human Blind (N=38)</text>
+<text x="1032" y="117" class="txt" font-size="9.0" fill="#475569" font-weight="700">Rule Hack (120)</text>
+<text x="716" y="134" class="txt" font-size="9.6" fill="#1E293B" font-weight="700">ReaderSim v2.1 (2B, $0)</text>
+<rect x="886" y="125" width="83.3" height="11" rx="2.5" fill="#059669" opacity="0.95"/>
+<text x="973.3" y="134" class="mono" font-size="9.0" fill="#0F172A">86.8%</text>
+<rect x="1032" y="125" width="62.0" height="11" rx="2.5" fill="#059669" opacity="0.95"/>
+<text x="1098.0" y="134" class="mono" font-size="9.0" fill="#0F172A">100.0%</text>
+<text x="716" y="152" class="txt" font-size="9.6" fill="#1E293B" font-weight="400">GPT-6.1-Sol (ACL&#x27;25)</text>
+<rect x="886" y="143" width="63.2" height="11" rx="2.5" fill="#D97706" opacity="0.78"/>
+<text x="953.2" y="152" class="mono" font-size="9.0" fill="#0F172A">65.8%</text>
+<rect x="1032" y="143" width="51.1" height="11" rx="2.5" fill="#D97706" opacity="0.55"/>
+<text x="1087.2" y="152" class="mono" font-size="9.0" fill="#0F172A">82.5%</text>
+<text x="716" y="170" class="txt" font-size="9.6" fill="#1E293B" font-weight="400">GPT-6.1-Sol (Pairwise)</text>
+<rect x="886" y="161" width="65.7" height="11" rx="2.5" fill="#F59E0B" opacity="0.78"/>
+<text x="955.7" y="170" class="mono" font-size="9.0" fill="#0F172A">68.4%</text>
+<text x="1032" y="170" class="txt" font-size="8.8" fill="#94A3B8">n/a (pairwise)</text>
+<text x="716" y="188" class="txt" font-size="9.6" fill="#1E293B" font-weight="400">Claude-Sonnet-5.5 (ACL&#x27;25)</text>
+<rect x="886" y="179" width="53.1" height="11" rx="2.5" fill="#7C3AED" opacity="0.78"/>
+<text x="943.1" y="188" class="mono" font-size="9.0" fill="#0F172A">55.3%</text>
+<rect x="1032" y="179" width="36.1" height="11" rx="2.5" fill="#7C3AED" opacity="0.55"/>
+<text x="1072.1" y="188" class="mono" font-size="9.0" fill="#0F172A">58.3%</text>
+<rect x="704" y="210" width="428" height="116" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="716" y="228" class="lbl" font-size="11.2" fill="#B91C1C">2. 13/14 High-Star OSS Skills (183k ★) Regress Below Vanilla</text>
+<text x="716" y="242" class="txt" font-size="9.4" fill="#64748B">GitHub Stars vs. Chinese DSB gain: Spearman ρ = -0.055 (p = 0.85, zero correlation)</text>
+<line x1="716" y1="265.8" x2="1122" y2="265.8" stroke="#0F172A" stroke-dasharray="4,3" stroke-width="1.1"/>
+<text x="1122" y="262.3" text-anchor="end" class="mono" font-size="8.4" fill="#0F172A">Vanilla 46.08</text>
+<rect x="720" y="264.4" width="38" height="43.6" rx="3" fill="#059669" opacity="0.92"/>
+<text x="739" y="276.9" text-anchor="middle" class="mono" font-size="8.4" fill="#FFFFFF">46.8</text>
+<text x="739" y="319" text-anchor="middle" class="txt" font-size="8.1" fill="#334155">Ours</text>
+<rect x="777" y="265.5" width="38" height="42.5" rx="3" fill="#0284C7" opacity="0.92"/>
+<text x="796" y="278.0" text-anchor="middle" class="mono" font-size="8.4" fill="#FFFFFF">46.2</text>
+<text x="796" y="319" text-anchor="middle" class="txt" font-size="8.1" fill="#334155">shuorenhua</text>
+<rect x="834" y="270.0" width="38" height="38.0" rx="3" fill="#64748B" opacity="0.92"/>
+<text x="853" y="282.5" text-anchor="middle" class="mono" font-size="8.4" fill="#FFFFFF">44.0</text>
+<text x="853" y="319" text-anchor="middle" class="txt" font-size="8.1" fill="#334155">Humanizer-zh</text>
+<rect x="891" y="270.4" width="38" height="37.6" rx="3" fill="#64748B" opacity="0.92"/>
+<text x="910" y="282.9" text-anchor="middle" class="mono" font-size="8.4" fill="#FFFFFF">43.8</text>
+<text x="910" y="319" text-anchor="middle" class="txt" font-size="8.1" fill="#334155">lieflat</text>
+<rect x="948" y="273.9" width="38" height="34.1" rx="3" fill="#D97706" opacity="0.92"/>
+<text x="967" y="286.4" text-anchor="middle" class="mono" font-size="8.4" fill="#FFFFFF">42.0</text>
+<text x="967" y="319" text-anchor="middle" class="txt" font-size="8.1" fill="#334155">blader</text>
+<rect x="1005" y="287.6" width="38" height="20.4" rx="3" fill="#DC2626" opacity="0.92"/>
+<text x="1024" y="300.1" text-anchor="middle" class="mono" font-size="8.4" fill="#FFFFFF">35.2</text>
+<text x="1024" y="319" text-anchor="middle" class="txt" font-size="8.1" fill="#334155">Khazix</text>
+<rect x="1062" y="295.5" width="38" height="12.5" rx="3" fill="#991B1B" opacity="0.92"/>
+<text x="1081" y="292.5" text-anchor="middle" class="mono" font-size="8.4" fill="#991B1B">31.3</text>
+<text x="1081" y="319" text-anchor="middle" class="txt" font-size="8.1" fill="#334155">stop-slop</text>
+<rect x="704" y="336" width="428" height="110" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="716" y="353" class="lbl" font-size="11.2" fill="#047857">3. Plug-In Zero-Leakage LocalGate Rescues OSS Skills Across Backbones</text>
+<text x="716" y="373.0" class="txt" font-size="9.5" fill="#1E293B">DeepSeek-V4.1-Flash (14-Skill Avg)</text>
+<line x1="924" y1="369.0" x2="1070" y2="369.0" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+<line x1="947.1" y1="369.0" x2="970.2" y2="369.0" stroke="#059669" stroke-width="3" marker-end="url(#arrTeal)"/>
+<circle cx="947.1" cy="369.0" r="3.8" fill="#DC2626"/>
+<circle cx="974.2" cy="369.0" r="4.2" fill="#059669"/>
+<text x="1076" y="373.0" class="mono" font-size="9.2" fill="#047857">+5.60</text>
+<text x="716" y="394.5" class="txt" font-size="9.5" fill="#1E293B">GLM-5.3-Flash (6-Skill Avg, 240 docs)</text>
+<line x1="924" y1="390.5" x2="1070" y2="390.5" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+<line x1="1029.5" y1="390.5" x2="1040.0" y2="390.5" stroke="#059669" stroke-width="3" marker-end="url(#arrTeal)"/>
+<circle cx="1029.5" cy="390.5" r="3.8" fill="#DC2626"/>
+<circle cx="1044.0" cy="390.5" r="4.2" fill="#059669"/>
+<text x="1076" y="394.5" class="mono" font-size="9.2" fill="#047857">+3.01</text>
+<text x="716" y="416.0" class="txt" font-size="9.5" fill="#1E293B">hardikpandya/stop-slop (GLM-5.3)</text>
+<line x1="924" y1="412.0" x2="1070" y2="412.0" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>
+<line x1="972.8" y1="412.0" x2="1041.1" y2="412.0" stroke="#059669" stroke-width="3" marker-end="url(#arrTeal)"/>
+<circle cx="972.8" cy="412.0" r="3.8" fill="#DC2626"/>
+<circle cx="1045.1" cy="412.0" r="4.2" fill="#059669"/>
+<text x="1076" y="416.0" class="mono" font-size="9.2" fill="#047857">+14.96</text>
+<text x="716" y="440" class="txt" font-size="8.7" fill="#64748B">● Red = Raw OSS Skill DSB   ● Green = +DocGate (deterministic, zero evaluator leakage)</text>
+</svg>

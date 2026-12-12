@@ -19,7 +19,9 @@
 
 $$\mathrm{DSB} = M_{\text{fact}} \times M_{\text{len}} \times \mathrm{Readability}_{100}, \qquad \mathrm{Readability}_{100} = \frac{100}{1+\exp\!\big(-1.35(u_{\text{neural}}+u_{\text{struct}}-0.15)\big)}$$
 
-![DeSlopBench 与 ReaderSim v2.1 架构总览](docs/assets/fig1_deslopbench_architecture.png)
+![DeSlopBench Teaser：去 AI 味「打地鼠代偿悖论」真实案例与三大核心发现](docs/assets/fig1_teaser_paradox.svg)
+
+![DeSlopBench 与 ReaderSim v2.1 架构总览](docs/assets/fig1_deslopbench_architecture.svg)
 
 ---
 
@@ -62,13 +64,13 @@ $$\mathrm{DSB} = M_{\text{fact}} \times M_{\text{len}} \times \mathrm{Readabilit
 
 ---
 
-![传感器特征指纹与双盲人类校准](docs/assets/fig4_sensor_fingerprint_and_calibration.png)
+![传感器特征指纹与双盲人类校准](docs/assets/fig4_sensor_fingerprint_and_calibration.svg)
 
 ---
 
 ### 2. 国内外五大模型家族 25 款跨代模型主榜单（Exp 2：80 道对称盲测题 × 25 模型 = 2,000 篇）
 
-![跨代演进轨迹与 25 款模型完整总榜](docs/assets/fig2_cross_generational_evolution.png)
+![跨代演进轨迹与 25 款模型完整总榜](docs/assets/fig2_cross_generational_evolution.svg)
 
 #### （A）国际三大模型家族跨代演进榜（Google Gemini 5 代 + OpenAI GPT 6 代 + Anthropic Claude 2 代 = 1,040 篇）
 
@@ -126,7 +128,7 @@ $$\mathrm{DSB} = M_{\text{fact}} \times M_{\text{len}} \times \mathrm{Readabilit
 | `GLM-5.3-Flash` | `s5` 两轮自反思精修 | 全文迭代 | 49.46 | 50.70 | 95.0 | 92.5 | 40.57 | 86.59 | 55.24 | 15.42 | 27.5 |
 | `GLM-5.3-Flash` | **`s6` 双边处方 + 局部门禁** | **零范文门禁** | **63.01** | **63.62** | **97.5** | **97.5** | **53.68** | **91.39** | **77.37** | 29.61 | 32.5 |
 
-![六种去 AI 味策略帕累托前沿与反事实审计](docs/assets/fig3_pareto_humanization_strategies.png)
+![六种去 AI 味策略帕累托前沿与反事实审计](docs/assets/fig3_pareto_humanization_strategies.svg)
 
 > **双底座配对检验与反事实门禁审计**：在完全移除表面规则奖励、仅由正交去偏神经模拟读者主导（方差贡献 `98.87%`）的严苛标尺下，三类传统改写策略均显著劣化（禁词短句表 $\Delta = -11.35$、两轮自反思 $\Delta = -7.57$、口语人设洗稿 $\Delta = -33.80$，Holm $p \le 0.0012$），唯有 **`s6` 双边处方 + 局部门禁**在两个底座上双双稳居第一（DeepSeek 侧 `46.82` vs `46.08`、GLM 侧 `63.01` vs `60.64`，双底座宏平均 **`54.92` vs `53.36`**，$\Delta = +1.56$），且 100% 守住原生直出的事实锚点保留率（`99.3% / 97.5%`）与 85% 事实红线通过率（`97.5%`）。在送审的 284 个命中处方段落中，局部守恒门禁放行 261 段（94.91%），自动拦截并回滚 **14 段**（丢事实锚点 8 段、字数漂移 5 段、丢阿拉伯数字 1 段）；若关闭门禁直接拼回，受影响的 11 篇文档平均 $\text{DSB}$ 将下跌 **12.23 分/篇**（救回 2 篇事实红线文档）。
 
@@ -159,7 +161,7 @@ $$\mathrm{DSB} = M_{\text{fact}} \times M_{\text{len}} \times \mathrm{Readabilit
 | 19 | OpenSource | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | ★ 19,563 | 极简去填充词与被动句 | 31.27 | -14.81 | 31.70 | 95.7 | 87.5 | 32.0 | 18.9% | 12.24 | 34.4% | <1e-4 |
 | 20 | Internal | `s4` 口语人设重写 | — | 强口语语气词与聊天感重写 | 18.19 | -27.88 | 18.45 | 96.4 | 95.0 | 38.1 | 13.4% | 10.28 | 29.3% | <1e-4 |
 
-![14 款高星开源去 AI 味 Skill 同底座评测总榜与打地鼠代偿相空间诊断](docs/assets/fig5_opensource_skills_comparison.png)
+![14 款高星开源去 AI 味 Skill 同底座评测总榜与打地鼠代偿相空间诊断](docs/assets/fig5_opensource_skills_comparison.svg)
 
 > **核心发现**：（1）**GitHub Star 数与中文长文去 AI 味真实效用呈零相关**（Spearman $\rho = -0.055, p = 0.85$），**92.9%（13/14）**的高星开源 Skill 在无门禁全文重写下出现净负收益；（2）开源社区唯一取得正向净收益的是 **`MrGeDiao/shuorenhua`（《说人话》，★ 3,039，`46.25, +0.18`）**，因其严格遵循“只改表达、不改事实、不强制切短句”的守恒原则；（3）带静态检测脚本的 **`lieflat-less-ai-tone`（★ 10,445，`43.82, -2.25`）** 虽成功将标点拐杖密度从 `13.18‰` 压降至 `8.10‰` 并保持 `99.3%` 事实保留率，但因无回滚门禁及通用语料词频误删复句关联词而在深度评论语域回落；（4）强风格改写仓库（如 `KKKKhazix/human-writing`）虽将标点拐杖压至 `4.01‰`，却引发微短句率（`16.4%`）与高冷金句起手率（`38.5%`）飙升的**「打地鼠代偿」**；而我方 **`s6`（双边处方 + 局部守恒门禁，`46.82, +0.74`）** 是唯一同时将标点拐杖压入人类中枢带（`7.22‰`）且微短句率不反弹（`10.3%`）的方法，将本文确定性 `LocalGate` 无缝外挂至开源 Skill 即可为其挽回 **`+0.75` 至 `+10.88` 分**的过度改写损耗。
 

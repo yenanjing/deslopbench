@@ -737,11 +737,12 @@ def render_figure1_architecture() -> Path:
     ax.annotate("", xy=(11.51, 2.20), xytext=(11.14, 1.50), arrowprops=arrow_kw)
 
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    out_png = FIG_DIR / "fig1_deslopbench_architecture.png"
-    fig.savefig(out_png, bbox_inches="tight")
+    out_svg = FIG_DIR / "fig1_deslopbench_architecture.svg"
+    fig.savefig(out_svg, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig1_deslopbench_architecture.png", bbox_inches="tight")
     fig.savefig(FIG_DIR / "fig1_deslopbench_architecture.pdf", bbox_inches="tight")
     plt.close(fig)
-    return out_png
+    return out_svg
 
 
 def render_figure2_generational_evolution(exp2: Dict[str, Any]) -> Path:
@@ -883,11 +884,12 @@ def render_figure2_generational_evolution(exp2: Dict[str, Any]) -> Path:
 
     fig.suptitle("DeSlopBench 跨代际纵向评测：五大模型家族 25 款模型中文文风自然度与事实保真演进", fontsize=13.8, fontweight="bold", y=1.02)
     fig.tight_layout()
-    out_png = FIG_DIR / "fig2_cross_generational_evolution.png"
-    fig.savefig(out_png, bbox_inches="tight")
+    out_svg = FIG_DIR / "fig2_cross_generational_evolution.svg"
+    fig.savefig(out_svg, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig2_cross_generational_evolution.png", bbox_inches="tight")
     fig.savefig(FIG_DIR / "fig2_cross_generational_evolution.pdf", bbox_inches="tight")
     plt.close(fig)
-    return out_png
+    return out_svg
 
 
 def render_figure3_pareto_strategies(exp2: Dict[str, Any], exp3: Dict[str, Any]) -> Path:
@@ -1025,11 +1027,12 @@ def render_figure3_pareto_strategies(exp2: Dict[str, Any], exp3: Dict[str, Any])
 
     fig.suptitle("DeSlopBench 去 AI 味策略实验：为什么无门禁洗稿/多轮自改会触发事实坍塌或代偿惩罚？", fontsize=13.5, fontweight="bold", y=1.02)
     fig.tight_layout()
-    out_png = FIG_DIR / "fig3_pareto_humanization_strategies.png"
-    fig.savefig(out_png, bbox_inches="tight")
+    out_svg = FIG_DIR / "fig3_pareto_humanization_strategies.svg"
+    fig.savefig(out_svg, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig3_pareto_humanization_strategies.png", bbox_inches="tight")
     fig.savefig(FIG_DIR / "fig3_pareto_humanization_strategies.pdf", bbox_inches="tight")
     plt.close(fig)
-    return out_png
+    return out_svg
 
 
 def render_figure4_sensor_heatmap_and_calibration(exp1: Dict[str, Any], exp2: Dict[str, Any]) -> Path:
@@ -1108,11 +1111,12 @@ def render_figure4_sensor_heatmap_and_calibration(exp1: Dict[str, Any], exp2: Di
     )
 
     fig.suptitle("DeSlopBench 机理归因与评估器校准：从表层套话消除到深层认知负荷特征迁移", fontsize=13.5, fontweight="bold", y=1.01)
-    out_png = FIG_DIR / "fig4_sensor_fingerprint_and_calibration.png"
-    fig.savefig(out_png, bbox_inches="tight")
+    out_svg = FIG_DIR / "fig4_sensor_fingerprint_and_calibration.svg"
+    fig.savefig(out_svg, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "fig4_sensor_fingerprint_and_calibration.png", bbox_inches="tight")
     fig.savefig(FIG_DIR / "fig4_sensor_fingerprint_and_calibration.pdf", bbox_inches="tight")
     plt.close(fig)
-    return out_png
+    return out_svg
 
 
 def main() -> None:
