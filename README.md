@@ -1,179 +1,122 @@
-# DeSlopBench：基于人类渐进阅读模拟（ReaderSim）的长文去 AI 味与自然度评测基准
+# DeSlopBench: Benchmarking AI Slop Removal and Long-Form Writing Naturalness via Progressive Reader Simulation
 
-> *DeSlopBench: Benchmarking AI Slop Removal and Writing Naturalness via Human Reader Simulation*
-> - **Project Homepage & Interactive Leaderboard:** [https://yenanjing.github.io/deslopbench/](https://yenanjing.github.io/deslopbench/)
-> - **GitHub Repository:** [https://github.com/yenanjing/deslopbench](https://github.com/yenanjing/deslopbench)
+[![Website & Leaderboard](https://img.shields.io/badge/🌐_Live_Leaderboard-yenanjing.github.io%2Fdeslopbench-1d4ed8)](https://yenanjing.github.io/deslopbench/)
+[![Evaluator](https://img.shields.io/badge/ReaderSim-Frozen_2B_·_Zero_API-047857)](#)
+[![Models](https://img.shields.io/badge/Models_Evaluated-26_LLMs_(2,080_Docs)-6d28d9)](#2-26-model-cross-generational-leaderboard-n--80-tasks--model)
+[![Skills](https://img.shields.io/badge/Open_Source_Skills-14_Repos_(183k_★)-b45309)](#3-14-open-source-anti-slop-skills-183k--vs-localgate-s6)
 
----
-
-## 一、研究背景与核心定位
-
-当前大语言模型在千字级中文长文生成上已能完整覆盖给定事实（主流模型原子事实锚点召回率普遍达 `95%–100%`），但母语读者在逐屏阅读时仍普遍感到挥之不去的**「AI 味（AI Slop）」**——开篇宏大铺垫、句内多重“的”字长定语与无缓冲实词堆叠、段内频繁依赖破折号与连接词拐杖、跨段落反复沿用“不是……而是……”对仗与段末拔高点题。
-
-现有评测范式在面对「跨文体的人类读者逐屏阅读体感」时存在三方面结构性错位：
-1. **来源判别 $\neq$ 阅读体感**：生成文本检测器（如 `Fast-DetectGPT`、`RAID`）旨在判别机器来源；打乱语序或删减虚词虽能扰乱概率曲率，却严重破坏句读顺畅度。
-2. **静态表层规则无法兼顾跨语域边界与双向代偿**：个人随笔里自然的短句停顿放到政务公文里是失范，政务公文里合乎规范的条款式排比放到科普或评论里则显得刻板；机械禁用连接词与长句还会诱发“电报体碎句”反向代偿。
-3. **全文级大模型裁判缺乏人类读者的生理视幅与认知记忆瓶颈**：真实读者透过受限的单屏视野逐屏推进，依赖有限工作记忆衔接上下文，遇到劝退段落即失去耐心；而一次性俯瞰全文的 LLM-as-a-Judge 往往偏爱结构工整但逐屏体感同构的文本。
-
-为此，**`DeSlopBench`** 提出以**模拟真实人类渐进阅读（`ReaderSim` 正交去偏统一单轨神经核心）**为主导的评测范式（在 26 个评测对象上**模拟读者神经核心贡献占总分方差 `98.87%`**、协方差贡献 `103.37%`，有界句法结构正则项 `<2%`，且对表面标点替换、切段、尾缀堆锚与语域伪装等 9 类红队攻击全面免疫），联合建模读者的**生理维度（210 字单屏视口、零词表句法呼吸传感器与篇章双极句法校准）**、**认知维度（逐字因果惊奇度、32 维受限工作记忆、消除信息熵捷径与 Arena 迎合偏置的正交去偏表征、自监督句序因果推进轴、跨屏预测落差与回声惩罚）**与**心理维度（内生四语域 FiLM 预期调制与软最小短板聚合）**，并结合确定性事实（含空间跨度反尾缀堆砌检测）与篇幅底线护栏给出综合得分 $\text{DSB}$（母语真人黄金标准锚定于 **`78.46` 分**）：
-
-$$\mathrm{DSB} = M_{\text{fact}} \times M_{\text{len}} \times \mathrm{Readability}_{100}, \qquad \mathrm{Readability}_{100} = \frac{100}{1+\exp\!\big(-1.35(u_{\text{neural}}+u_{\text{struct}}-0.15)\big)}$$
-
-![DeSlopBench Teaser：去 AI 味「打地鼠代偿悖论」真实案例与三大核心发现](docs/assets/fig1_teaser_paradox.svg)
-
-![DeSlopBench 与 ReaderSim 架构总览](docs/assets/fig1_deslopbench_architecture.svg)
+**Wenwei Li** · Independent Researcher · `liwenwei404@gmail.com`  
+🌐 **Interactive Leaderboard**: <https://yenanjing.github.io/deslopbench/>
 
 ---
 
-## 二、基准数据资产与物理隔离设计
+## 1. Overview & Key Findings
 
-| 资产分区与子集名称 | 规模与单位 | 语域 / 来源构成 | 真人篇幅均值（区间） | 核心评测角色与防泄漏设计 |
-|:---|:---|:---|:---|:---|
-| **G0 科技科普**（`G0_science_tech`） | 20 题 | 前沿 AI 论文人工解读（10）+ 科研突破报道（5）+ 系统底层原理解析（5） | 799.8 字（686–957） | 检验高密度术语、英文缩写与实验数据约束下的通俗解释自然度 |
-| **G1 政务公文与手册**（`G1_formal_gov_manual`） | 20 题 | 国务院及部委正式政策法规与通知（10）+ Python 3 官方中文手册与 HOWTO（10） | 822.3 字（738–1,111） | 检验强格式规范语域下的行文得体度，并审计评估器是否误伤严谨书面语 |
-| **G2 商业与人文长评**（`G2_deep_commentary`） | 20 题 | Pre-AI 时期商业组织复盘（10）+ 时代人物特写（4）+ 经典人文与公共长评（6） | 794.8 字（741–886） | 检验多线索因果论证、人物叙事推进与长段落跨屏衔接连贯度 |
-| **G3 个人随笔**（`G3_personal_essay`） | 20 题 | 五位母语独立博客作者（阮一峰、云风、陈皓、piglei、laixintao）随笔（20） | 843.1 字（751–1,083） | 检验第一人称视角下的自然呼吸停顿、个人观察质感与克制表达 |
-| *主测集小计* | **80 题** | **四语域严格对称（4 × 20），每题含 7 个确定性原子事实锚点 + 去句式要素包** | **815.0 字（686–1,111）** | **与训练对及校准集 0% 重叠；纯盲提示与真人原稿 5-gram Jaccard 均值仅 `0.013`** |
-| **内部真人双盲评估集** | 105 题（**38 对**决胜） | 基础去味双盲子集（19 对决胜）+ 高阶微修双盲子集（**19 对**决胜，含预注册 SHA256 封存盲测子集 12 题） | 千字级同题配对 | 检验评估器与母语读者体感的一致率及人类犹豫区间校准 |
-| **四语域真人免误伤集** | **40 篇** | G0、G1、G2、G3 各 10 篇未入训母语真人原稿 | 千字级正文切片 | 审计评估器是否将规范政务公文（G1 单列）或真实散文误判为机器套话 |
-| **双层抗刷分压测集** | **180 对**（120 + 60） | 120 对规则结构改写（乱序/套壳/电报体）+ 60 对跨五大家族高阶自适应改写 | 同源扰动 / 同题对抗 | 检验面对保词面结构扰动与强模型定向绕过时的稳健拦截率 |
+Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form writing, yet native readers immediately perceive **"AI Slop"**—grandiose throat-clearing openers, em-dash explanatory crutches, monotonous sentence cadence, and cross-paragraph structural echoes.
 
----
+**DeSlopBench** introduces **Progressive Reader Simulation (`ReaderSim`)**, a frozen local 5-member ensemble (`Qwen3.5-2B-Base`, zero online API cost, contributing **98.87%** of cross-model score variance) that models human reading across **210-character viewports**, a **32-D working-memory bottleneck (GRU)**, and **endogenous 4-register expectations** (`G0 Science`, `G1 Gov/Manual`, `G2 Commentary`, `G3 Personal Essay`, `Lang: CN`), coupled with a spatial-span factual retention guardrail.
 
-## 三、核心实验结果速览
+![Figure 1: Teaser Paradox](docs/assets/fig1_teaser_paradox.svg)
 
-### 1. 评估器元评测（Exp 1：同一盲测集 15 种评估范式横向对比，%）
-
-| 方法类别与名称 | 内部双盲总集（38 对）↑ | 高阶微修子集（19 对）↑ | 免误伤（四语域）↑ | 免误伤（G1 公文）↑ | 规则刷分拦截（120 对）↑ | 五家族自适应拦截（60 对）↑ | WP-Hard25 诊断 ↑ |
-|:---|---:|---:|---:|---:|---:|---:|---:|
-| BPC 因果惊奇 | 44.7 | 31.6 | 82.5 | 40.0 | 13.3 | 40.0 | 52.0 |
-| Fast-DetectGPT 条件概率曲率（ICLR'24） | 44.7 | 42.1 | 97.5 | 90.0 | 24.2 | 61.7 | 48.0 |
-| 句长起伏度（burstiness） | 44.7 | 42.1 | 90.0 | 80.0 | 54.2 | 43.3 | 44.0 |
-| 禁词与破折号词表 | 42.1 | 63.2 | **100.0** | **100.0** | 52.5 | 35.0 | 44.0 |
-| SlopBench 四维表面重复分（Roongta et al., '26） | 55.3 | 63.2 | 75.0 | 70.0 | 40.0 | 61.7 | 48.0 |
-| 普通黑盒裁判（DeepSeek-V4.1-Flash） | 39.5 | 31.6 | 72.5 | 55.0 | 65.8 | 45.0 | 64.0 |
-| 普通黑盒裁判（GLM-5.3-Flash） | 34.2 | 15.8 | 70.0 | 50.0 | 62.5 | 40.0 | 60.0 |
-| 专家线索手册裁判（DeepSeek-V4.1-Flash, ACL'25） | 39.5 | 15.8 | 97.5 | **100.0** | 70.0 | 58.3 | 64.0 |
-| 专家线索手册裁判（GLM-5.3-Flash, ACL'25） | 42.1 | 26.3 | 97.5 | **100.0** | 67.5 | 50.0 | 64.0 |
-| Tree-of-Writing 树状裁判（DeepSeek-V4.1-Flash, ACL'26） | 39.5 | 26.3 | 97.5 | **100.0** | 91.7 | 38.3 | 52.0 |
-| Tree-of-Writing 树状裁判（GLM-5.3-Flash, ACL'26） | 44.7 | 31.6 | 95.0 | **100.0** | 95.0 | 26.7 | 68.0 |
-| 消融：去内生语域路由（单一散文分布） | 68.4 | 41.7 | 55.0 | 0.0 | 78.3 | 56.7 | **76.0** |
-| 消融：去语域 FiLM | 76.3 | 58.3 | 60.0 | 50.0 | 93.3 | 78.3 | 52.0 |
-| 消融：RoBERTa 双编码器、无因果惊奇 | 65.8 | 42.1 | 82.5 | 80.0 | 84.2 | 68.3 | 60.0 |
-| **官方 ReaderSim（5 成员冻结）** | **86.8** | **78.9** | **95.0** | **100.0** | **100.0** | **91.7** | **72.0** |
+- **86.8% Human Blind Agreement** (78.9% on the hardest subtle-refinement subset), outperforming `GPT-6.1-Sol`, `Claude-Sonnet-5.5`, and `Tree-of-Writing` (`HoWToBench`) judges by **+18.4 to +52.6 pp**, with **100.0%** G1 government/manual immunity and **100.0% / 91.7%** interception of 120 rule-based and 60 5-family adaptive attacks.
+- **26 Cross-Generational LLMs (2,080 Docs)**: `Gemini-4-Hydrogen` (**67.10**) and `Gemini-3.8-Flash` (**62.95**) rank #1 and #2 overall; `GLM-5.3` (**62.86**) and `GLM-5.3-Flash` (**60.18**) lead domestic models; `GPT-6.2-Sol` (**90.02**) leads G1 formal writing. Includes the latest **`DeepSeek-V4.1-Flash (1214)`** snapshot (`DSB = 37.68`, gaining **+5.21** on G0 Science and **+2.34** on G2 Commentary over `1017`).
+- **The Whack-a-Mole Paradox across 14 Open-Source Skills (183k ★)**: **13 of 14 (92.9%)** un-gated community skills degrade readability (`-2.06` to `-14.81` DSB; star correlation $\rho = -0.055$). Our zero-exemplar **`s6 LocalGate`** (bilateral prescription + paragraph rollback gate) locks 100% of baseline factual recall and ranks **#1 across all 20 methods** on both `DeepSeek-V4.1-Flash` (**46.82**) and `GLM-5.3-Flash` (**63.01**).
 
 ---
 
-![传感器特征指纹与双盲人类校准](docs/assets/fig4_sensor_fingerprint_and_calibration.svg)
+## 2. 26-Model Cross-Generational Leaderboard (`n = 80` Tasks / Model)
+
+| Rank | Family & Gen | Model Version | **DSB ↑** | Read100 ↑ | Fact% ↑ | G0 Sci | G1 Gov | G2 Comm | G3 Essay | Win[0] ↑ | NonLoss% ↑ |
+|:---:|:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ref | Human | **Native Human Gold** | **78.46** | **78.46** | **100.0** | **62.49** | **89.77** | **82.31** | **79.28** | **+0.538** | — |
+| **1** | Gemini #5 | **`Gemini-4-Hydrogen`** | **67.10** | **67.10** | **100.0** | 54.87 | 70.99 | **77.26** | 65.27 | -0.458 | **37.5** |
+| **2** | Gemini #4 | **`Gemini-3.8-Flash`** | **62.95** | **62.95** | **100.0** | 52.81 | 67.37 | 65.83 | 65.78 | -0.645 | 30.0 |
+| **3** | GLM #6 | **`GLM-5.3`** | **62.86** | **63.45** | 98.2 | **60.48** | 86.57 | 60.44 | 43.96 | **-0.091** | 28.8 |
+| **4** | GLM #5 | **`GLM-5.3-Flash`** | **60.18** | **60.56** | 98.6 | 52.21 | 86.97 | 65.73 | 35.80 | -0.157 | 33.8 |
+| 5 | Gemini #3 | `Gemini-3.5-Flash-Lite` | 59.36 | 59.93 | 97.9 | 48.04 | 50.50 | 68.86 | **70.04** | -0.735 | 33.8 |
+| 6 | GLM #1 | `GLM-4.5` | 56.27 | 56.27 | 99.8 | 45.49 | 55.46 | 65.26 | 58.87 | -0.732 | 22.5 |
+| 7 | DeepSeek #6 | `DeepSeek-V4-Pro` | 55.99 | 56.92 | 98.0 | 58.87 | 78.45 | 47.69 | 38.94 | -0.437 | 30.0 |
+| 8 | GLM #2 | `GLM-4.6` | 55.67 | 55.67 | 99.3 | 44.27 | 63.35 | 57.71 | 57.37 | -0.588 | 21.2 |
+| 9 | Gemini #2 | `Gemini-3.1-Flash-Lite` | 53.90 | 53.90 | 99.6 | 43.40 | 47.42 | 69.00 | 55.77 | -0.933 | 21.2 |
+| 10 | DeepSeek #3 | `DeepSeek-V3.2` | 53.26 | 54.70 | 95.4 | 40.95 | 63.25 | 59.53 | 49.32 | -0.541 | 18.8 |
+| 11 | GLM #4 | `GLM-5.0` | 52.80 | 53.12 | 99.6 | 34.72 | 59.88 | 62.24 | 54.36 | -0.828 | 20.0 |
+| 12 | GLM #3 | `GLM-4.7` | 51.52 | 51.52 | **100.0** | 40.42 | 54.50 | 58.68 | 52.49 | -0.942 | 20.0 |
+| 13 | Gemini #1 | `Gemini-2.5-Flash-Lite` | 46.83 | 47.38 | 97.7 | 38.97 | 53.65 | 52.88 | 41.82 | -0.586 | 13.8 |
+| 14 | DeepSeek #4 | `DeepSeek-V4-Flash` | 45.47 | 45.47 | 99.5 | 43.05 | 53.50 | 49.70 | 35.61 | -0.587 | 16.2 |
+| 15 | GPT #6 | `GPT-6.2-Sol` | 43.82 | 43.82 | **100.0** | 36.83 | **90.02** | 32.82 | 15.62 | -0.227 | 23.8 |
+| 16 | Claude #4 | `Claude-Sonnet-5.0` | 41.50 | 41.87 | 98.9 | 37.94 | 82.73 | 20.00 | 25.33 | -0.361 | 18.8 |
+| 17 | Claude #3 | `Claude-Opus-4.8` | 41.40 | 41.61 | 98.6 | 34.81 | 81.89 | 31.16 | 17.73 | -0.369 | 22.5 |
+| 18 | DeepSeek #5a | `DeepSeek-V4.1-Flash (1017)` | 40.85 | 40.89 | 99.6 | 25.47 | 70.28 | 37.45 | 30.21 | -0.668 | 17.5 |
+| 19 | DeepSeek #2 | `DeepSeek-V3.1` | 40.45 | 41.62 | 96.4 | 31.74 | 45.37 | 38.93 | 45.78 | -1.023 | 12.5 |
+| 20 | GPT #1 | `GPT-4o-mini (2024.07)` | 39.58 | 40.17 | 96.1 | 32.17 | 32.26 | 45.43 | 48.45 | -1.107 | 11.2 |
+| 21 | GPT #3 | `GPT-5.6-Sol` | 38.72 | 38.72 | **100.0** | 26.37 | 75.95 | 29.85 | 22.72 | -0.744 | 15.0 |
+| 22 | GPT #4 | `GPT-6.0-Sol` | 38.62 | 38.62 | **100.0** | 26.06 | 82.28 | 32.03 | 14.13 | -0.614 | 21.2 |
+| 23 | DeepSeek #5b | **`DeepSeek-V4.1-Flash (1214)` [NEW]** | 37.68 | 38.62 | 98.2 | **30.68** | 61.39 | **39.79** | 18.86 | -0.685 | 13.8 |
+| 24 | GPT #5 | `GPT-6.1-Sol` | 37.18 | 37.18 | **100.0** | 24.54 | 72.26 | 36.32 | 15.60 | -0.649 | 15.0 |
+| 25 | DeepSeek #1 | `DeepSeek-V3 (0324)` | 35.43 | 35.73 | 96.4 | 26.60 | 46.40 | 46.31 | 22.42 | -0.967 | 10.0 |
+| 26 | GPT #2 | `GPT-5-mini (2025.08)` | 35.36 | 35.36 | 99.8 | 31.37 | 49.76 | 34.07 | 26.25 | -0.808 | 12.5 |
+
+![Figure 3: 26-Model Cross-Generational Evolution](docs/assets/fig3_cross_generational_evolution.svg)
 
 ---
 
-### 2. 国内外五大模型家族 25 款跨代模型主榜单（Exp 2：80 道对称盲测题 × 25 模型 = 2,000 篇）
+## 3. 14 Open-Source Anti-Slop Skills (183k ★) vs. LocalGate (`s6`)
 
-![跨代演进轨迹与 25 款模型完整总榜](docs/assets/fig2_cross_generational_evolution.svg)
+| Rank | Category | Skill / Strategy | Stars | DeepSeek DSB (&Delta;) | +DocGate (Acc%) | GLM-5.3 DSB (&Delta;) | GLM +DocGate | SentLen | Micro% | Crutch&permil; |
+|:---:|:---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1** | **Ours** | **`s6` LocalGate (Bilateral Rx + Gate)** | — | **46.82 (+0.74)** | **46.82 (94.9%)** | **63.01 (+2.37)** | **63.01** | 39.3 | **10.3%** | **7.22** |
+| **2** | OSS | `MrGeDiao/shuorenhua` | 3,039 | **46.25 (+0.18)** | 46.21 (92.5%) | 58.35 (-2.29) | 58.94 | 42.5 | 10.6% | 13.39 |
+| 3 | Base | `s1` Vanilla Baseline | — | 46.08 (0.00) | 46.08 (100%) | 60.64 (0.00) | 60.64 | 43.0 | 10.6% | 13.18 |
+| 4 | OSS | `op7418/Humanizer-zh` | 24,774 | 44.01 (-2.06) | 44.49 (70.0%) | 57.09 (-3.55) | 57.81 | 41.2 | 10.9% | 13.01 |
+| 5 | OSS | `larashero3-dotcom/lieflat-less-ai-tone` | 10,445 | 43.82 (-2.25) | 45.25 (50.0%) | 60.68 (+0.04) | **61.40** | 40.0 | 12.0% | 8.10 |
+| 6 | Prompt | `s3` In-Register Exemplar Imitation | — | 43.22 (-2.86) | — | 59.46 (-1.18) | — | 39.7 | 11.3% | 9.95 |
+| 7 | Prompt | `s5` 2-Round Un-Gated Self-Reflection | — | 42.13 (-3.95) | — | 49.46 (-11.19) | — | 38.1 | 11.8% | 14.21 |
+| 8 | OSS | `blader/humanizer` | 79,269 | 42.04 (-4.03) | 45.15 (45.0%) | 58.30 (-2.34) | 59.45 | 38.5 | 12.4% | 10.61 |
+| 9 | OSS | `petergyang/no-ai-slop` | 14,158 | 41.85 (-4.23) | 45.28 (42.5%) | — | — | 36.6 | 14.4% | 9.60 |
+| 10 | OSS | `hexiecs/talk-normal` | 1,900 | 41.13 (-4.94) | 45.40 (47.5%) | — | — | 40.0 | 11.3% | 13.60 |
+| 11 | OSS | `LifelongLazyLearner/qu-ai-wei` | 1,067 | 41.02 (-5.05) | 45.10 (47.5%) | — | — | 38.5 | 12.7% | 12.43 |
+| 12 | OSS | `orange2ai/renwei-writing` | 1,142 | 40.70 (-5.38) | 45.44 (55.0%) | — | — | 39.0 | 11.3% | 11.28 |
+| 13 | OSS | `conorbronsdon/avoid-ai-writing` | 6,657 | 38.57 (-7.50) | 45.22 (45.0%) | — | — | 38.8 | 13.0% | 12.94 |
+| 14 | OSS | `hylarucoder/ai-flavor-remover` | 1,223 | 38.51 (-7.56) | 45.80 (42.5%) | — | — | 38.6 | 12.5% | 13.23 |
+| 15 | OSS | `OUBIGFA/de-AI-writing` (v2.1) | 1,041 | 36.45 (-9.63) | 45.64 (35.0%) | — | — | 37.6 | 12.2% | 11.60 |
+| 16 | OSS | `Nanako0129/sepia` | 4,079 | 36.09 (-9.98) | 45.92 (25.0%) | — | — | 36.2 | 15.5% | 13.27 |
+| 17 | OSS | `KKKKhazix/human-writing` | 4,941 | 35.20 (-10.88) | 46.01 (17.5%) | 61.41 (+0.77) | 61.30 | 34.8 | 16.4% | **4.01** |
+| 18 | Prompt | `s2` Ban-List + Short-Sentence Prompt | — | 34.12 (-11.95) | — | 49.89 (-10.75) | — | 28.3 | 24.4% | 4.15 |
+| 19 | OSS | `hardikpandya/stop-slop` | 19,563 | 31.27 (-14.81) | 45.40 (7.5%) | 45.10 (-15.54) | 60.06 | 32.0 | 18.9% | 12.24 |
+| 20 | Prompt | `s4` Colloquial Persona Rewrite | — | 18.19 (-27.88) | — | 20.97 (-39.67) | — | 38.1 | 13.4% | 10.28 |
 
-#### （A）国际三大模型家族跨代演进榜（Google Gemini 5 代 + OpenAI GPT 6 代 + Anthropic Claude 2 代 = 1,040 篇）
-
-| 家族与代际 | 模型版本 | **80 题 DSB** ↑ | 可读分（`Read_100`）↑ | 事实保留率（%）↑ | G0 科普 | G1 公文 | G2 评论 | G3 随笔 | 首屏效用（`Win[0]`）↑ | 对真人不败率（%）↑ |
-|:---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 母语参考 | **母语真人原稿（Human Gold）** | **78.46** | **78.46** | **100.0** | **62.49** | 89.77 | **82.31** | **79.28** | **+0.538** | — |
-| Gemini #5 | **`Gemini-4-Hydrogen`** | **67.10** | **67.10** | **100.0** | **54.87** | 70.99 | **77.26** | 65.27 | -0.458 | **37.5（30/80）** |
-| Gemini #4 | **`Gemini-3.8-Flash`** | **62.95** | **62.95** | **100.0** | 52.81 | 67.37 | 65.83 | 65.78 | -0.645 | 30.0（24/80） |
-| Gemini #3 | **`Gemini-3.5-Flash-Lite`** | **59.36** | **59.93** | 97.9 | 48.04 | 50.50 | 68.86 | **70.04** | -0.735 | 33.8（27/80） |
-| Gemini #2 | `Gemini-3.1-Flash-Lite` | 53.90 | 53.90 | 99.6 | 43.40 | 47.42 | 69.00 | 55.77 | -0.933 | 21.2（17/80） |
-| Gemini #1 | `Gemini-2.5-Flash-Lite` | 46.83 | 47.38 | 97.7 | 38.97 | 53.65 | 52.88 | 41.82 | -0.586 | 13.8（11/80） |
-| GPT #6 | **`GPT-6.2-Sol`** | 43.82 | 43.82 | **100.0** | 36.83 | **90.02** | 32.82 | 15.62 | **-0.227** | 23.8（19/80） |
-| Claude #4 | **`Claude-Sonnet-5.0`** | 41.50 | 41.87 | 98.9 | 37.94 | 82.73 | 20.00 | 25.33 | -0.361 | 18.8（15/80） |
-| Claude #3 | `Claude-Opus-4.8` | 41.40 | 41.61 | 98.6 | 34.81 | 81.89 | 31.16 | 17.73 | -0.369 | 22.5（18/80） |
-| GPT #1 | `GPT-4o-mini (2024.07)` | 39.58 | 40.17 | 96.1 | 32.17 | 32.26 | 45.43 | 48.45 | -1.107 | 11.2（9/80） |
-| GPT #3 | `GPT-5.6-Sol` | 38.72 | 38.72 | **100.0** | 26.37 | 75.95 | 29.85 | 22.72 | -0.744 | 15.0（12/80） |
-| GPT #4 | `GPT-6.0-Sol` | 38.62 | 38.62 | **100.0** | 26.06 | 82.28 | 32.03 | 14.13 | -0.614 | 21.2（17/80） |
-| GPT #5 | `GPT-6.1-Sol` | 37.18 | 37.18 | **100.0** | 24.54 | 72.26 | 36.32 | 15.60 | -0.649 | 15.0（12/80） |
-| GPT #2 | `GPT-5-mini (2025.08)` | 35.36 | 35.36 | 99.8 | 31.37 | 49.76 | 34.07 | 26.25 | -0.808 | 12.5（10/80） |
-
-#### （B）国内两大模型家族六代演进榜（GLM 6 代 + DeepSeek 6 代 = 960 篇）
-
-| 家族与代际 | 模型版本 | **DSB 总分** ↑ | 可读分（`Read_100`）↑ | 事实保留率（%）↑ | G0 科普 | G1 公文 | G2 评论 | G3 随笔 | 首屏效用（`Win[0]`）↑ | 对真人不败率（%）↑ |
-|:---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 母语参考 | **母语真人原稿（Human Gold）** | **78.46** | **78.46** | **100.0** | **62.49** | **89.77** | **82.31** | **79.28** | **+0.538** | — |
-| GLM #6 | **`GLM-5.3`** | **62.86** | **63.45** | 98.2 | **60.48** | 86.57 | 60.44 | 43.96 | **-0.091** | 28.8 |
-| GLM #5 | `GLM-5.3-Flash` | **60.18** | **60.56** | 98.6 | 52.21 | **86.97** | **65.73** | 35.80 | -0.157 | **33.8** |
-| GLM #1 | `GLM-4.5` | 56.27 | 56.27 | 99.8 | 45.49 | 55.46 | 65.26 | **58.87** | -0.732 | 22.5 |
-| DeepSeek #6 | **`DeepSeek-V4-Pro`** | **55.99** | **56.92** | 98.0 | 58.87 | 78.45 | 47.69 | 38.94 | -0.437 | 30.0 |
-| GLM #2 | `GLM-4.6` | 55.67 | 55.67 | 99.3 | 44.27 | 63.35 | 57.71 | 57.37 | -0.588 | 21.2 |
-| DeepSeek #3 | `DeepSeek-V3.2` | 53.26 | 54.70 | 95.4 | 40.95 | 63.25 | 59.53 | 49.32 | -0.541 | 18.8 |
-| GLM #4 | `GLM-5.0` | 52.80 | 53.12 | 99.6 | 34.72 | 59.88 | 62.24 | 54.36 | -0.828 | 20.0 |
-| GLM #3 | `GLM-4.7` | 51.52 | 51.52 | **100.0** | 40.42 | 54.50 | 58.68 | 52.49 | -0.942 | 20.0 |
-| DeepSeek #4 | `DeepSeek-V4-Flash` | 45.47 | 45.47 | 99.5 | 43.05 | 53.50 | 49.70 | 35.61 | -0.587 | 16.2 |
-| DeepSeek #5 | `DeepSeek-V4.1-Flash` | 40.85 | 40.89 | 99.6 | 25.47 | 70.28 | 37.45 | 30.21 | -0.668 | 17.5 |
-| DeepSeek #2 | `DeepSeek-V3.1` | 40.45 | 41.62 | 96.4 | 31.74 | 45.37 | 38.93 | 45.78 | -1.023 | 12.5 |
-| DeepSeek #1 | `DeepSeek-V3 (0324)` | 35.43 | 35.73 | 96.4 | 26.60 | 46.40 | 46.31 | 22.42 | -0.967 | 10.0 |
+![Figure 4: Open-Source Skills Paradox](docs/assets/fig4_opensource_skills_paradox.svg)
 
 ---
 
-### 3. 六种去 AI 味策略评估与局部守恒门禁审计（Exp 3：40 道对称子集 × 双底座 = 480 篇）
+## 4. Evaluator Meta-Benchmark (19 Paradigms on 413 Unique Docs)
 
-| 底座模型 | 去 AI 味策略 | 范式类别 | **DSB 总分** ↑ | 可读分（`Read_100`）↑ | 事实保留率（%）↑ | 85% 红线通过率（%）↑ | G0 科普 | G1 公文 | G2 评论 | G3 随笔 | 对真人不败率（%）↑ |
-|:---|:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `DeepSeek-V4.1-Flash` | `s1` 直出基线（Vanilla） | 原生直出 | 46.08 | 46.16 | **99.3** | **97.5** | 22.56 | 86.15 | 51.60 | **23.99** | **27.5** |
-| `DeepSeek-V4.1-Flash` | `s2` 禁词与短句清单 | 表面规则 | 34.12 | 34.18 | 98.2 | **97.5** | 13.87 | 82.68 | 24.19 | 15.76 | 10.0 |
-| `DeepSeek-V4.1-Flash` | `s3` 同体裁范文模仿 | 外部范文 | 43.22 | 43.44 | 97.5 | **97.5** | **34.99** | 86.54 | 30.38 | 20.97 | **27.5** |
-| `DeepSeek-V4.1-Flash` | `s4` 口语人设改写 | 人设重写 | 18.15 | 18.45 | 96.4 | 92.5 | 18.12 | 24.17 | 11.40 | 18.89 | 7.5 |
-| `DeepSeek-V4.1-Flash` | `s5` 两轮自反思精修 | 全文迭代 | 42.13 | 42.71 | 96.4 | 90.0 | 22.86 | 87.10 | 41.74 | 16.80 | 20.0 |
-| `DeepSeek-V4.1-Flash` | **`s6` 双边处方 + 局部门禁** | **零范文门禁** | **46.82** | **46.90** | **99.3** | **97.5** | 22.66 | **87.95** | **52.85** | 23.82 | **27.5** |
-| `GLM-5.3-Flash` | `s1` 直出基线（Vanilla） | 原生直出 | 60.64 | 61.28 | **97.5** | **97.5** | 50.87 | 90.48 | 74.66 | 26.57 | **42.5** |
-| `GLM-5.3-Flash` | `s2` 禁词与短句清单 | 表面规则 | 49.89 | 50.57 | 96.8 | 95.0 | 32.62 | 91.17 | 46.81 | 28.96 | 30.0 |
-| `GLM-5.3-Flash` | `s3` 同体裁范文模仿 | 外部范文 | 59.46 | 60.21 | 97.1 | 95.0 | 44.44 | 90.33 | 70.54 | **32.51** | 35.0 |
-| `GLM-5.3-Flash` | `s4` 口语人设改写 | 人设重写 | 20.97 | 22.84 | 92.1 | 75.0 | 18.02 | 22.39 | 17.99 | 25.50 | 10.0 |
-| `GLM-5.3-Flash` | `s5` 两轮自反思精修 | 全文迭代 | 49.46 | 50.70 | 95.0 | 92.5 | 40.57 | 86.59 | 55.24 | 15.42 | 27.5 |
-| `GLM-5.3-Flash` | **`s6` 双边处方 + 局部门禁** | **零范文门禁** | **63.01** | **63.62** | **97.5** | **97.5** | **53.68** | **91.39** | **77.37** | 29.61 | 32.5 |
-
-![六种去 AI 味策略帕累托前沿与反事实审计](docs/assets/fig3_pareto_humanization_strategies.svg)
-
-> **双底座配对检验与反事实门禁审计**：在完全移除表面规则奖励、仅由正交去偏神经模拟读者主导（方差贡献 `98.87%`）的严苛标尺下，三类传统改写策略均显著劣化（禁词短句表 $\Delta = -11.35$、两轮自反思 $\Delta = -7.57$、口语人设洗稿 $\Delta = -33.80$，Holm $p \le 0.0012$），唯有 **`s6` 双边处方 + 局部门禁**在两个底座上双双稳居第一（DeepSeek 侧 `46.82` vs `46.08`、GLM 侧 `63.01` vs `60.64`，双底座宏平均 **`54.92` vs `53.36`**，$\Delta = +1.56$），且 100% 守住原生直出的事实锚点保留率（`99.3% / 97.5%`）与 85% 事实红线通过率（`97.5%`）。在送审的 284 个命中处方段落中，局部守恒门禁放行 261 段（94.91%），自动拦截并回滚 **14 段**（丢事实锚点 8 段、字数漂移 5 段、丢阿拉伯数字 1 段）；若关闭门禁直接拼回，受影响的 11 篇文档平均 $\text{DSB}$ 将下跌 **12.23 分/篇**（救回 2 篇事实红线文档）。
+| Evaluator Paradigm | Blind Total (38) | Hard Subset (19) | Immunity (Orig40 / Clean40) | G1 Gov Immunity | Rule Gaming (120) | Adaptive (60) |
+|:---|---:|---:|---:|---:|---:|---:|
+| `Fast-DetectGPT` Curvature (ICLR'24) | 44.7% | 42.1% | 97.5% / — | 90.0% / — | 24.2% | 61.7% |
+| `SlopBench` 4-Metric Composite ('26) | 55.3% | 63.2% | 75.0% / — | 70.0% / — | 40.0% | 61.7% |
+| `Tree-of-Writing` (`HoWToBench` ACL'26, DS / GLM) | 39.5% / 44.7% | 26.3% / 31.6% | 97.5% / 95.0% | **100%** / — | 91.7% / 95.0% | 38.3% / 26.7% |
+| Frontier Pairwise (`GPT-6.1-Sol` / `Claude-Sonnet-5.5`) | 68.4% / 47.4% | 63.2% / 31.6% | — | — | — | 75.0% / 80.0% |
+| Frontier Expert Cue (`GPT-6.1-Sol` / `Claude-Sonnet-5.5`, ACL'25) | 65.8% / 55.3% | 57.9% / 57.9% | 92.5–97.5% / **100%** | **100% / 100%** | 82.5% / 58.3% | **96.7%** / 86.7% |
+| **Official `ReaderSim` (5-Member 2B Frozen · Zero API)** | **86.8%** | **78.9%** | **95.0% / 90.0%** | **100% / 100%** | **100.0%** | **91.7%** |
 
 ---
 
-### 4. 十四款高星开源去 AI 味 Skill（★ ≥ 1,000）同底座实测与代偿机理诊断（Exp 4：`DeepSeek-V4.1-Flash`，n = 40 / 行）
+## 5. Quick Reproduction
 
-为检验社区主流去 AI 味开源项目在受控事实中文长文上的真实表现，我们在固定底座 `DeepSeek-V4.1-Flash` 与 40 道四语域对称盲测子集上，以 `s1` 直出原稿（`DSB = 46.08`）为统一待改写初稿，实测对比了 GitHub Stars $\ge 1,000$（累计 **183,249 Stars**）的 **14 款高星开源去 AI 味 Skill**（含真实调用内置 Python 检测脚本 `detect.py` / `check_prose.py` 的两阶段流水线，共新增生成 560 篇）：
+```bash
+# Re-verify all 26 models, 14 open-source skills, and 19 evaluator paradigms (< 3s with cached viewport encodings)
+python3 scripts/evaluate_and_render_deslopbench.py
+```
 
-| 总排名 | 类别 | Skill / 策略名称 | GitHub Stars | 路线定位 | **DSB 总分** ↑ | $\Delta\text{DSB}$ | 可读分 ↑ | 事实保留率 (%) ↑ | 85% 红线 (%) ↑ | 平均句长 (字) | 微短句率 (%) | 标点拐杖 (‰) | 高冷金句率 (%) | Wilcoxon $p$ |
-|:---:|:---:|:---|---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **Ours** | **`s6` 双边处方 + 局部守恒门禁 (Ours)** | — | **段落级确定性处方 + 事实与句长回滚门禁** | **46.82** | **+0.74** | **46.90** | **99.3** | **97.5** | 39.3 | **10.3%** | **7.22** | 30.2% | 0.7390 |
-| **2** | **OpenSource** | **[`MrGeDiao/shuorenhua`](https://github.com/MrGeDiao/shuorenhua) (说人话)** | ★ 3,039 | **保事实剥除包装语与翻译腔（不强制短句）** | **46.25** | **+0.18** | **46.33** | **99.3** | **97.5** | 42.5 | 10.6% | 13.39 | 29.7% | 0.6782 |
-| 3 | Baseline | **`s1` 直出基线 (Vanilla)** | — | 零干预原生直出 | **46.08** | 0.00 | 46.16 | **99.3** | **97.5** | 43.0 | 10.6% | 13.18 | 29.1% | — |
-| 4 | OpenSource | [`op7418/Humanizer-zh`](https://github.com/op7418/Humanizer-zh) (归藏汉化版) | ★ 24,774 | 三级优先级（保事实优先）+ 中文模板清理 | 44.01 | -2.06 | 44.08 | 98.6 | **97.5** | 41.2 | 10.9% | 13.01 | 28.9% | 0.0524 |
-| 5 | OpenSource | [`larashero3-dotcom/lieflat-less-ai-tone`](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) | ★ 10,445 | `detect.py` 520万字语料检测 + 白名单最小改写 | 43.82 | -2.25 | 43.88 | **99.3** | **97.5** | 40.0 | 12.0% | 8.10 | 29.2% | 0.0026 |
-| 6 | Internal | `s3` 同体裁真人范文模仿 | — | 外部同语域真人范文 In-Context 模仿 | 43.22 | -2.86 | 43.44 | 97.5 | **97.5** | 39.7 | 11.3% | 9.95 | 31.2% | 0.7446 |
-| 7 | Internal | `s5` 两轮无门禁全文自反思 | — | 两轮全文自审重写 | 42.13 | -3.95 | 42.71 | 96.4 | 90.0 | 38.1 | 11.8% | 14.21 | 35.2% | 0.0368 |
-| 8 | OpenSource | [`blader/humanizer`](https://github.com/blader/humanizer) (全球第 1 原版) | ★ 79,269 | Wikipedia 24 类 AI 痕迹清单 | 42.04 | -4.03 | 42.70 | 95.7 | 87.5 | 38.5 | 12.4% | 10.61 | 30.4% | 0.0321 |
-| 9 | OpenSource | [`petergyang/no-ai-slop`](https://github.com/petergyang/no-ai-slop) | ★ 14,158 | 20+ 高频 Slop 句式剥离 | 41.85 | -4.23 | 41.95 | 97.9 | **97.5** | 36.6 | 14.4% | 9.60 | 33.3% | 0.0075 |
-| 10 | OpenSource | [`hexiecs/talk-normal`](https://github.com/hexiecs/talk-normal) | ★ 1,900 | 高压缩比去客服腔与废话 | 41.13 | -4.94 | 41.71 | 96.1 | 90.0 | 40.0 | 11.3% | 13.60 | 30.6% | 0.0023 |
-| 11 | OpenSource | [`LifelongLazyLearner/qu-ai-wei`](https://github.com/LifelongLazyLearner/qu-ai-wei) | ★ 1,067 | 简体中文句段信息架构重建 | 41.02 | -5.05 | 41.24 | 97.5 | 95.0 | 38.5 | 12.7% | 12.43 | 34.4% | 0.0310 |
-| 12 | OpenSource | [`orange2ai/renwei-writing`](https://github.com/orange2ai/renwei-writing) (人味儿) | ★ 1,142 | 保住作者存在感 + 事后检查清单 | 40.70 | -5.38 | 40.73 | 98.6 | **97.5** | 39.0 | 11.3% | 11.28 | 30.5% | 0.0005 |
-| 13 | OpenSource | [`conorbronsdon/avoid-ai-writing`](https://github.com/conorbronsdon/avoid-ai-writing) | ★ 6,657 | 审计 + 重写双阶段清单 | 38.57 | -7.50 | 39.19 | 96.8 | 95.0 | 38.8 | 13.0% | 12.94 | 34.3% | 0.0003 |
-| 14 | OpenSource | [`hylarucoder/ai-flavor-remover`](https://github.com/hylarucoder/ai-flavor-remover) | ★ 1,223 | 面向压低检测器率的互动感重写 | 38.51 | -7.56 | 38.67 | 96.4 | 95.0 | 38.6 | 12.5% | 13.23 | 33.0% | 0.0090 |
-| 15 | OpenSource | [`OUBIGFA/de-AI-writing`](https://github.com/OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL) (v2.1) | ★ 1,041 | 7 篇真实作者提炼多维扫描改写 | 36.45 | -9.63 | 36.61 | 96.8 | 95.0 | 37.6 | 12.2% | 11.60 | 32.6% | 0.0002 |
-| 16 | OpenSource | [`Nanako0129/sepia`](https://github.com/Nanako0129/sepia) | ★ 4,079 | `StoryScope` 叙事修复 + 分体裁路由 | 36.09 | -9.98 | 36.19 | 95.7 | 92.5 | 36.2 | 15.5% | 13.27 | 37.5% | 0.0083 |
-| 17 | OpenSource | [`KKKKhazix/human-writing`](https://github.com/KKKKhazix/human-writing) (卡兹克) | ★ 4,941 | `check_prose.py` 诊断 + 活人感叙事改稿 | 35.20 | -10.88 | 35.23 | 98.6 | **97.5** | 34.8 | 16.4% | 4.01 | 38.5% | 0.0003 |
-| 18 | Internal | `s2` 禁词与短句清单 | — | 禁用连接词/破折号 + 强制短句 | 34.12 | -11.95 | 34.18 | 98.2 | **97.5** | 28.3 | 24.4% | 4.15 | 48.6% | 0.0002 |
-| 19 | OpenSource | [`hardikpandya/stop-slop`](https://github.com/hardikpandya/stop-slop) | ★ 19,563 | 极简去填充词与被动句 | 31.27 | -14.81 | 31.70 | 95.7 | 87.5 | 32.0 | 18.9% | 12.24 | 34.4% | <1e-4 |
-| 20 | Internal | `s4` 口语人设重写 | — | 强口语语气词与聊天感重写 | 18.19 | -27.88 | 18.45 | 96.4 | 95.0 | 38.1 | 13.4% | 10.28 | 29.3% | <1e-4 |
-
-![14 款高星开源去 AI 味 Skill 同底座评测总榜与打地鼠代偿相空间诊断](docs/assets/fig5_opensource_skills_comparison.svg)
-
-> **核心发现**：（1）**GitHub Star 数与中文长文去 AI 味真实效用呈零相关**（Spearman $\rho = -0.055, p = 0.85$），**92.9%（13/14）**的高星开源 Skill 在无门禁全文重写下出现净负收益；（2）开源社区唯一取得正向净收益的是 **`MrGeDiao/shuorenhua`（《说人话》，★ 3,039，`46.25, +0.18`）**，因其严格遵循“只改表达、不改事实、不强制切短句”的守恒原则；（3）带静态检测脚本的 **`lieflat-less-ai-tone`（★ 10,445，`43.82, -2.25`）** 虽成功将标点拐杖密度从 `13.18‰` 压降至 `8.10‰` 并保持 `99.3%` 事实保留率，但因无回滚门禁及通用语料词频误删复句关联词而在深度评论语域回落；（4）强风格改写仓库（如 `KKKKhazix/human-writing`）虽将标点拐杖压至 `4.01‰`，却引发微短句率（`16.4%`）与高冷金句起手率（`38.5%`）飙升的**「打地鼠代偿」**；而我方 **`s6`（双边处方 + 局部守恒门禁，`46.82, +0.74`）** 是唯一同时将标点拐杖压入人类中枢带（`7.22‰`）且微短句率不反弹（`10.3%`）的方法，将本文确定性 `LocalGate` 无缝外挂至开源 Skill 即可为其挽回 **`+0.75` 至 `+10.88` 分**的过度改写损耗。
-
----
-
-## 四、引用（Citation）
+## 6. Citation
 
 ```bibtex
-@misc{deslopbench2026,
-  title={DeSlopBench: Benchmarking AI Slop Removal and Writing Naturalness via Human Reader Simulation},
-  author={DeSlopBench Team},
-  year={2026},
-  howpublished={\url{https://github.com/yenanjing/deslopbench}}
+@inproceedings{li2027deslopbench,
+  title     = {DeSlopBench: Benchmarking AI Slop Removal and Long-Form Writing Naturalness via Progressive Reader Simulation},
+  author    = {Wenwei Li},
+  booktitle = {Proceedings of the 65th Annual Meeting of the Association for Computational Linguistics (ACL 2027)},
+  year      = {2027},
+  url       = {https://yenanjing.github.io/deslopbench/}
 }
 ```

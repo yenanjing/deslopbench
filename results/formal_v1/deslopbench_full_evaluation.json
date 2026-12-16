@@ -1,6 +1,6 @@
 {
-  "benchmark": "DeSlopBench Formal v1.0",
-  "evaluator": "Official Frozen ReaderSim v2.1 (5-Member Ensemble) + Deterministic Factual Anchor Gate",
+  "benchmark": "DeSlopBench",
+  "evaluator": "Official Frozen ReaderSim (5-Member Ensemble) + Deterministic Factual Anchor Gate",
   "evaluator_weights_sha256": "15db1846891d352e1d7c018e52e24a839898166fde3e22f9dc233e32bbde5168",
   "tasks_sha256": "eb4287e1e38f4ab1e038bf3e3f26cd9c38fddcf4e08622d9a1b9747dee092f87",
   "exp1_meta_evaluation": {
@@ -56,7 +56,7 @@
         "adaptive_5fam_60_acc_pct": 40.0
       },
       {
-        "method": "ReaderSim v1.0 (单一散文分布尺子 · 无语域路由)",
+        "method": "消融：去内生语域路由 (单一散文分布尺子)",
         "wp25_acc_pct": 76.0,
         "r1_r6_blind_acc_pct": 68.4,
         "r5_r6_hard_acc_pct": 41.7,
@@ -86,7 +86,7 @@
         "adaptive_5fam_60_acc_pct": 68.3
       },
       {
-        "method": "DeSlopBench Official ReaderSim v2.1 (Ours · 5-Member Frozen)",
+        "method": "DeSlopBench Official ReaderSim (Ours · 5-Member Frozen)",
         "wp25_acc_pct": 72.0,
         "r1_r6_blind_acc_pct": 86.8,
         "r5_r6_hard_acc_pct": 78.9,
@@ -590,7 +590,7 @@
       },
       {
         "model_slug": "deepseek_v4_1_flash",
-        "display_name": "DeepSeek-V4.1-Flash",
+        "display_name": "DeepSeek-V4.1-Flash (1017)",
         "family": "DeepSeek",
         "gen_order": 5,
         "count": 80,
@@ -647,10 +647,68 @@
         }
       },
       {
+        "model_slug": "deepseek_v4_1_flash_1214",
+        "display_name": "DeepSeek-V4.1-Flash (1214)",
+        "family": "DeepSeek",
+        "gen_order": 6,
+        "count": 80,
+        "csb_score": 37.68,
+        "readability_100": 38.62,
+        "readersim_raw": -0.4124,
+        "fact_retention_pct": 98.2,
+        "fact_pass_85_pct": 95.0,
+        "non_loss_vs_human_pct": 13.8,
+        "win_vs_human_pct": 6.2,
+        "opening_win0": -0.6846,
+        "mean_chars": 919.0,
+        "by_genre": {
+          "G0": {
+            "csb_score": 30.68,
+            "readability_100": 30.68,
+            "readersim_raw": -0.7845,
+            "fact_retention_pct": 100.0
+          },
+          "G1": {
+            "csb_score": 61.39,
+            "readability_100": 63.24,
+            "readersim_raw": 0.8902,
+            "fact_retention_pct": 97.9
+          },
+          "G2": {
+            "csb_score": 39.79,
+            "readability_100": 41.72,
+            "readersim_raw": -0.3056,
+            "fact_retention_pct": 96.4
+          },
+          "G3": {
+            "csb_score": 18.86,
+            "readability_100": 18.86,
+            "readersim_raw": -1.4496,
+            "fact_retention_pct": 98.6
+          }
+        },
+        "sensors_14d_mean": {
+          "bpc": 2.9741,
+          "low_surp_ratio": 0.2513,
+          "spike_run_p90": 5.6774,
+          "surp_sawtooth": 4.5852,
+          "prose_glue_u": 0.0717,
+          "unbuf_content": 8.2597,
+          "multi_de_rate": 0.025,
+          "pre_verb_hang": 9.2811,
+          "clauses_per_sent": 3.4961,
+          "sent_rhythm_cv": 0.382,
+          "unglossed_rare": 0.5607,
+          "template_skel": 0.0834,
+          "code_switch_err": 0.0893,
+          "affect_excess": 0.0018
+        }
+      },
+      {
         "model_slug": "deepseek_v4_pro",
         "display_name": "DeepSeek-V4-Pro",
         "family": "DeepSeek",
-        "gen_order": 6,
+        "gen_order": 7,
         "count": 80,
         "csb_score": 55.99,
         "readability_100": 56.92,

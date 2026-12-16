@@ -68,8 +68,9 @@ MODEL_DISPLAY_META: List[Tuple[str, str, str, int]] = [
     ("deepseek_v3_1", "DeepSeek-V3.1", "DeepSeek", 2),
     ("deepseek_v3_2", "DeepSeek-V3.2", "DeepSeek", 3),
     ("deepseek_v4_flash", "DeepSeek-V4-Flash", "DeepSeek", 4),
-    ("deepseek_v4_1_flash", "DeepSeek-V4.1-Flash", "DeepSeek", 5),
-    ("deepseek_v4_pro", "DeepSeek-V4-Pro", "DeepSeek", 6),
+    ("deepseek_v4_1_flash", "DeepSeek-V4.1-Flash (1017)", "DeepSeek", 5),
+    ("deepseek_v4_1_flash_1214", "DeepSeek-V4.1-Flash (1214)", "DeepSeek", 6),
+    ("deepseek_v4_pro", "DeepSeek-V4-Pro", "DeepSeek", 7),
     ("glm_4_5", "GLM-4.5", "GLM", 1),
     ("glm_4_6", "GLM-4.6", "GLM", 2),
     ("glm_4_7", "GLM-4.7", "GLM", 3),
@@ -748,7 +749,7 @@ def render_figure1_architecture() -> Path:
 def render_figure2_generational_evolution(exp2: Dict[str, Any]) -> Path:
     """Figure 2: 五大模型家族 25 款跨代模型中文去 AI 味演进轨迹与总榜图"""
     models = exp2["models_chronological"]
-    ds_list = [m for m in models if m["family"] == "DeepSeek"]
+    ds_list = [m for m in models if m["family"] == "DeepSeek" and m["model_slug"] != "deepseek_v4_1_flash_1214"]
     glm_list = [m for m in models if m["family"] == "GLM"]
     hg = exp2["human_gold"]
 
@@ -1055,7 +1056,7 @@ def render_figure4_sensor_heatmap_and_calibration(exp1: Dict[str, Any], exp2: Di
             mat[si, mi] = float(np.clip(z, -2.0, 2.0))
 
     im = ax1.imshow(mat, aspect="auto", cmap="RdBu_r", vmin=-1.6, vmax=1.6)
-    ax1.axvline(5.5, color="#0F172A", linewidth=2.2)  # 分隔 DeepSeek 与 GLM 家族
+    ax1.axvline(sum(1 for m in models if m["family"] == "DeepSeek") - 0.5, color="#0F172A", linewidth=2.2)  # 分隔 DeepSeek 与 GLM 家族
     ax1.set_yticks(np.arange(len(SENSOR_NAMES_14D)))
     ax1.set_yticklabels([SENSOR_LABELS_ZH[sn] for sn in SENSOR_NAMES_14D], fontsize=8.8)
     ax1.set_xticks(np.arange(len(models)))
