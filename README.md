@@ -112,11 +112,11 @@ python3 scripts/evaluate_and_render_deslopbench.py
 ## 6. Citation
 
 ```bibtex
-@inproceedings{li2027deslopbench,
-  title     = {DeSlopBench: Benchmarking AI Slop Removal and Long-Form Writing Naturalness via Progressive Reader Simulation},
-  author    = {Wenwei Li},
-  booktitle = {Proceedings of the 65th Annual Meeting of the Association for Computational Linguistics (ACL 2027)},
-  year      = {2027},
-  url       = {https://yenanjing.github.io/deslopbench/}
+@misc{li2026deslopbench,
+  title        = {DeSlopBench: Benchmarking AI Slop Removal and Long-Form Writing Naturalness via Progressive Reader Simulation},
+  author       = {Wenwei Li},
+  year         = {2026},
+  howpublished = {https://github.com/yenanjing/deslopbench},
+  url          = {https://yenanjing.github.io/deslopbench/}
 }
 ```
