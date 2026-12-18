@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-C-SlopBench Official Frozen Evaluator Engine (`ReaderSim v2.1` + `FactualAnchorGate`)
-=====================================================================================
+DeSlopBench Official Frozen Evaluator Engine (`ReaderSim` + `FactualAnchorGate`)
+================================================================================
 核心设计原则（严格执行「原始生成产物与评估解耦」契约）：
 1. 100% 自包含、零外部临时目录依赖、零 LLM 黑盒裁判、固定 SHA256 权重校验；
-2. 任何时候读取已落盘的 `raw_generations/*.jsonl`，秒级增量重跑评估并输出：
+2. 任何时候读取已落盘的 `raw_generations/*.jsonl` 或单篇文本，秒级运行评估并输出：
    - `readersim_raw`: 原始流式认知阅读分（典型区间 [-2.5, +1.5]，>0 为母语自然正分带）；
    - `readability_100`: 单调 Sigmoid 校准百分制可读分 `100 * sigmoid(0.85 * (score + 0.35))`；
    - `router_probs`: 内生隐式 4 语域软路由后验 `[p_G0_科普, p_G1_公文手册, p_G2_深度评论, p_G3_随笔个体]`；
@@ -38,11 +38,15 @@ jieba.initialize()
 EVAL_DIR = Path(__file__).resolve().parent
 DEFAULT_WEIGHTS_PATH = EVAL_DIR / "weights/frozen_v21_official_5member_readersim.pt"
 OFFICIAL_WEIGHTS_SHA256 = "15db1846891d352e1d7c018e52e24a839898166fde3e22f9dc233e32bbde5168"
+DEFAULT_HF_QWEN_REPO_ID = "Qwen/Qwen3.5-2B-Base"
 
 DEFAULT_QWEN_BASE_CANDIDATES = [
+    os.environ.get("DESLOPBENCH_QWEN_BASE", ""),
     os.environ.get("CSLOPBENCH_QWEN_BASE", ""),
-    "/Users/yenanjing/.penguin/data/projects/default_project/agents/default_agent/shared_env/models/Qwen3.5-2B-Base",
-    "/Users/yenanjing/.penguin/data/default_project/agents/default_agent/shared_env/models/Qwen3.5-2B-Base",
+    str(EVAL_DIR.parent / "models/Qwen3.5-2B-Base"),
+    str(Path.home() / ".cache/deslopbench/Qwen3.5-2B-Base"),
+    str(Path.home() / ".penguin/data/projects/default_project/agents/default_agent/shared_env/models/Qwen3.5-2B-Base"),
+    str(Path.home() / ".penguin/data/default_project/agents/default_agent/shared_env/models/Qwen3.5-2B-Base"),
 ]
 
 SENSOR_NAMES_14D = [
@@ -386,7 +390,7 @@ def compute_doc_14d_sensors(chunks: List[str], raw_text: str, lm4_seq: np.ndarra
     return np.stack(rows, axis=0)
 
 
-# ──────────────────────── 3. ReaderSim v2.1 冻结网络架构 ────────────────────────
+# ──────────────────────── 3. ReaderSim 冻结网络架构 ────────────────────────
 
 class GenreAgnosticCognitiveReaderSimV2(nn.Module):
     def __init__(self, calib_bufs: Dict[str, torch.Tensor], d_wm: int = 32, mode: str = "full", echo_tau: float = 0.62):
@@ -730,7 +734,7 @@ def evaluate_factual_anchors(
 
 
 def raw_to_readability_100(raw_score: float) -> float:
-    """将 ReaderSim v2.1 原始对数效用分单调映射至 [0, 100] 可读分。"""
+    """将 ReaderSim 原始对数效用分单调映射至 [0, 100] 可读分。"""
     return round(100.0 / (1.0 + math.exp(-1.15 * (raw_score - 0.10))), 2)
 
 
@@ -777,7 +781,7 @@ def compute_bipolar_calibrated_score(
     char_len: int,
 ) -> Tuple[float, float]:
     """
-    统一单轨、连续可微分的正交去偏神经认知阅读模拟器合成公式（ReaderSim v2.1 Unified Continuous Architecture）：
+    统一单轨、连续可微分的正交去偏神经认知阅读模拟器合成公式（ReaderSim Unified Continuous Architecture）：
     - 神经模拟读者效用项 `u_neural` 占跨模型总分方差 98.87%（协方差贡献 >100%）；
     - 正交去偏增量 `debias_boost` 非负有界，仅在去偏增益与正向共振上施加平滑语域/熵/乱序阻尼，对负域困难对 100% 保持原始排序；
     - 零题库正则、零硬阈值阶跃后门，彻底防御段切分、语域伪装、首屏嫁接、木马金句、乱序与表面标点擦除攻击。
@@ -908,10 +912,16 @@ class OfficialCSlopBenchEvaluator:
             m.eval()
             self.members.append(m)
 
-        self.qwen_base_dir = qwen_base_dir or next((p for p in DEFAULT_QWEN_BASE_CANDIDATES if p and Path(p).exists()), "")
+        local_cand = next((p for p in DEFAULT_QWEN_BASE_CANDIDATES if p and Path(p).exists()), "")
+        self.qwen_base_dir = qwen_base_dir or local_cand or DEFAULT_HF_QWEN_REPO_ID
         self._tok = None
         self._lm = None
-        self._device = "mps" if torch.backends.mps.is_available() else "cpu"
+        if torch.cuda.is_available():
+            self._device = "cuda"
+        elif torch.backends.mps.is_available():
+            self._device = "mps"
+        else:
+            self._device = "cpu"
 
         self.cache_path = Path(cache_path) if cache_path else None
         self.chunk_cache: Dict[str, Tuple[torch.Tensor, torch.Tensor]] = {}
@@ -924,8 +934,8 @@ class OfficialCSlopBenchEvaluator:
     def _ensure_backbone(self) -> None:
         if self._lm is not None:
             return
-        if not self.qwen_base_dir or not Path(self.qwen_base_dir).exists():
-            raise FileNotFoundError(f"Qwen3.5-2B-Base model directory not found: {self.qwen_base_dir}")
+        if not self.qwen_base_dir:
+            self.qwen_base_dir = DEFAULT_HF_QWEN_REPO_ID
         self._tok = AutoTokenizer.from_pretrained(self.qwen_base_dir, trust_remote_code=True)
         if self._tok.pad_token_id is None:
             self._tok.pad_token = self._tok.eos_token
@@ -982,9 +992,12 @@ class OfficialCSlopBenchEvaluator:
                 am_np = attn_mask.cpu().numpy()
                 del out, nll, input_ids, attn_mask
                 buf_h.clear()
-                if self._device == "mps" and ((st // batch_size) % 8 == 0):
-                    torch.mps.synchronize()
-                    torch.mps.empty_cache()
+                if ((st // batch_size) % 8 == 0):
+                    if self._device == "mps":
+                        torch.mps.synchronize()
+                        torch.mps.empty_cache()
+                    elif self._device == "cuda":
+                        torch.cuda.empty_cache()
 
                 for bi, btxt in enumerate(batch):
                     vlen_h = max(1, int(am_np[bi].sum()))
@@ -1097,13 +1110,39 @@ class OfficialCSlopBenchEvaluator:
         return results
 
 
+OfficialDeSlopBenchEvaluator = OfficialCSlopBenchEvaluator
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Re-score raw generations with Official Frozen C-SlopBench Evaluator")
-    ap.add_argument("--tasks", required=True, help="Path to tasks_80.jsonl")
-    ap.add_argument("--raw-dir", required=True, help="Directory containing per-model raw generation JSONL files")
+    ap = argparse.ArgumentParser(description="Score texts or raw generations with Official Frozen DeSlopBench Evaluator (ReaderSim)")
+    ap.add_argument("--text", default="", help="Single text string to score directly")
+    ap.add_argument("--text-file", default="", help="Path to a single .txt/.md file to score")
+    ap.add_argument("--anchors", default="", help="Optional comma-separated factual anchors for single-text scoring")
+    ap.add_argument("--qwen-base", default="", help="Local path or HuggingFace repo ID for Qwen3.5-2B-Base")
+    ap.add_argument("--tasks", default="", help="Path to tasks_80.jsonl (for batch benchmark evaluation)")
+    ap.add_argument("--raw-dir", default="", help="Directory containing per-model raw generation JSONL files")
     ap.add_argument("--cache", default="", help="Optional chunk feature cache .pt path")
-    ap.add_argument("--output", required=True, help="Output evaluation report JSON path")
+    ap.add_argument("--output", default="", help="Output evaluation report JSON path")
     args = ap.parse_args()
+
+    # Single-document quick evaluation mode
+    if args.text or args.text_file:
+        raw_text = Path(args.text_file).read_text(encoding="utf-8") if args.text_file else args.text
+        anc_list = [a.strip() for a in args.anchors.split(",") if a.strip()] if args.anchors else []
+        cache_p = Path(args.cache) if args.cache else None
+        ev = OfficialCSlopBenchEvaluator(
+            qwen_base_dir=args.qwen_base or None,
+            cache_path=cache_p,
+        )
+        res = ev.score_batch([raw_text], [anc_list])[0]
+        if args.output:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+            Path(args.output).write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return
+
+    if not args.tasks or not args.raw_dir or not args.output:
+        ap.error("Provide either (--text / --text-file) for single-document scoring, or (--tasks --raw-dir --output) for benchmark evaluation.")
 
     tasks = {
         json.loads(l)["task_id"]: json.loads(l)
@@ -1111,7 +1150,10 @@ def main() -> None:
         if l.strip()
     }
     cache_p = Path(args.cache) if args.cache else Path(args.output).parent / "official_qwen_chunk_cache.pt"
-    ev = OfficialCSlopBenchEvaluator(cache_path=cache_p)
+    ev = OfficialCSlopBenchEvaluator(
+        qwen_base_dir=args.qwen_base or None,
+        cache_path=cache_p,
+    )
 
     # First score human gold references
     ordered_tids = sorted(tasks.keys())
@@ -1190,7 +1232,7 @@ def main() -> None:
         )
 
     out_obj = {
-        "evaluator_version": "C-SlopBench Official Frozen ReaderSim v2.1",
+        "evaluator_version": "DeSlopBench Official Frozen ReaderSim",
         "weights_sha256": OFFICIAL_WEIGHTS_SHA256,
         "total_tasks": len(ordered_tids),
         "human_gold_summary": {

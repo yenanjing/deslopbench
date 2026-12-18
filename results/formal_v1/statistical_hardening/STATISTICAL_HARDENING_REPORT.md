@@ -1,6 +1,6 @@
 # DeSlopBench 正式实验统计夯实报告（Phase 1）
 
-> 全流程零 LLM API 调用：只用冻结的 `Official ReaderSim v2.1` 在本地对永久原始文本重新计分，再在逐篇得分底账上做配对重采样统计。
+> 全流程零 LLM API 调用：只用冻结的 `Official ReaderSim` 在本地对永久原始文本重新计分，再在逐篇得分底账上做配对重采样统计。
 
 ## 摘要（可直接引用的 6 条结论）
 

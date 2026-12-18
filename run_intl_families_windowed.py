@@ -19,7 +19,7 @@ DeSlopBench 国际三大家族跨代际演进（GPT 6 代 / Claude 5 代 / Gemin
    - 四语域分层两半场交错（Half-A 01..10 号共 40 题对称子集 -> Half-B 11..20 号补齐 80 题）。
 4. 四通道独立单并发（`codex` / `antigravity` / `haoai` / `openrouter` 各 1 线程，通道内 round-robin 轮询 + 礼貌间隔），
    遇连续配额/限流错误自动熔断当前模型桶顺延下一时间窗口，带 `flock` 单实例排他锁。
-5. 每窗口收尾自动调用冻结 `OfficialCSlopBenchEvaluator` (`ReaderSim v2.1`) 刷新 JSON 与 Markdown 跨代榜单。
+5. 每窗口收尾自动调用冻结 `OfficialCSlopBenchEvaluator` (`ReaderSim`) 刷新 JSON 与 Markdown 跨代榜单。
 """
 from __future__ import annotations
 
@@ -415,7 +415,7 @@ def evaluate_intl_families() -> Dict[str, Any]:
         log_msg("[Eval] No completed documents yet; skipping ReaderSim load.")
         return {"models": [], "updated_utc": datetime.now(timezone.utc).isoformat()}
 
-    log_msg("[Eval] Loading frozen OfficialCSlopBenchEvaluator (ReaderSim v2.1)...")
+    log_msg("[Eval] Loading frozen OfficialCSlopBenchEvaluator (ReaderSim)...")
     ev = OfficialCSlopBenchEvaluator(cache_path=OUT_RES_DIR / "official_intl_qwen_chunk_cache.pt")
 
     human_texts = [tasks[tid]["human_reference"] for tid in ordered_tids]
@@ -626,7 +626,7 @@ def main() -> None:
         help="Execution window quota preset",
     )
     ap.add_argument("--sleep-sec", type=float, default=6.0, help="Polite sleep seconds per local-proxy channel")
-    ap.add_argument("--eval-only", action="store_true", help="Only run ReaderSim v2.1 evaluation on existing JSONLs")
+    ap.add_argument("--eval-only", action="store_true", help="Only run ReaderSim evaluation on existing JSONLs")
     ap.add_argument("--max-per-model", type=int, default=0, help="Optional cap for smoke testing (0 = use window target)")
     args = ap.parse_args()
 

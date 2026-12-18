@@ -5,7 +5,7 @@ C-SlopBench 阶段一：统计夯实管线 (`run_statistical_hardening.py`)
 ================================================================
 设计契约：
 1. **零 LLM API 费用**：只读取 `data/formal_v1/raw_generations/` 的永久原始文本，用冻结的
-   `Official ReaderSim v2.1` 本地重算逐篇得分（命中 `official_qwen_chunk_cache.pt`），
+   `Official ReaderSim` 本地重算逐篇得分（命中 `official_qwen_chunk_cache.pt`），
    再在逐篇分数上做配对重采样统计，不调用任何生成/裁判模型。
 2. **零污染**：官方缓存与冻结报告只读；局部门禁反事实所需的新分块单独写入 side cache。
 3. **可复现**：所有随机性来自 `--seed`（默认 20261201），每个比较用稳定 CRC32 派生子种子。
@@ -801,7 +801,7 @@ def write_report(out_dir: Path, ctx: Dict[str, Any]) -> Path:
     A = L.append
     A("# DeSlopBench 正式实验统计夯实报告（Phase 1）")
     A("")
-    A("> 全流程零 LLM API 调用：只用冻结的 `Official ReaderSim v2.1` 在本地对永久原始文本重新计分，"
+    A("> 全流程零 LLM API 调用：只用冻结的 `Official ReaderSim` 在本地对永久原始文本重新计分，"
       "再在逐篇得分底账上做配对重采样统计。")
     A("")
 
@@ -1343,7 +1343,7 @@ def main() -> None:
     tasks = {json.loads(l)["task_id"]: json.loads(l) for l in (FORMAL_DIR / "tasks_80.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
     frozen = json.loads(FROZEN_JSON.read_text(encoding="utf-8"))
 
-    print(">>> [1/7] Scoring 1,520 documents with frozen Official ReaderSim v2.1 (cache hits only) ...", flush=True)
+    print(">>> [1/7] Scoring 1,520 documents with frozen Official ReaderSim (cache hits only) ...", flush=True)
     ev = OfficialCSlopBenchEvaluator(cache_path=OFFICIAL_CACHE)
     rows = score_all_documents(ev, tasks)
     with (out_dir / "per_doc_scores.jsonl").open("w", encoding="utf-8") as fh:

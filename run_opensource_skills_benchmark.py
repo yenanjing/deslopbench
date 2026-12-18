@@ -734,7 +734,7 @@ def evaluate_and_render_exp4() -> None:
         "",
         "- **统一测试底座**：`DeepSeek-V4.1-Flash`（`deepseek/deepseek-v4.1-flash-1017`）",
         "- **统一输入与测试集**：Exp 3 标准 40 道四语域对称盲测子集（G0 科普 / G1 公文 / G2 评论 / G3 随笔 各 10 题），统一以 `s1` 直出原稿（`DSB = 46.08`）作为待改写初稿",
-        "- **评估器**：正交去偏冻结 `Official ReaderSim v2.1` + 空间跨度事实锚点护栏 `FactualAnchorGate`（与主榜 100% 同源单轨）",
+        "- **评估器**：正交去偏冻结 `Official ReaderSim` + 空间跨度事实锚点护栏 `FactualAnchorGate`（与主榜 100% 同源单轨）",
         "",
         "## 一、14 款开源去 AI 味 Skill 与我方 `s6` 门禁及基线同台总榜（按 DSB 总分降序）",
         "",

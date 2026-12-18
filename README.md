@@ -102,11 +102,30 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 
 ---
 
-## 5. Quick Reproduction
+## 5. Quickstart & Local Evaluation
+
+The frozen 5-member `ReaderSim` weights (`evaluators/weights/frozen_v21_official_5member_readersim.pt`, SHA256: `15db1846...de5168`) and the 80 benchmark tasks (`data/formal_v1/tasks_80.jsonl`) are included in this repository. On first run, the feature backbone (`Qwen/Qwen3.5-2B-Base`) is automatically loaded from local cache or downloaded from Hugging Face.
 
 ```bash
-# Re-verify all 26 models, 14 open-source skills, and 19 evaluator paradigms (< 3s with cached viewport encodings)
-python3 scripts/evaluate_and_render_deslopbench.py
+pip install -r requirements.txt
+
+# 1. Score a single article (.txt / .md) with frozen ReaderSim
+python3 -m evaluators.readersim_official --text-file path/to/article.md
+
+# 2. Score a directory of benchmark model generations against the 80 tasks
+python3 -m evaluators.readersim_official \
+  --tasks data/formal_v1/tasks_80.jsonl \
+  --raw-dir data/formal_v1/raw_generations/exp2_main \
+  --output results/my_eval_report.json
+```
+
+**Python API:**
+```python
+from evaluators.readersim_official import OfficialDeSlopBenchEvaluator
+
+evaluator = OfficialDeSlopBenchEvaluator()  # auto-loads frozen 5-member weights + Qwen/Qwen3.5-2B-Base
+report = evaluator.score_batch(["Your long-form article text here..."])[0]
+print(report["csb_score"], report["readability_100"], report["router_probs"])
 ```
 
 ## 6. Citation
