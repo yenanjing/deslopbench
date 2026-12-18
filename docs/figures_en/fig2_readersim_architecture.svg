@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="500" viewBox="0 0 1360 500">
+<defs>
+  <linearGradient id="foveaGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+    <stop offset="0%" stop-color="#FDE047" stop-opacity="0.65"/>
+    <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="funnelBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#60A5FA"/>
+    <stop offset="100%" stop-color="#2563EB"/>
+  </linearGradient>
+  <linearGradient id="bandGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.45"/>
+    <stop offset="22%" stop-color="#86EFAC" stop-opacity="0.55"/>
+    <stop offset="78%" stop-color="#86EFAC" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#FCA5A5" stop-opacity="0.45"/>
+  </linearGradient>
+</defs>
+<style>
+  .h1 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 800; fill: #0F172A; }
+  .h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #0F172A; }
+  .lb { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; fill: #334155; }
+  .zh { font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif; font-weight: 600; }
+  .mn { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 700; }
+</style>
+<rect width="1360" height="500" fill="#FFFFFF"/>
+<rect x="10.0" y="11.0" width="280.0" height="484.0" rx="10.0" fill="#0F172A" fill-opacity="0.055"/>
+<rect x="8.0" y="8.0" width="280.0" height="484.0" rx="10.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="22" y="30" class="h1" font-size="12.8">(a) Reading Paradigm Shift</text>
+<rect x="20.0" y="45.0" width="260.0" height="196.0" rx="8.0" fill="#0F172A" fill-opacity="0.03"/>
+<rect x="18.0" y="42.0" width="260.0" height="196.0" rx="8.0" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+<circle cx="34" cy="58" r="9" fill="#E11D48"/>
+<text x="34" y="62" text-anchor="middle" class="h1" font-size="10.5" fill="#FFFFFF">✕</text>
+<text x="49" y="62" class="h2" font-size="11.2" fill="#9F1239">Global Scanner &amp; Rule Cut</text>
+<rect x="30" y="74" width="84" height="106" rx="4" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.2"/>
+<line x1="38" y1="84" x2="106" y2="84" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="93" x2="106" y2="93" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="102" x2="106" y2="102" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="111" x2="106" y2="111" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="120" x2="106" y2="120" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="129" x2="106" y2="129" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="138" x2="106" y2="138" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="147" x2="106" y2="147" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="156" x2="106" y2="156" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="38" y1="165" x2="106" y2="165" stroke="#CBD5E1" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="34" y="78" width="76" height="90" rx="2" fill="#FFE4E6" fill-opacity="0.35" stroke="#E11D48" stroke-width="1.4" stroke-dasharray="4,2"/>
+<ellipse cx="72" cy="123" rx="18" ry="10" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5"/>
+<circle cx="72" cy="123" r="4.5" fill="#E11D48"/>
+<text x="72" y="193" text-anchor="middle" class="mn" font-size="8.6" fill="#9F1239">3,000c All-at-Once</text>
+<line x1="118.0" y1="125.0" x2="133.8" y2="125.0" stroke="#E11D48" stroke-width="1.6" stroke-linecap="round"/><polygon points="138.0,125.0 131.5,128.1 131.5,121.9" fill="#E11D48"/>
+<circle cx="152" cy="90" r="5.5" fill="none" stroke="#BE123C" stroke-width="1.8"/>
+<circle cx="152" cy="106" r="5.5" fill="none" stroke="#BE123C" stroke-width="1.8"/>
+<line x1="156" y1="93" x2="178" y2="105" stroke="#BE123C" stroke-width="2.0" stroke-linecap="round"/>
+<line x1="156" y1="103" x2="178" y2="91" stroke="#BE123C" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="182" y="88" width="84" height="20" rx="4" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.0"/>
+<text x="224" y="101.5" text-anchor="middle" class="zh" font-size="8.8" fill="#BE123C" text-decoration="line-through">此外 / ——</text>
+<rect x="146" y="118" width="120" height="20" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.0"/>
+<text x="206" y="131.5" text-anchor="middle" class="mn" font-size="8.5" fill="#047857">Rule Hits: 0 ✓ (Fooled)</text>
+<g transform="translate(148,152) rotate(-8)">
+  <rect x="0" y="0" width="32" height="18" rx="3" fill="#FECDD3" stroke="#E11D48" stroke-width="1.2"/>
+  <line x1="5" y1="9" x2="27" y2="9" stroke="#9F1239" stroke-width="2.0"/>
+</g>
+<g transform="translate(188,152) rotate(9)">
+  <rect x="0" y="0" width="32" height="18" rx="3" fill="#FECDD3" stroke="#E11D48" stroke-width="1.2"/>
+  <line x1="5" y1="9" x2="27" y2="9" stroke="#9F1239" stroke-width="2.0"/>
+</g>
+<g transform="translate(228,152) rotate(-6)">
+  <rect x="0" y="0" width="32" height="18" rx="3" fill="#FECDD3" stroke="#E11D48" stroke-width="1.2"/>
+  <line x1="5" y1="9" x2="27" y2="9" stroke="#9F1239" stroke-width="2.0"/>
+</g>
+<polyline points="183,149 180,158 185,161 182,171" fill="none" stroke="#E11D48" stroke-width="1.6"/>
+<polyline points="223,149 220,158 225,161 222,171" fill="none" stroke="#E11D48" stroke-width="1.6"/>
+<text x="206" y="193" text-anchor="middle" class="mn" font-size="8.6" fill="#E11D48">Broken Staccato Flow</text>
+<text x="148" y="226" text-anchor="middle" class="lb" font-size="8.8" fill="#881337">Blind to local cadence &amp; bridge cuts</text>
+<rect x="20.0" y="253.0" width="260.0" height="230.0" rx="8.0" fill="#0F172A" fill-opacity="0.03"/>
+<rect x="18.0" y="250.0" width="260.0" height="230.0" rx="8.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.3"/>
+<circle cx="34" cy="266" r="9" fill="#059669"/>
+<text x="34" y="270" text-anchor="middle" class="h1" font-size="10.5" fill="#FFFFFF">✓</text>
+<text x="49" y="270" class="h2" font-size="11.2" fill="#065F46">Sequential Human Reader</text>
+<path d="M 46,385 L 46,365 C 32,356 28,334 36,316 C 44,298 68,294 84,306 C 96,315 100,328 98,342 L 105,350 L 97,355 C 95,366 86,372 74,373 L 74,385 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6" stroke-linejoin="round"/>
+<ellipse cx="64" cy="322" rx="20" ry="13" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2" stroke-dasharray="3,2"/>
+<circle cx="55" cy="320" r="3.5" fill="#2563EB"/>
+<circle cx="66" cy="316" r="3.5" fill="#2563EB"/>
+<circle cx="74" cy="324" r="3.5" fill="#2563EB"/>
+<line x1="55" y1="320" x2="66" y2="316" stroke="#2563EB" stroke-width="1.3"/>
+<line x1="66" y1="316" x2="74" y2="324" stroke="#2563EB" stroke-width="1.3"/>
+<text x="64" y="294" text-anchor="middle" class="mn" font-size="8.2" fill="#1D4ED8">Bounded WM</text>
+<circle cx="91" cy="338" r="3.2" fill="#0F172A"/>
+<polygon points="95,338 168,306 168,370" fill="url(#foveaGrad)" stroke="#D97706" stroke-width="1.1" stroke-dasharray="3,2"/>
+<text x="132" y="341" text-anchor="middle" class="mn" font-size="8.0" fill="#B45309">~210c Cone</text>
+<rect x="168" y="282" width="92" height="122" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+<rect x="174" y="288" width="80" height="28" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="214" y="305" text-anchor="middle" class="mn" font-size="8.2" fill="#64748B">W_{t-1} (In WM)</text>
+<path d="M 174,298 Q 124,276 82,310" fill="none" stroke="#2563EB" stroke-width="1.4" stroke-dasharray="3,2"/>
+<rect x="172" y="322" width="84" height="36" rx="4" fill="#FEF9C3" stroke="#D97706" stroke-width="1.8"/>
+<text x="214" y="337" text-anchor="middle" class="mn" font-size="9.0" fill="#B45309">Viewport W_t</text>
+<text x="214" y="350" text-anchor="middle" class="lb" font-size="8.0" fill="#92400E">210 Chars Active</text>
+<rect x="174" y="364" width="80" height="32" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
+<text x="214" y="383" text-anchor="middle" class="mn" font-size="8.2" fill="#94A3B8">W_{t+1} (Unseen)</text>
+<rect x="26" y="418" width="78" height="22" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.0"/>
+<text x="65" y="432.5" text-anchor="middle" class="h2" font-size="8.0" fill="#0F766E">① 210c Viewport</text>
+<rect x="108" y="418" width="78" height="22" rx="4" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.0"/>
+<text x="147" y="432.5" text-anchor="middle" class="h2" font-size="8.0" fill="#1D4ED8">② 32D Memory</text>
+<rect x="188" y="418" width="78" height="22" rx="4" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.0"/>
+<text x="227" y="432.5" text-anchor="middle" class="h2" font-size="8.0" fill="#6D28D9">③ Register Lens</text>
+<text x="148" y="462" text-anchor="middle" class="h2" font-size="9.2" fill="#065F46">Frozen 2B · 5-Member · $0 API</text>
+<line x1="290.0" y1="250.0" x2="302.8" y2="250.0" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/><polygon points="308.0,250.0 300.0,253.8 300.0,246.2" fill="#0F766E"/>
+<rect x="312.0" y="11.0" width="602.0" height="484.0" rx="10.0" fill="#0F172A" fill-opacity="0.055"/>
+<rect x="310.0" y="8.0" width="602.0" height="484.0" rx="10.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="326" y="30" class="h1" font-size="12.8">(b) Progressive ReaderSim Architecture (3 Human Cognitive Modules)</text>
+<rect x="324.0" y="45.0" width="578.0" height="140.0" rx="8.0" fill="#0F172A" fill-opacity="0.03"/>
+<rect x="322.0" y="42.0" width="578.0" height="140.0" rx="8.0" fill="#F0FDFA" stroke="#14B8A6" stroke-width="1.3"/>
+<rect x="322" y="42" width="578" height="22" rx="8" fill="#0F766E"/>
+<text x="334" y="57" class="h1" font-size="10.8" fill="#FFFFFF">① Physiological Layer: 210-Char Viewport + 14-D Zero-Lexicon Rhythm Sensors</text>
+<polygon points="338.0,84.0 350.0,76.0 424.0,76.0 412.0,84.0" fill="#5EEAD4" stroke="#134E4A" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="412.0,84.0 424.0,76.0 424.0,138.0 412.0,146.0" fill="#115E59" stroke="#134E4A" stroke-width="1.1" stroke-linejoin="round"/>
+<rect x="338.0" y="84.0" width="74.0" height="62.0" fill="#0D9488" stroke="#134E4A" stroke-width="1.1" stroke-linejoin="round"/>
+<text x="375" y="106" text-anchor="middle" class="h1" font-size="9.2" fill="#FFFFFF">Qwen3.5-2B</text>
+<text x="375" y="120" text-anchor="middle" class="mn" font-size="8.0" fill="#CCFBF1">Frozen L15</text>
+<text x="375" y="135" text-anchor="middle" class="mn" font-size="7.8" fill="#FEF08A">❄ 144 Tok</text>
+<text x="375" y="164" text-anchor="middle" class="mn" font-size="8.2" fill="#0F766E">h_t ∈ ℝ²⁰⁴⁸ + b_i</text>
+<line x1="426.0" y1="114.0" x2="443.8" y2="114.0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/><polygon points="448.0,114.0 441.5,117.1 441.5,110.9" fill="#0F766E"/>
+<rect x="452" y="72" width="244" height="98" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+<text x="574" y="86" text-anchor="middle" class="h2" font-size="9.0" fill="#0F766E">Token Surprisal Wave b_i = −log₂ P(x_i | x_&lt;i)</text>
+<rect x="460" y="92" width="110" height="50" rx="4" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.0"/>
+<polyline points="465,120 474,104 483,124 492,106 501,122 510,105 519,123 528,107 537,121 546,106 555,120 564,108" fill="none" stroke="#059669" stroke-width="1.8"/>
+<circle cx="483" cy="123" r="2.6" fill="#10B981"/>
+<circle cx="519" cy="123" r="2.6" fill="#10B981"/>
+<circle cx="555" cy="123" r="2.6" fill="#10B981"/>
+<text x="515" y="136" text-anchor="middle" class="mn" font-size="7.6" fill="#065F46">✓ Human Sawtooth</text>
+<text x="515" y="156" text-anchor="middle" class="lb" font-size="8.0" fill="#047857">Balanced Breath</text>
+<rect x="578" y="92" width="110" height="50" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.0"/>
+<polyline points="583,126 593,126 603,126 613,126 623,126 631,96 639,96 647,96 655,96 663,126 673,126 683,126" fill="none" stroke="#DC2626" stroke-width="1.8"/>
+<rect x="629" y="94" width="28" height="10" rx="2" fill="#FEE2E2"/>
+<text x="643" y="102" text-anchor="middle" class="mn" font-size="6.8" fill="#B91C1C">Spike!</text>
+<text x="633" y="136" text-anchor="middle" class="mn" font-size="7.6" fill="#991B1B">✕ Cliché + Stall</text>
+<text x="633" y="156" text-anchor="middle" class="lb" font-size="8.0" fill="#BE123C">Flat Valley → Spike</text>
+<line x1="698.0" y1="114.0" x2="713.8" y2="114.0" stroke="#0F766E" stroke-width="1.8" stroke-linecap="round"/><polygon points="718.0,114.0 711.5,117.1 711.5,110.9" fill="#0F766E"/>
+<rect x="722" y="72" width="166" height="98" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.2"/>
+<text x="805" y="86" text-anchor="middle" class="h2" font-size="9.0" fill="#0F766E">14-D Sensor Vector s_t</text>
+<rect x="731.0" y="100" width="7.8" height="22" rx="1.5" fill="#0D9488"/>
+<rect x="741.6" y="106" width="7.8" height="16" rx="1.5" fill="#0D9488"/>
+<rect x="752.2" y="96" width="7.8" height="26" rx="1.5" fill="#0D9488"/>
+<rect x="762.8" y="102" width="7.8" height="20" rx="1.5" fill="#0D9488"/>
+<rect x="773.4" y="104" width="7.8" height="18" rx="1.5" fill="#2563EB"/>
+<rect x="784.0" y="97" width="7.8" height="25" rx="1.5" fill="#2563EB"/>
+<rect x="794.6" y="107" width="7.8" height="15" rx="1.5" fill="#2563EB"/>
+<rect x="805.2" y="99" width="7.8" height="23" rx="1.5" fill="#2563EB"/>
+<rect x="815.8" y="101" width="7.8" height="21" rx="1.5" fill="#2563EB"/>
+<rect x="826.4" y="105" width="7.8" height="17" rx="1.5" fill="#2563EB"/>
+<rect x="837.0" y="98" width="7.8" height="24" rx="1.5" fill="#7C3AED"/>
+<rect x="847.6" y="108" width="7.8" height="14" rx="1.5" fill="#7C3AED"/>
+<rect x="858.2" y="103" width="7.8" height="19" rx="1.5" fill="#7C3AED"/>
+<rect x="868.8" y="100" width="7.8" height="22" rx="1.5" fill="#7C3AED"/>
+<text x="752" y="133" text-anchor="middle" class="mn" font-size="7.2" fill="#0D9488">4D Rhy</text>
+<text x="805" y="133" text-anchor="middle" class="mn" font-size="7.2" fill="#2563EB">6D Syn</text>
+<text x="858" y="133" text-anchor="middle" class="mn" font-size="7.2" fill="#7C3AED">4D Reg</text>
+<rect x="732" y="140" width="146" height="22" rx="4" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.0"/>
+<text x="805" y="154.5" text-anchor="middle" class="mn" font-size="8.0" fill="#0F766E">Softmin Drop-Off Pool</text>
+<rect x="324.0" y="195.0" width="578.0" height="144.0" rx="8.0" fill="#0F172A" fill-opacity="0.03"/>
+<rect x="322.0" y="192.0" width="578.0" height="144.0" rx="8.0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.3"/>
+<rect x="322" y="192" width="578" height="22" rx="8" fill="#1D4ED8"/>
+<text x="334" y="207" class="h1" font-size="10.8" fill="#FFFFFF">② Cognitive Layer: 64:1 Working-Memory Bottleneck (32-D GRU) &amp; Orthogonal Debiasing</text>
+<polygon points="336,226 336,304 382,282 382,248" fill="url(#funnelBlue)" stroke="#1E40AF" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="359" y="263" text-anchor="middle" class="h1" font-size="8.4" fill="#FFFFFF">64:1</text>
+<text x="359" y="275" text-anchor="middle" class="mn" font-size="7.4" fill="#DBEAFE">Funnel</text>
+<text x="359" y="320" text-anchor="middle" class="mn" font-size="8.0" fill="#1E3A8A">2048D → 32D</text>
+<path d="M 396.0,236.0 L 396.0,292.0 A 26.0,8.0 0 0 0 448.0,292.0 L 448.0,236.0 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.3" stroke-linejoin="round"/>
+<ellipse cx="422.0" cy="236.0" rx="26.0" ry="8.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="1.3"/>
+<path d="M 438,230 C 460,216 462,252 448,256" fill="none" stroke="#1D4ED8" stroke-width="1.6"/>
+<polygon points="448,256 455,252 453,260" fill="#1D4ED8"/>
+<text x="422" y="264" text-anchor="middle" class="h1" font-size="9.0" fill="#1E3A8A">32-D GRU</text>
+<text x="422" y="277" text-anchor="middle" class="mn" font-size="8.0" fill="#1D4ED8">m_{t-1}→m_t</text>
+<text x="422" y="320" text-anchor="middle" class="mn" font-size="8.0" fill="#1E3A8A">Memory State</text>
+<line x1="454.0" y1="266.0" x2="469.8" y2="266.0" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/><polygon points="474.0,266.0 467.5,269.1 467.5,262.9" fill="#1D4ED8"/>
+<rect x="478" y="222" width="174" height="104" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="565" y="236" text-anchor="middle" class="h2" font-size="8.8" fill="#1D4ED8">3-Axis Orthogonal Debiasing</text>
+<line x1="545.0" y1="286.0" x2="545.0" y2="252.2" stroke="#059669" stroke-width="2.0" stroke-linecap="round"/><polygon points="545.0,248.0 548.1,254.5 541.9,254.5" fill="#059669"/>
+<text x="551" y="253" class="mn" font-size="7.8" fill="#059669">+v_scram ✓</text>
+<line x1="545.0" y1="286.0" x2="597.1" y2="286.0" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3,2"/><polygon points="601.0,286.0 595.0,288.9 595.0,283.1" fill="#E11D48"/>
+<text x="605" y="283" class="mn" font-size="7.8" fill="#E11D48">−v_bpc ✕</text>
+<line x1="545.0" y1="286.0" x2="506.4" y2="308.1" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3,2"/><polygon points="503.0,310.0 506.8,304.5 509.6,309.5" fill="#E11D48"/>
+<text x="484" y="305" class="mn" font-size="7.6" fill="#E11D48">−v_arena ✕</text>
+<polyline points="545.0,277.0 554.0,277.0 554.0,286.0" fill="none" stroke="#475569" stroke-width="1.0"/>
+<text x="565" y="319" text-anchor="middle" class="mn" font-size="7.8" fill="#1E3A8A">⟨v_i, v_j⟩ = 0 · 98.9% Var</text>
+<line x1="654.0" y1="266.0" x2="669.8" y2="266.0" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round"/><polygon points="674.0,266.0 667.5,269.1 667.5,262.9" fill="#1D4ED8"/>
+<rect x="678" y="222" width="210" height="49" rx="5" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.1"/>
+<rect x="686" y="236" width="28" height="18" rx="2" fill="#FECDD3" stroke="#E11D48" stroke-width="1.1"/>
+<text x="700" y="248" text-anchor="middle" class="mn" font-size="7.4" fill="#9F1239">W_{t-1}</text>
+<polyline points="719,233 724,244 718,247 723,258" fill="none" stroke="#E11D48" stroke-width="1.8"/>
+<rect x="728" y="236" width="28" height="18" rx="2" fill="#FECDD3" stroke="#E11D48" stroke-width="1.1"/>
+<text x="742" y="248" text-anchor="middle" class="mn" font-size="7.4" fill="#9F1239">W_t</text>
+<text x="822" y="241" text-anchor="middle" class="h2" font-size="8.6" fill="#9F1239">Bridge Cut (Δ_pred ↑)</text>
+<text x="822" y="255" text-anchor="middle" class="lb" font-size="7.8" fill="#BE123C">Catches OSS Skill Chopping</text>
+<rect x="678" y="277" width="210" height="49" rx="5" fill="#FFFBEB" stroke="#FBBF24" stroke-width="1.1"/>
+<rect x="686" y="291" width="26" height="18" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+<text x="699" y="303" text-anchor="middle" class="mn" font-size="7.4" fill="#92400E">W_j</text>
+<rect x="730" y="291" width="26" height="18" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+<text x="743" y="303" text-anchor="middle" class="mn" font-size="7.4" fill="#92400E">W_t</text>
+<path d="M 743,290 C 734,279 708,279 699,290" fill="none" stroke="#D97706" stroke-width="1.6"/>
+<polygon points="699,290 705,286 703,293" fill="#D97706"/>
+<text x="822" y="296" text-anchor="middle" class="h2" font-size="8.6" fill="#92400E">Echo Loop (cos &gt; 0.62)</text>
+<text x="822" y="310" text-anchor="middle" class="lb" font-size="7.8" fill="#B45309">Catches LLM Repetition</text>
+<rect x="324.0" y="349.0" width="578.0" height="136.0" rx="8.0" fill="#0F172A" fill-opacity="0.03"/>
+<rect x="322.0" y="346.0" width="578.0" height="136.0" rx="8.0" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.3"/>
+<rect x="322" y="346" width="578" height="22" rx="8" fill="#6D28D9"/>
+<text x="334" y="361" class="h1" font-size="10.8" fill="#FFFFFF">③ Psychological Layer: Endogenous 4-Register Prism (g ∈ Δ³) &amp; Two-Sided Bands [P16, P84]</text>
+<polygon points="366,386 398,424 334,424" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="366" y="419" text-anchor="middle" class="mn" font-size="8.0" fill="#4C1D95">g ∈ Δ³</text>
+<text x="366" y="440" text-anchor="middle" class="h2" font-size="8.4" fill="#5B21B6">Soft Router</text>
+<text x="366" y="452" text-anchor="middle" class="lb" font-size="7.6" fill="#6D28D9">(No Genre Label)</text>
+<line x1="392" y1="412" x2="416" y2="386" stroke="#2563EB" stroke-width="1.2"/>
+<rect x="416" y="376" width="186" height="21" rx="10.5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+<circle cx="427" cy="386.5" r="5.5" fill="#2563EB"/>
+<text x="437" y="390" class="h2" font-size="8.3" fill="#2563EB">G0 Sci/Tech:</text>
+<text x="508" y="390" class="lb" font-size="8.0" fill="#1E293B">Analogy vs. Jargon</text>
+<line x1="392" y1="412" x2="416" y2="411" stroke="#059669" stroke-width="1.2"/>
+<rect x="416" y="401" width="186" height="21" rx="10.5" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<circle cx="427" cy="411.5" r="5.5" fill="#059669"/>
+<text x="437" y="415" class="h2" font-size="8.3" fill="#059669">G1 Gov/Manual:</text>
+<text x="508" y="415" class="lb" font-size="8.0" fill="#1E293B">100% Immune ✓</text>
+<line x1="392" y1="412" x2="416" y2="436" stroke="#D97706" stroke-width="1.2"/>
+<rect x="416" y="426" width="186" height="21" rx="10.5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+<circle cx="427" cy="436.5" r="5.5" fill="#D97706"/>
+<text x="437" y="440" class="h2" font-size="8.3" fill="#D97706">G2 Commentary:</text>
+<text x="508" y="440" class="lb" font-size="8.0" fill="#1E293B">Cadence vs. Cliché</text>
+<line x1="392" y1="412" x2="416" y2="461" stroke="#DB2777" stroke-width="1.2"/>
+<rect x="416" y="451" width="186" height="21" rx="10.5" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.2"/>
+<circle cx="427" cy="461.5" r="5.5" fill="#DB2777"/>
+<text x="437" y="465" class="h2" font-size="8.3" fill="#DB2777">G3 Essay:</text>
+<text x="508" y="465" class="lb" font-size="8.0" fill="#1E293B">Voice vs. Fake Slang</text>
+<line x1="606.0" y1="424.0" x2="623.8" y2="424.0" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round"/><polygon points="628.0,424.0 621.5,427.1 621.5,420.9" fill="#6D28D9"/>
+<rect x="632" y="376" width="256" height="96" rx="6" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+<text x="760" y="391" text-anchor="middle" class="h2" font-size="8.8" fill="#5B21B6">FiLM (γ⊙z_t + β) &amp; Two-Sided Band</text>
+<rect x="646" y="400" width="228" height="36" rx="4" fill="url(#bandGreen)" stroke="#94A3B8" stroke-width="0.9"/>
+<path d="M 648,434 C 680,434 695,430 712,414 C 730,398 745,396 760,396 C 775,396 790,398 808,414 C 825,430 840,434 872,434" fill="none" stroke="#1E293B" stroke-width="1.8"/>
+<line x1="700" y1="398" x2="700" y2="438" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,2"/>
+<line x1="820" y1="398" x2="820" y2="438" stroke="#059669" stroke-width="1.5" stroke-dasharray="3,2"/>
+<text x="672" y="421" text-anchor="middle" class="mn" font-size="7.6" fill="#B91C1C">&lt;P16 Chop</text>
+<text x="760" y="421" text-anchor="middle" class="mn" font-size="8.0" fill="#065F46">Human [P16, P84] ✓</text>
+<text x="847" y="421" text-anchor="middle" class="mn" font-size="7.6" fill="#B91C1C">&gt;P84 Stuff</text>
+<text x="760" y="460" text-anchor="middle" class="lb" font-size="8.2" fill="#4C1D95">Blocks both chopping &amp; clause stuffing</text>
+<line x1="914.0" y1="250.0" x2="926.8" y2="250.0" stroke="#0F766E" stroke-width="2.4" stroke-linecap="round"/><polygon points="932.0,250.0 924.0,253.8 924.0,246.2" fill="#0F766E"/>
+<rect x="936.0" y="11.0" width="418.0" height="484.0" rx="10.0" fill="#0F172A" fill-opacity="0.055"/>
+<rect x="934.0" y="8.0" width="418.0" height="484.0" rx="10.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+<text x="948" y="30" class="h1" font-size="12.8">(c) Trajectory &amp; Spatial-Span Gate</text>
+<rect x="948.0" y="45.0" width="394.0" height="232.0" rx="8.0" fill="#0F172A" fill-opacity="0.03"/>
+<rect x="946.0" y="42.0" width="394.0" height="232.0" rx="8.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="958" y="60" class="h2" font-size="10.4">Viewport Reading Trajectory u_t Across Screens</text>
+<line x1="958" y1="73" x2="976" y2="73" stroke="#059669" stroke-width="2.4"/>
+<circle cx="967" cy="73" r="3.0" fill="#059669"/>
+<text x="981" y="76" class="h2" font-size="8.4" fill="#065F46">Human / Ours s6</text>
+<line x1="1078" y1="73" x2="1096" y2="73" stroke="#D97706" stroke-width="2.2"/>
+<circle cx="1087" cy="73" r="3.0" fill="#D97706"/>
+<text x="1101" y="76" class="h2" font-size="8.4" fill="#B45309">Vanilla LLM</text>
+<line x1="1178" y1="73" x2="1196" y2="73" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="4,2"/>
+<circle cx="1187" cy="73" r="3.0" fill="#E11D48"/>
+<text x="1201" y="76" class="h2" font-size="8.4" fill="#BE123C">OSS Skill (Chopped)</text>
+<rect x="982.0" y="86.0" width="344.0" height="150.0" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<rect x="983.0" y="87.0" width="342.0" height="56.0" fill="#ECFDF5" fill-opacity="0.7"/>
+<line x1="982.0" y1="143.0" x2="1326.0" y2="143.0" stroke="#10B981" stroke-width="1.0" stroke-dasharray="4,2"/>
+<text x="977.0" y="96.0" text-anchor="end" class="mn" font-size="7.8" fill="#059669">+0.4</text>
+<text x="977.0" y="146.0" text-anchor="end" class="mn" font-size="7.8" fill="#64748B">0.0</text>
+<text x="977.0" y="232.0" text-anchor="end" class="mn" font-size="7.8" fill="#E11D48">-1.2</text>
+<line x1="1000.0" y1="86.0" x2="1000.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1000.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_1</text>
+<line x1="1044.0" y1="86.0" x2="1044.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1044.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_2</text>
+<line x1="1088.0" y1="86.0" x2="1088.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1088.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_3</text>
+<line x1="1132.0" y1="86.0" x2="1132.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1132.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_4</text>
+<line x1="1176.0" y1="86.0" x2="1176.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1176.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_5</text>
+<line x1="1220.0" y1="86.0" x2="1220.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1220.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_6</text>
+<line x1="1264.0" y1="86.0" x2="1264.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1264.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_7</text>
+<line x1="1308.0" y1="86.0" x2="1308.0" y2="236.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1308.0" y="249.0" text-anchor="middle" class="mn" font-size="8.0" fill="#334155">W_8</text>
+<polyline points="1000.0,110.5 1044.0,105.7 1088.0,113.6 1132.0,103.4 1176.0,108.9 1220.0,112.1 1264.0,105.7 1308.0,101.8" fill="none" stroke="#059669" stroke-width="2.2"/>
+<circle cx="1000.0" cy="110.5" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<circle cx="1044.0" cy="105.7" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<circle cx="1088.0" cy="113.6" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<circle cx="1132.0" cy="103.4" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<circle cx="1176.0" cy="108.9" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<circle cx="1220.0" cy="112.1" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<circle cx="1264.0" cy="105.7" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<circle cx="1308.0" cy="101.8" r="3.2" fill="#FFFFFF" stroke="#059669" stroke-width="1.8"/>
+<polyline points="1000.0,189.4 1044.0,137.3 1088.0,132.6 1132.0,142.1 1176.0,183.1 1220.0,187.8 1264.0,143.6 1308.0,138.9" fill="none" stroke="#D97706" stroke-width="2.2"/>
+<circle cx="1000.0" cy="189.4" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<circle cx="1044.0" cy="137.3" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<circle cx="1088.0" cy="132.6" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<circle cx="1132.0" cy="142.1" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<circle cx="1176.0" cy="183.1" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<circle cx="1220.0" cy="187.8" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<circle cx="1264.0" cy="143.6" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<circle cx="1308.0" cy="138.9" r="3.2" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<polyline points="1000.0,153.1 1044.0,205.2 1088.0,164.2 1132.0,209.9 1176.0,168.9 1220.0,197.3 1264.0,213.1 1308.0,175.2" fill="none" stroke="#E11D48" stroke-width="2.2" stroke-dasharray="4,2"/>
+<circle cx="1000.0" cy="153.1" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<circle cx="1044.0" cy="205.2" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<circle cx="1088.0" cy="164.2" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<circle cx="1132.0" cy="209.9" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<circle cx="1176.0" cy="168.9" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<circle cx="1220.0" cy="197.3" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<circle cx="1264.0" cy="213.1" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<circle cx="1308.0" cy="175.2" r="3.2" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.8"/>
+<text x="1004.0" y="202.4" class="mn" font-size="7.6" fill="#B45309">Opener Dip</text>
+<text x="1178.0" y="175.1" text-anchor="middle" class="mn" font-size="7.6" fill="#B45309">Echo Sag</text>
+<text x="1052.0" y="218.2" text-anchor="middle" class="mn" font-size="7.6" fill="#BE123C">Bridge Cut</text>
+<text x="1260.0" y="226.1" text-anchor="middle" class="mn" font-size="7.6" fill="#BE123C">Slang Clash</text>
+<rect x="948.0" y="289.0" width="394.0" height="194.0" rx="8.0" fill="#0F172A" fill-opacity="0.03"/>
+<rect x="946.0" y="286.0" width="394.0" height="194.0" rx="8.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="958" y="305" class="h2" font-size="10.4">Spatial-Span Fact Gate (7 Anchors · Span ≥ 12%)</text>
+<rect x="958" y="316" width="268" height="28" rx="4" fill="#EFF6FF" stroke="#60A5FA" stroke-width="1.1"/>
+<text x="966" y="333" class="mn" font-size="8.0" fill="#1E3A8A">Body-Spread</text>
+<circle cx="1036" cy="330" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.0"/>
+<circle cx="1064" cy="330" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.0"/>
+<circle cx="1094" cy="330" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.0"/>
+<circle cx="1122" cy="330" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.0"/>
+<circle cx="1152" cy="330" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.0"/>
+<circle cx="1180" cy="330" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.0"/>
+<circle cx="1208" cy="330" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.0"/>
+<line x1="1036" y1="339" x2="1208" y2="339" stroke="#1D4ED8" stroke-width="1.4"/>
+<rect x="1234" y="316" width="94" height="28" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1.1"/>
+<text x="1281" y="333.5" text-anchor="middle" class="mn" font-size="8.2" fill="#047857">✓ Span 78%</text>
+<rect x="958" y="352" width="268" height="28" rx="4" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.1"/>
+<text x="966" y="369" class="mn" font-size="8.0" fill="#9F1239">Tail-Dumped</text>
+<circle cx="1186" cy="366" r="4.0" fill="#E11D48" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="1191" cy="366" r="4.0" fill="#E11D48" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="1196" cy="366" r="4.0" fill="#E11D48" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="1201" cy="366" r="4.0" fill="#E11D48" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="1206" cy="366" r="4.0" fill="#E11D48" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="1211" cy="366" r="4.0" fill="#E11D48" stroke="#FFFFFF" stroke-width="0.8"/>
+<circle cx="1216" cy="366" r="4.0" fill="#E11D48" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="1234" y="352" width="94" height="28" rx="4" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.1"/>
+<text x="1281" y="369.5" text-anchor="middle" class="mn" font-size="8.2" fill="#BE123C">✕ Span 4.5%</text>
+<rect x="958" y="392" width="370" height="76" rx="6" fill="#F0FDF4" stroke="#34D399" stroke-width="1.3"/>
+<text x="1143" y="410" text-anchor="middle" class="mn" font-size="9.4" fill="#065F46">DSB = M_fact(≥85%, Span≥12%) × M_len × Read_100</text>
+<text x="968" y="429.0" class="lb" font-size="8.2" font-weight="700" fill="#0F172A">ReaderSim (2B, $0)</text>
+<rect x="1088" y="421.0" width="134.5" height="9.5" rx="2.5" fill="#059669"/>
+<text x="1227.5" y="429.0" class="mn" font-size="8.0" fill="#059669">86.8% Human Agree</text>
+<text x="968" y="444.0" class="lb" font-size="8.2" font-weight="500" fill="#0F172A">GPT-6.1-Sol Judge</text>
+<rect x="1088" y="436.0" width="102.0" height="9.5" rx="2.5" fill="#D97706"/>
+<text x="1195.0" y="444.0" class="mn" font-size="8.0" fill="#D97706">65.8% Human Agree</text>
+<text x="968" y="459.0" class="lb" font-size="8.2" font-weight="500" fill="#0F172A">Tree-of-Writing</text>
+<rect x="1088" y="451.0" width="69.3" height="9.5" rx="2.5" fill="#64748B"/>
+<text x="1162.3" y="459.0" class="mn" font-size="8.0" fill="#64748B">44.7% Human Agree</text>
+</svg>
