@@ -1,12 +1,13 @@
 # DeSlopBench: Benchmarking AI Slop Removal and Long-Form Writing Naturalness via Progressive Reader Simulation
 
 [![Website & Leaderboard](https://img.shields.io/badge/🌐_Live_Leaderboard-yenanjing.github.io%2Fdeslopbench-1d4ed8)](https://yenanjing.github.io/deslopbench/)
-[![Evaluator](https://img.shields.io/badge/ReaderSim-Frozen_2B_·_Zero_API-047857)](#)
+[![HF Model](https://img.shields.io/badge/🤗_HF_Model-DeSlopBench--ReaderSim-f59e0b)](https://huggingface.co/yenanjing/DeSlopBench-ReaderSim)
+[![HF Dataset](https://img.shields.io/badge/🤗_HF_Dataset-DeSlopBench-10b981)](https://huggingface.co/datasets/yenanjing/DeSlopBench)
 [![Models](https://img.shields.io/badge/Models_Evaluated-26_LLMs_(2,080_Docs)-6d28d9)](#2-26-model-cross-generational-leaderboard-n--80-tasks--model)
 [![Skills](https://img.shields.io/badge/Open_Source_Skills-14_Repos_(183k_★)-b45309)](#3-14-open-source-anti-slop-skills-183k--vs-localgate-s6)
 
 **Wenwei Li** · Independent Researcher · `liwenwei404@gmail.com`  
-🌐 **Interactive Leaderboard**: <https://yenanjing.github.io/deslopbench/>
+🌐 **Interactive Leaderboard**: <https://yenanjing.github.io/deslopbench/> · 🤗 **Model**: [yenanjing/DeSlopBench-ReaderSim](https://huggingface.co/yenanjing/DeSlopBench-ReaderSim) · 🤗 **Dataset**: [yenanjing/DeSlopBench](https://huggingface.co/datasets/yenanjing/DeSlopBench)
 
 ---
 

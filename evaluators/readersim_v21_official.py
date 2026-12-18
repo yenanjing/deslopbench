@@ -38,6 +38,7 @@ jieba.initialize()
 EVAL_DIR = Path(__file__).resolve().parent
 DEFAULT_WEIGHTS_PATH = EVAL_DIR / "weights/frozen_v21_official_5member_readersim.pt"
 OFFICIAL_WEIGHTS_SHA256 = "15db1846891d352e1d7c018e52e24a839898166fde3e22f9dc233e32bbde5168"
+DEFAULT_HF_READERSIM_REPO_ID = "yenanjing/DeSlopBench-ReaderSim"
 DEFAULT_HF_QWEN_REPO_ID = "Qwen/Qwen3.5-2B-Base"
 
 DEFAULT_QWEN_BASE_CANDIDATES = [
@@ -897,6 +898,13 @@ class OfficialCSlopBenchEvaluator:
         verify_sha256: bool = True,
     ):
         self.weights_path = Path(weights_path)
+        if not self.weights_path.exists():
+            from huggingface_hub import hf_hub_download
+            downloaded = hf_hub_download(
+                repo_id=DEFAULT_HF_READERSIM_REPO_ID,
+                filename="frozen_v21_official_5member_readersim.pt",
+            )
+            self.weights_path = Path(downloaded)
         if verify_sha256:
             actual_sha = hashlib.sha256(self.weights_path.read_bytes()).hexdigest()
             if actual_sha != OFFICIAL_WEIGHTS_SHA256:
