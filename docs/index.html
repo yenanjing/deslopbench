@@ -245,10 +245,10 @@
         <strong>Wenwei Li</strong> · Independent Researcher · <a href="mailto:liwenwei404@gmail.com" style="color:#93c5fd;">liwenwei404@gmail.com</a>
       </div>
       <div class="hero-links">
-        <a class="btn btn-primary" href="#leaderboard">🏆 26-Model Leaderboard</a>
+        <a class="btn btn-primary" href="DeSlopBench_Paper.pdf" target="_blank" rel="noopener">📄 Paper PDF</a>
+        <a class="btn btn-outline" href="#leaderboard">🏆 26-Model Leaderboard</a>
         <a class="btn btn-outline" href="#skills">🛠️ 14 Open-Source Skills (183k ★)</a>
         <a class="btn btn-outline" href="#meta-eval">⚖️ 19 Evaluator Meta-Bench</a>
-        <a class="btn btn-outline" href="#figures">📊 Figures</a>
         <a class="btn btn-outline" href="https://github.com/yenanjing/deslopbench" target="_blank" rel="noopener">🐙 GitHub Repo</a>
         <a class="btn btn-outline" href="https://huggingface.co/yenanjing/DeSlopBench-ReaderSim" target="_blank" rel="noopener">🤗 HF Model</a>
         <a class="btn btn-outline" href="https://huggingface.co/datasets/yenanjing/DeSlopBench" target="_blank" rel="noopener">🤗 HF Dataset</a>
@@ -285,14 +285,21 @@
   </section>
 
   <main>
-    <!-- Teaser Figure -->
+    <!-- Figure 1 & Figure 2 Hero Showcase -->
     <section class="section-card">
-      <h2>🎯 Core Finding: The Whack-a-Mole Slop Paradox</h2>
+      <h2>📊 Flagship Benchmark Overview: 26 LLMs &amp; 20 De-Slop Methods (Figure 1)</h2>
       <p class="sec-lead">
-        Aggressive prompt rules erase surface em-dashes (-69.6%) but trigger micro-sentence fragmentation (+55%), cold aphorisms (38.5%), and fact loss. Only bilateral prescription with a local rollback gate (<code>s6 LocalGate</code>) improves naturalness while locking 100% of baseline factual recall.
+        <strong>(a) Left:</strong> Overall <code>DSB</code> score across 26 frontier and historical LLMs vs. Native Human Gold (<code>78.46</code>). <strong>(b) Right:</strong> Across 14 open-source de-slopping skills (<code>183k ★</code>) and 6 humanization strategies, <strong>92.9% (13/14)</strong> of un-gated community skills degrade readability below the vanilla baseline (<code>46.08</code>), whereas our zero-exemplar <code>LocalGate (s6)</code> ranks <strong>#1</strong> (<code>46.82</code> on DeepSeek; <code>63.01</code> on GLM-5.3).
+      </p>
+      <div class="fig-box" style="margin-bottom: 1.4rem;">
+        <img src="assets/fig1_teaser_paradox.svg" alt="Figure 1: Flagship Benchmark Overview Bar Chart" />
+      </div>
+      <h2>🧠 Core Motivation &amp; Cognitive Principle: Modeling the Human Reader (Figure 2)</h2>
+      <p class="sec-lead">
+        Unlike static global keyword counters or full-document LLM judges that inspect 3,000 characters simultaneously, <code>ReaderSim</code> models a real human reader's three biological &amp; cognitive constraints: <strong>(1) Myopic ~210-Char Viewport</strong>, <strong>(2) Finite 32-D Working-Memory Bottleneck (GRU)</strong>, and <strong>(3) Context-Adaptive 4-Register Expectations</strong>.
       </p>
       <div class="fig-box">
-        <img src="assets/fig1_teaser_paradox.svg" alt="Figure 1: Teaser Paradox" />
+        <img src="assets/fig2_readersim_architecture.svg" alt="Figure 2: Human Reader Cognitive Characteristics and ReaderSim Principle" />
       </div>
     </section>
 

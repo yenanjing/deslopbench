@@ -1,13 +1,14 @@
 # DeSlopBench: Benchmarking AI Slop Removal and Long-Form Writing Naturalness via Progressive Reader Simulation
 
 [![Website & Leaderboard](https://img.shields.io/badge/🌐_Live_Leaderboard-yenanjing.github.io%2Fdeslopbench-1d4ed8)](https://yenanjing.github.io/deslopbench/)
+[![Paper PDF](https://img.shields.io/badge/📄_Paper_PDF-DeSlopBench-dc2626)](DeSlopBench_Paper.pdf)
 [![HF Model](https://img.shields.io/badge/🤗_HF_Model-DeSlopBench--ReaderSim-f59e0b)](https://huggingface.co/yenanjing/DeSlopBench-ReaderSim)
 [![HF Dataset](https://img.shields.io/badge/🤗_HF_Dataset-DeSlopBench-10b981)](https://huggingface.co/datasets/yenanjing/DeSlopBench)
 [![Models](https://img.shields.io/badge/Models_Evaluated-26_LLMs_(2,080_Docs)-6d28d9)](#2-26-model-cross-generational-leaderboard-n--80-tasks--model)
 [![Skills](https://img.shields.io/badge/Open_Source_Skills-14_Repos_(183k_★)-b45309)](#3-14-open-source-anti-slop-skills-183k--vs-localgate-s6)
 
 **Wenwei Li** · Independent Researcher · `liwenwei404@gmail.com`  
-🌐 **Interactive Leaderboard**: <https://yenanjing.github.io/deslopbench/> · 🤗 **Model**: [yenanjing/DeSlopBench-ReaderSim](https://huggingface.co/yenanjing/DeSlopBench-ReaderSim) · 🤗 **Dataset**: [yenanjing/DeSlopBench](https://huggingface.co/datasets/yenanjing/DeSlopBench)
+🌐 **Interactive Leaderboard**: <https://yenanjing.github.io/deslopbench/> · 📄 **Paper**: [DeSlopBench_Paper.pdf](DeSlopBench_Paper.pdf) · 🤗 **Model**: [yenanjing/DeSlopBench-ReaderSim](https://huggingface.co/yenanjing/DeSlopBench-ReaderSim) · 🤗 **Dataset**: [yenanjing/DeSlopBench](https://huggingface.co/datasets/yenanjing/DeSlopBench)
 
 ---
 
@@ -17,7 +18,9 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 
 **DeSlopBench** introduces **Progressive Reader Simulation (`ReaderSim`)**, a frozen local 5-member ensemble (`Qwen3.5-2B-Base`, zero online API cost, contributing **98.87%** of cross-model score variance) that models human reading across **210-character viewports**, a **32-D working-memory bottleneck (GRU)**, and **endogenous 4-register expectations** (`G0 Science`, `G1 Gov/Manual`, `G2 Commentary`, `G3 Personal Essay`, `Lang: CN`), coupled with a spatial-span factual retention guardrail.
 
-![Figure 1: Teaser Paradox](docs/assets/fig1_teaser_paradox.svg)
+![Figure 1: Flagship Benchmark Overview across 26 LLMs and 20 De-Slop Methods](docs/assets/fig1_teaser_paradox.svg)
+
+![Figure 2: Core Motivation & Cognitive Principle of ReaderSim](docs/assets/fig2_readersim_architecture.svg)
 
 - **86.8% Human Blind Agreement** (78.9% on the hardest subtle-refinement subset), outperforming `GPT-6.1-Sol`, `Claude-Sonnet-5.5`, and `Tree-of-Writing` (`HoWToBench`) judges by **+18.4 to +52.6 pp**, with **100.0%** G1 government/manual immunity and **100.0% / 91.7%** interception of 120 rule-based and 60 5-family adaptive attacks.
 - **26 Cross-Generational LLMs (2,080 Docs)**: `Gemini-4-Hydrogen` (**67.10**) and `Gemini-3.8-Flash` (**62.95**) rank #1 and #2 overall; `GLM-5.3` (**62.86**) and `GLM-5.3-Flash` (**60.18**) lead domestic models; `GPT-6.2-Sol` (**90.02**) leads G1 formal writing. Includes the latest **`DeepSeek-V4.1-Flash (1214)`** snapshot (`DSB = 37.68`, gaining **+5.21** on G0 Science and **+2.34** on G2 Commentary over `1017`).

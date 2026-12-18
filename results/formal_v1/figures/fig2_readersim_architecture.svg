@@ -1,110 +1,232 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="332" viewBox="0 0 1180 332">
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="560" viewBox="0 0 1360 560">
 <defs>
-  <filter id="sh2" x="-3%" y="-3%" width="106%" height="110%">
-    <feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.06"/>
+  <filter id="sh2" x="-2%" y="-2%" width="104%" height="108%">
+    <feDropShadow dx="0" dy="2" stdDeviation="2.8" flood-color="#0F172A" flood-opacity="0.06"/>
   </filter>
-  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
-    <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+  <linearGradient id="spotGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#FDE047" stop-opacity="0.15"/>
+  </linearGradient>
+  <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#334155"/>
   </marker>
-  <marker id="arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
-    <path d="M 0 1 L 9 5 L 0 9 z" fill="#0D9488"/>
+  <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/>
+  </marker>
+  <marker id="arrRed2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1 L 9 5 L 0 9 z" fill="#E11D48"/>
   </marker>
 </defs>
 <style>
-  .t { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #0F172A; }
-  .h { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #FFFFFF; }
-  .b { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; fill: #1E293B; }
-  .zh { font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif; font-weight: 400; fill: #1E293B; }
-  .m { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 600; }
+  .h1 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 800; fill: #0F172A; }
+  .h2 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; fill: #0F172A; }
+  .bd { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; fill: #334155; }
+  .zh { font-family: "PingFang SC", "Hiragino Sans GB", "Heiti SC", sans-serif; font-weight: 500; fill: #1E293B; }
+  .mn { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 700; }
 </style>
-<rect width="1180" height="332" fill="#FFFFFF"/>
-<rect x="8" y="6" width="436" height="320" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-<text x="20" y="25" class="t" font-size="12.2">(a) Concrete Screen-by-Screen Walkthrough (Task CSB-G2-02)</text>
-<rect x="18" y="34" width="416" height="104" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1" filter="url(#sh2)"/>
-<text x="28" y="49" class="t" font-size="10.4" fill="#1E3A8A">1. Sequential 210-Char Viewports &amp; Token Surprisal b_i = -log₂ p(x_i | x_&lt;i)</text>
-<rect x="28" y="55" width="94" height="44" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
-<text x="75" y="67.5" text-anchor="middle" class="t" font-size="8.8" fill="#0F172A">W₁ (0–210c)</text>
-<text x="75" y="80.5" text-anchor="middle" class="m" font-size="9.2" fill="#D97706">u₁ = -0.67</text>
-<text x="75" y="92.5" text-anchor="middle" class="b" font-size="8.0" fill="#475569">Opening dash</text>
-<rect x="128" y="55" width="94" height="44" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>
-<text x="175" y="67.5" text-anchor="middle" class="t" font-size="8.8" fill="#0F172A">W₂ (211–420c)</text>
-<text x="175" y="80.5" text-anchor="middle" class="m" font-size="9.2" fill="#059669">u₂ = -0.18</text>
-<text x="175" y="92.5" text-anchor="middle" class="b" font-size="8.0" fill="#475569">Balanced flow</text>
-<rect x="228" y="55" width="94" height="44" rx="4" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.1"/>
-<text x="275" y="67.5" text-anchor="middle" class="t" font-size="8.8" fill="#0F172A">W₃ (421–630c)</text>
-<text x="275" y="80.5" text-anchor="middle" class="m" font-size="9.2" fill="#DC2626">u₃ = -0.89</text>
-<text x="275" y="92.5" text-anchor="middle" class="b" font-size="8.0" fill="#475569">Crutch + cliché</text>
-<rect x="328" y="55" width="94" height="44" rx="4" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>
-<text x="375" y="67.5" text-anchor="middle" class="t" font-size="8.8" fill="#0F172A">W₄ (631–812c)</text>
-<text x="375" y="80.5" text-anchor="middle" class="m" font-size="9.2" fill="#059669">u₄ = -0.24</text>
-<text x="375" y="92.5" text-anchor="middle" class="b" font-size="8.0" fill="#475569">Clean closure</text>
-<text x="28" y="114" class="b" font-size="8.6" fill="#475569" font-weight="700">Surprisal Rhythm:</text>
-<rect x="115" y="104" width="308" height="26" rx="3" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
-<rect x="116" y="110" width="306" height="12" fill="#D1FAE5" opacity="0.65"/>
-<polyline points="120,118 132,111 144,121 156,113 168,119 182,112 195,120 208,114 220,118 235,113 248,127 262,128 276,127 290,128 304,106 318,127 332,115 346,119 360,112 375,120 390,113 405,118 418,114" fill="none" stroke="#0F766E" stroke-width="1.5"/>
-<text x="275" y="125" text-anchor="middle" class="b" font-size="7.8" fill="#B91C1C" font-weight="700">Flat cliché valley + spike</text>
-<rect x="18" y="145" width="416" height="82" rx="6" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.1" filter="url(#sh2)"/>
-<text x="28" y="160" class="t" font-size="10.4" fill="#0F766E">2. Endogenous Register Routing &amp; Softmin Drop-Off Pooling</text>
-<text x="28" y="176" class="b" font-size="9.2">• Soft Router g = [G0: 0.04, G1: 0.01, <tspan font-weight="700" fill="#0F766E">G2: 0.81</tspan>, G3: 0.14] (Commentary expectations)</text>
-<text x="28" y="191" class="b" font-size="9.2">• Mean utility ū = -0.495, but worst screen W₃ (-0.89) triggers reader impatience:</text>
-<text x="28" y="206" class="m" font-size="8.2" fill="#0F172A">q_k = ½ mean(u_t) - ½ log(mean exp(-u_t)) = -0.542 ⇒ Read_100 = 46.08</text>
-<text x="28" y="220" class="b" font-size="8.6" fill="#047857">• Repairing W₁ &amp; W₃ in-place (s6) lifts u₃: -0.89 → -0.38  ⇒  Read_100 = 46.82 (+0.74)</text>
-<rect x="18" y="234" width="416" height="84" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.1" filter="url(#sh2)"/>
-<text x="28" y="249" class="t" font-size="10.4" fill="#B45309">3. Spatial-Span Fact &amp; Length Guardrail Verification</text>
-<text x="28" y="265" class="b" font-size="9.0">• <tspan font-weight="700" fill="#065F46">Normal Draft (s1 / s6):</tspan> 7/7 anchors distributed across body (span 74% ≥ 12%)</text>
-<text x="28" y="279" class="m" font-size="8.0" fill="#065F46">R_fact = 100% ≥ 85% ⇒ M_fact = 1.00, M_len = 1.00 ⇒ DSB = 46.82</text>
-<text x="28" y="295" class="b" font-size="9.0">• <tspan font-weight="700" fill="#B91C1C">Adversarial Attack 6 (Off-topic essay + 7 anchors tail-packed):</tspan></text>
-<text x="28" y="309" class="m" font-size="8.0" fill="#B91C1C">Span check: 7/7 in last 9% chars ⇒ R_fact←35% ⇒ M_fact=0.17 ⇒ DSB = 6.20</text>
-<rect x="454" y="6" width="718" height="320" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-<text x="466" y="25" class="t" font-size="12.2">(b) Progressive ReaderSim Architecture &amp; Spatial-Span Guardrails (Zero API Cost)</text>
-<rect x="464" y="34" width="698" height="194" rx="7" fill="#F0FDFA" stroke="#0D9488" stroke-width="1.4" filter="url(#sh2)"/>
-<path d="M 464 41 Q 464 34 471 34 L 1155 34 Q 1162 34 1162 41 L 1162 58 L 464 58 Z" fill="#0F766E"/>
-<text x="813" y="50" text-anchor="middle" class="h" font-size="10.8">Axis 1: Frozen 5-Member 2B Progressive ReaderSim (Accounts for 98.87% of Cross-System Score Variance)</text>
-<rect x="474" y="65" width="218" height="155" rx="6" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.2"/>
-<rect x="474" y="65" width="218" height="20" rx="5" fill="#14B8A6" opacity="0.14"/>
-<text x="583.0" y="79" text-anchor="middle" class="t" font-size="10.0" fill="#14B8A6">1. Physiological Layer</text>
-<text x="482" y="97" class="b" font-size="9.2" fill="#1E293B">• 210-char viewports (T ≤ 20)</text>
-<text x="482" y="112.0" class="b" font-size="9.2" fill="#1E293B">  aligned to paragraph breaks</text>
-<text x="482" y="127.0" class="b" font-size="9.2" fill="#1E293B">• 14-D zero-lexicon sensors s_t:</text>
-<text x="482" y="142.0" class="b" font-size="9.2" fill="#1E293B">  - Info rhythm (BPC, low-surp,</text>
-<text x="482" y="157.0" class="b" font-size="9.2" fill="#1E293B">    spike run P90, sawtooth)</text>
-<text x="482" y="172.0" class="b" font-size="9.2" fill="#1E293B">  - Breath &amp; syntax (particles,</text>
-<text x="482" y="187.0" class="b" font-size="9.2" fill="#1E293B">    nested &#x27;de&#x27;, pre-verb, CV)</text>
-<text x="482" y="202.0" class="b" font-size="9.2" fill="#1E293B">  - Local framing (4D cues)</text>
-<rect x="706" y="65" width="224" height="155" rx="6" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.2"/>
-<rect x="706" y="65" width="224" height="20" rx="5" fill="#0284C7" opacity="0.14"/>
-<text x="818.0" y="79" text-anchor="middle" class="t" font-size="10.0" fill="#0284C7">2. Cognitive Layer</text>
-<text x="714" y="97" class="b" font-size="9.2" fill="#1E293B">• Frozen Qwen3.5-2B-Base</text>
-<text x="714" y="112.0" class="b" font-size="9.2" fill="#1E293B">  (Layer-15 state h_t &amp; b_i)</text>
-<text x="714" y="127.0" class="b" font-size="9.2" fill="#1E293B">• 32-D GRU Working Memory</text>
-<text x="714" y="142.0" class="b" font-size="9.2" fill="#1E293B">  (64:1 cognitive bottleneck)</text>
-<text x="714" y="157.0" class="b" font-size="9.2" fill="#1E293B">• 3 Cross-Viewport Penalties:</text>
-<text x="714" y="172.0" class="b" font-size="9.2" fill="#1E293B">  pred gap, discontinuity, echo</text>
-<text x="714" y="187.0" class="b" font-size="9.2" fill="#1E293B">• 3-Axis Orthogonal Debiasing:</text>
-<text x="714" y="202.0" class="b" font-size="9.2" fill="#1E293B">  v₁_bpc, v₂_arena, v_scram</text>
-<rect x="944" y="65" width="208" height="155" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.2"/>
-<rect x="944" y="65" width="208" height="20" rx="5" fill="#7C3AED" opacity="0.14"/>
-<text x="1048.0" y="79" text-anchor="middle" class="t" font-size="10.0" fill="#7C3AED">3. Psychological Layer</text>
-<text x="952" y="97" class="b" font-size="9.2" fill="#1E293B">• Endogenous 4-register router</text>
-<text x="952" y="112.0" class="b" font-size="9.2" fill="#1E293B">  g ∈ Δ³ (zero task labels)</text>
-<text x="952" y="127.0" class="b" font-size="9.2" fill="#1E293B">• FiLM state modulation &amp;</text>
-<text x="952" y="142.0" class="b" font-size="9.2" fill="#1E293B">  two-sided bands [P16, P84]</text>
-<text x="952" y="157.0" class="b" font-size="9.2" fill="#1E293B">• Mean + Softmin drop-off</text>
-<text x="952" y="172.0" class="b" font-size="9.2" fill="#1E293B">  pooling across viewports</text>
-<text x="952" y="187.0" class="b" font-size="9.2" fill="#1E293B">• Sigmoid calibration:</text>
-<text x="952" y="202.0" class="b" font-size="9.2" fill="#1E293B">  Read_100 = σ(u_neur + u_str)</text>
-<line x1="692" y1="142" x2="704" y2="142" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
-<line x1="930" y1="142" x2="942" y2="142" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="464" y="236" width="452" height="82" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3" filter="url(#sh2)"/>
-<path d="M 464 243 Q 464 236 471 236 L 909 236 Q 916 236 916 243 L 916 258 L 464 258 Z" fill="#1D4ED8"/>
-<text x="690" y="250.5" text-anchor="middle" class="h" font-size="10.4">Axis 2: Zero-Plagiarism Task Contract &amp; Deterministic Guardrails</text>
-<text x="474" y="274" class="b" font-size="9.2">• <tspan font-weight="700" fill="#1E3A8A">80 Tasks (G0–G3):</tspan> 7 anchors + de-syntacticized fact pack (5-gram Jaccard = 0.013)</text>
-<text x="474" y="290" class="b" font-size="9.2">• <tspan font-weight="700" fill="#1E3A8A">Fact Gate M_fact:</tspan> 1.0 if R_fact ≥ 85% &amp; span ≥ 12%; quadratic decay below redline</text>
-<text x="474" y="306" class="b" font-size="9.2">• <tspan font-weight="700" fill="#1E3A8A">Length Gate M_len:</tspan> 1.0 within [0.75·L_min, 1.60·L_max]; smooth decay outside</text>
-<rect x="926" y="236" width="236" height="82" rx="7" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3" filter="url(#sh2)"/>
-<path d="M 926 243 Q 926 236 933 236 L 1155 236 Q 1162 236 1162 243 L 1162 258 L 926 258 Z" fill="#6D28D9"/>
-<text x="1044" y="250.5" text-anchor="middle" class="h" font-size="10.4">Unified Composite Score</text>
-<text x="1044" y="274" text-anchor="middle" class="m" font-size="10.0" fill="#5B21B6">DSB = M_fact × M_len × Read_100</text>
-<text x="936" y="291" class="b" font-size="8.9" fill="#1E293B">✓ 86.8% human blind agreement</text>
-<text x="936" y="306" class="b" font-size="8.9" fill="#047857">✓ 100% G1 immunity · 9/9 red-team</text>
+<rect width="1360" height="560" fill="#FFFFFF"/>
+<rect x="10" y="10" width="530" height="118" rx="10" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4" filter="url(#sh2)"/>
+<rect x="22" y="20" width="22" height="22" rx="11" fill="#E11D48"/>
+<text x="33" y="35.5" text-anchor="middle" class="h1" font-size="13" fill="#FFFFFF">✕</text>
+<text x="52" y="36" class="h1" font-size="13.2" fill="#9F1239">Why Existing Evaluators Fail: The "God's-Eye" Global Illusion</text>
+<rect x="24" y="48" width="96" height="68" rx="5" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.1"/>
+<text x="72" y="62" text-anchor="middle" class="mn" font-size="8.2" fill="#BE123C">3,000-Char Doc</text>
+<line x1="34" y1="70" x2="110" y2="70" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="34" y1="78" x2="110" y2="78" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="34" y1="86" x2="110" y2="86" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="34" y1="94" x2="110" y2="94" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="30" y="66" width="84" height="34" rx="3" fill="none" stroke="#E11D48" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="72" y="110" text-anchor="middle" class="mn" font-size="7.8" fill="#E11D48">Global Scan Only</text>
+<text x="132" y="60" class="bd" font-size="10.2" fill="#881337">• <tspan font-weight="700">Unrealistic Omniscience:</tspan> Assumes readers absorb all 3,000 chars at once,</text>
+<text x="142" y="74" class="bd" font-size="9.8" fill="#881337">averaging away terrible first-screen openings ("AI throat-clearing") &amp; mid-text sags.</text>
+<text x="132" y="92" class="bd" font-size="10.2" fill="#881337">• <tspan font-weight="700">Tricked by "Whack-a-Mole" Scrubbing:</tspan> Deleting all connectives ("此外/——")</text>
+<text x="142" y="106" class="bd" font-size="9.8" fill="#881337">scores <tspan class="mn" fill="#059669">0 hits</tspan> on rule blocklists, yet shatters sentence rhythm &amp; discourse coherence!</text>
+<line x1="544" y1="69" x2="572" y2="69" stroke="#334155" stroke-width="2.2" marker-end="url(#arrDark)"/>
+<text x="558" y="59" text-anchor="middle" class="h2" font-size="8.6" fill="#475569">Shift</text>
+<rect x="578" y="10" width="772" height="118" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5" filter="url(#sh2)"/>
+<rect x="590" y="20" width="22" height="22" rx="11" fill="#059669"/>
+<text x="601" y="35.5" text-anchor="middle" class="h1" font-size="13" fill="#FFFFFF">✓</text>
+<text x="620" y="36" class="h1" font-size="13.2" fill="#065F46">Our Insight (ReaderSim): Model the Human Reader's Characteristics &amp; Cognitive Limits</text>
+<rect x="592" y="46" width="174" height="72" rx="6" fill="#FFFFFF" stroke="#34D399" stroke-width="1.1"/>
+<circle cx="624" cy="76" r="16" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<circle cx="620" cy="71" r="3.5" fill="#1D4ED8"/>
+<circle cx="628" cy="71" r="3.5" fill="#1D4ED8"/>
+<line x1="620" y1="71" x2="628" y2="71" stroke="#1D4ED8" stroke-width="1.2"/>
+<circle cx="634" cy="76" r="2.2" fill="#0F172A"/>
+<polygon points="639,76 694,56 694,96" fill="url(#spotGrad)" stroke="#F59E0B" stroke-width="0.9" stroke-dasharray="2,2"/>
+<rect x="694" y="52" width="60" height="52" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.0"/>
+<rect x="696" y="62" width="56" height="24" rx="2" fill="#FEF9C3" stroke="#D97706" stroke-width="1.3"/>
+<text x="724" y="77" text-anchor="middle" class="mn" font-size="7.8" fill="#B45309">210 Chars</text>
+<text x="630" y="110" text-anchor="middle" class="mn" font-size="7.8" fill="#1D4ED8">Human Reader</text>
+<text x="724" y="113" text-anchor="middle" class="mn" font-size="7.6" fill="#B45309">Win[t]</text>
+<text x="778" y="59" class="bd" font-size="10.2" fill="#064E3B">• <tspan font-weight="700">Key Principle:</tspan> "AI Slop" is not a static vocabulary property—it is the <tspan font-weight="700" fill="#047857">cumulative cognitive friction</tspan></text>
+<text x="788" y="73" class="bd" font-size="9.8" fill="#064E3B">experienced by a human reader who reads sequentially under <tspan font-weight="700">three biological &amp; cognitive constraints</tspan>:</text>
+<rect x="778" y="81" width="180" height="28" rx="5" fill="#FFFFFF" stroke="#10B981" stroke-width="1.1"/>
+<text x="868" y="99" text-anchor="middle" class="h2" font-size="9.5" fill="#0F766E">① Myopic 210-Char Viewport</text>
+<rect x="966" y="81" width="188" height="28" rx="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.1"/>
+<text x="1060" y="99" text-anchor="middle" class="h2" font-size="9.5" fill="#0369A1">② Finite Working Memory (GRU)</text>
+<rect x="1162" y="81" width="176" height="28" rx="5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.1"/>
+<text x="1250" y="99" text-anchor="middle" class="h2" font-size="9.5" fill="#6D28D9">③ Register Expectation Lens</text>
+<rect x="10" y="138" width="438" height="226" rx="10" fill="#F8FAFC" stroke="#14B8A6" stroke-width="1.4" filter="url(#sh2)"/>
+<path d="M 10 148 Q 10 138 20 138 L 438 138 Q 448 138 448 148 L 448 166 L 10 166 Z" fill="#0F766E"/>
+<text x="229" y="156" text-anchor="middle" class="h1" font-size="11.4" fill="#FFFFFF">① Human Limit 1: Myopic Foveal Viewport (~210 Chars / Screen)</text>
+<text x="22" y="182" class="bd" font-size="9.6" fill="#0F172A"><tspan font-weight="700" fill="#0F766E">Human Characteristic:</tspan> Readers only see ~210 chars at a time. Local stumbles</text>
+<text x="22" y="195" class="bd" font-size="9.6" fill="#0F172A">(throat-clearing openers or unbuffered noun stacks) cause <tspan font-weight="700" fill="#B91C1C">immediate reader bounce</tspan>.</text>
+<rect x="22" y="203" width="132" height="50" rx="5" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+<text x="88" y="216" text-anchor="middle" class="h2" font-size="8.8" fill="#0F172A">Win[0]: First Screen</text>
+<text x="88" y="230" text-anchor="middle" class="mn" font-size="8.4" fill="#EF4444">AI Throat-Clearing!</text>
+<text x="88" y="244" text-anchor="middle" class="zh" font-size="8.0" fill="#475569">“在当今数字化浪潮下…”</text>
+<rect x="164" y="203" width="132" height="50" rx="5" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/>
+<text x="230" y="216" text-anchor="middle" class="h2" font-size="8.8" fill="#0F172A">Win[t]: Active Focus</text>
+<text x="230" y="230" text-anchor="middle" class="mn" font-size="8.4" fill="#10B981">Smooth Cadence</text>
+<text x="230" y="244" text-anchor="middle" class="zh" font-size="8.0" fill="#475569">Balanced breath &amp; syntax</text>
+<rect x="306" y="203" width="132" height="50" rx="5" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+<text x="372" y="216" text-anchor="middle" class="h2" font-size="8.8" fill="#0F172A">Win[t+1]: Unseen</text>
+<text x="372" y="230" text-anchor="middle" class="mn" font-size="8.4" fill="#94A3B8">Future Viewport</text>
+<text x="372" y="244" text-anchor="middle" class="zh" font-size="8.0" fill="#475569">Not yet in foveal view</text>
+<rect x="22" y="260" width="414" height="56" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="32" y="274" class="h2" font-size="9.0" fill="#0F766E">Token Surprisal Rhythm b_i = −log₂ P(x_i | x_&lt;i) Inside Viewport:</text>
+<rect x="32" y="282" width="185" height="26" rx="3" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="0.8"/>
+<polyline points="36,296 48,288 60,301 72,290 84,299 96,289 108,300 120,291 132,298 144,289" fill="none" stroke="#059669" stroke-width="1.6"/>
+<text x="150" y="293" class="bd" font-size="8.0" fill="#065F46" font-weight="700">Human Rhythm</text>
+<text x="150" y="303" class="bd" font-size="7.4" fill="#047857">Natural sawtooth</text>
+<rect x="225" y="282" width="202" height="26" rx="3" fill="#FEF2F2" stroke="#FECACA" stroke-width="0.8"/>
+<polyline points="229,303 241,303 253,303 265,303 277,284 289,284 301,284 313,303 325,303" fill="none" stroke="#DC2626" stroke-width="1.6"/>
+<text x="332" y="293" class="bd" font-size="8.0" fill="#991B1B" font-weight="700">AI Cliché + Jargon Spike</text>
+<text x="332" y="303" class="bd" font-size="7.4" fill="#B91C1C">Flat valley → abrupt stall</text>
+<text x="22" y="332" class="bd" font-size="9.0" fill="#334155">• <tspan font-weight="700" fill="#0F766E">ReaderSim Module:</tspan> Extracts <tspan font-weight="700">14-D First-Principles Sensors</tspan> (BPC, Spike Run P90,</text>
+<text x="30" y="346" class="bd" font-size="9.0" fill="#334155">Sawtooth, Particle Glue, Pre-Verb Hang, Clause Load) + <tspan class="mn" font-size="8.5">Softmin Drop-Off Pooling</tspan>.</text>
+<rect x="460" y="138" width="440" height="226" rx="10" fill="#F8FAFC" stroke="#0284C7" stroke-width="1.4" filter="url(#sh2)"/>
+<path d="M 460 148 Q 460 138 470 138 L 890 138 Q 900 138 900 148 L 900 166 L 460 166 Z" fill="#0369A1"/>
+<text x="680" y="156" text-anchor="middle" class="h1" font-size="11.4" fill="#FFFFFF">② Human Limit 2: Finite Working-Memory Bottleneck (32-D GRU)</text>
+<text x="472" y="182" class="bd" font-size="9.6" fill="#0F172A"><tspan font-weight="700" fill="#0369A1">Human Characteristic:</tspan> Humans cannot hold full-text word counts in memory; they carry</text>
+<text x="472" y="195" class="bd" font-size="9.6" fill="#0F172A">only a <tspan font-weight="700">compressed gist (64:1 bottleneck)</tspan>, making them sensitive to <tspan font-weight="700" fill="#B91C1C">two opposite failures</tspan>:</text>
+<rect x="472" y="203" width="416" height="113" rx="6" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.1"/>
+<rect x="482" y="218" width="96" height="82" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+<text x="530" y="233" text-anchor="middle" class="h2" font-size="8.8" fill="#1D4ED8">Working Memory</text>
+<text x="530" y="245" text-anchor="middle" class="mn" font-size="8.0" fill="#2563EB">m_{t-1} (32-D GRU)</text>
+<rect x="492" y="253" width="76" height="9" rx="2.5" fill="#93C5FD" stroke="#2563EB" stroke-width="0.7"/>
+<rect x="492" y="266" width="76" height="9" rx="2.5" fill="#93C5FD" stroke="#2563EB" stroke-width="0.7"/>
+<rect x="492" y="279" width="76" height="9" rx="2.5" fill="#93C5FD" stroke="#2563EB" stroke-width="0.7"/>
+<line x1="578" y1="240" x2="606" y2="232" stroke="#E11D48" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrRed2)"/>
+<rect x="610" y="210" width="268" height="48" rx="5" fill="#FFF1F2" stroke="#FB7185" stroke-width="1.1"/>
+<text x="620" y="224" class="h2" font-size="9.0" fill="#9F1239">✕ Failure A: Discourse Rupture ("断链卡壳" · OSS Skills)</text>
+<text x="620" y="237" class="bd" font-size="8.5" fill="#881337">Deleting connectives &amp; chopping sentences (43→28 chars)</text>
+<text x="620" y="249" class="mn" font-size="8.0" fill="#BE123C">⇒ Predictive Surprisal Gap Δ_pred ↑ &amp; State Jump ↑</text>
+<line x1="578" y1="276" x2="606" y2="284" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrRed2)"/>
+<rect x="610" y="263" width="268" height="47" rx="5" fill="#FFFBEB" stroke="#FBBF24" stroke-width="1.1"/>
+<text x="620" y="277" class="h2" font-size="9.0" fill="#92400E">✕ Failure B: Cross-Viewport Echo ("车轱辘话疲劳" · LLMs)</text>
+<text x="620" y="290" class="bd" font-size="8.5" fill="#78350F">Repeating rhetorical skeletons or summary claims in memory</text>
+<text x="620" y="302" class="mn" font-size="8.0" fill="#B45309">⇒ Leaky Memory Echo Penalty cos(u_t, e_{t-1}) &gt; 0.62 ↑</text>
+<text x="472" y="332" class="bd" font-size="9.0" fill="#334155">• <tspan font-weight="700" fill="#0369A1">ReaderSim Module:</tspan> Compresses <tspan class="mn" font-size="8.5">Qwen3.5-2B</tspan> Layer-15 (2048→32-D GRU) &amp; applies</text>
+<text x="480" y="346" class="bd" font-size="9.0" fill="#334155"><tspan font-weight="700">3-Axis Orthogonal Debiasing</tspan> (<tspan class="mn" font-size="8.4">v_bpc ⊥ v_arena ⊥ v_scram</tspan>) to block length/order gaming.</text>
+<rect x="912" y="138" width="438" height="226" rx="10" fill="#F8FAFC" stroke="#7C3AED" stroke-width="1.4" filter="url(#sh2)"/>
+<path d="M 912 148 Q 912 138 922 138 L 1340 138 Q 1350 138 1350 148 L 1350 166 L 912 166 Z" fill="#6D28D9"/>
+<text x="1131" y="156" text-anchor="middle" class="h1" font-size="11.4" fill="#FFFFFF">③ Human Trait 3: Context-Adaptive Register Expectations</text>
+<text x="924" y="182" class="bd" font-size="9.6" fill="#0F172A"><tspan font-weight="700" fill="#6D28D9">Human Characteristic:</tspan> Readers apply <tspan font-weight="700">completely different mental yardsticks</tspan></text>
+<text x="924" y="195" class="bd" font-size="9.6" fill="#0F172A">when reading an official manual vs. a personal essay (inferred within 1–2 screens).</text>
+<rect x="924" y="204" width="202" height="52" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+<text x="934" y="219" class="h2" font-size="9.2" fill="#2563EB">G0: Science / Tech</text>
+<text x="934" y="234" class="bd" font-size="8.4" fill="#1E293B">✓ Expects analogy scaffolding</text>
+<text x="934" y="247" class="zh" font-size="8.2" fill="#2563EB">• Penalizes unglossed jargon bursts</text>
+<rect x="1136" y="204" width="202" height="52" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.1"/>
+<text x="1146" y="219" class="h2" font-size="9.2" fill="#059669">G1: Gov / Manual</text>
+<text x="1146" y="234" class="bd" font-size="8.4" fill="#1E293B">✓ Expects structured clauses</text>
+<text x="1146" y="247" class="zh" font-size="8.2" fill="#059669">• 100% False-Positive Immunity!</text>
+<rect x="924" y="262" width="202" height="52" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+<text x="934" y="277" class="h2" font-size="9.2" fill="#D97706">G2: Deep Commentary</text>
+<text x="934" y="292" class="bd" font-size="8.4" fill="#1E293B">✓ Expects argument cadence</text>
+<text x="934" y="305" class="zh" font-size="8.2" fill="#D97706">• Penalizes “不是…而是…” clichés</text>
+<rect x="1136" y="262" width="202" height="52" rx="6" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.1"/>
+<text x="1146" y="277" class="h2" font-size="9.2" fill="#DB2777">G3: Personal Essay</text>
+<text x="1146" y="292" class="bd" font-size="8.4" fill="#1E293B">✓ Expects authentic voice</text>
+<text x="1146" y="305" class="zh" font-size="8.2" fill="#DB2777">• Catches forced slang (“家人们/麻了”)</text>
+<text x="924" y="332" class="bd" font-size="9.0" fill="#334155">• <tspan font-weight="700" fill="#6D28D9">ReaderSim Module:</tspan> Endogenous soft router <tspan class="mn" font-size="8.5">g ∈ Δ³</tspan> (zero task labels) dynamically</text>
+<text x="932" y="346" class="bd" font-size="9.0" fill="#334155">modulates cognitive hidden states via <tspan class="mn" font-size="8.5">FiLM (γ(g)⊙h + β(g))</tspan> &amp; register bands <tspan class="mn" font-size="8.5">[P16, P84]</tspan>.</text>
+<rect x="10" y="374" width="890" height="176" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" filter="url(#sh2)"/>
+<text x="24" y="395" class="h1" font-size="12.4">(a) The Simulated Reader in Action: Progressive Viewport Experience Trajectory u_t Across an Article</text>
+<line x1="24" y1="408" x2="48" y2="408" stroke="#059669" stroke-width="2.6"/>
+<circle cx="36" cy="408" r="3.5" fill="#059669"/>
+<text x="54" y="411.5" class="h2" font-size="9.2" fill="#065F46">Native Human / Ours LocalGate s6 (DSB 46.82)</text>
+<line x1="302" y1="408" x2="326" y2="408" stroke="#D97706" stroke-width="2.4"/>
+<circle cx="314" cy="408" r="3.5" fill="#D97706"/>
+<text x="332" y="411.5" class="h2" font-size="9.2" fill="#B45309">Vanilla LLM Draft s1 (DSB 40.85)</text>
+<line x1="528" y1="408" x2="552" y2="408" stroke="#E11D48" stroke-width="2.4" stroke-dasharray="5,3"/>
+<circle cx="540" cy="408" r="3.5" fill="#E11D48"/>
+<text x="558" y="411.5" class="h2" font-size="9.2" fill="#BE123C">Open-Source De-AI Skill Rewrite (DSB 34.12 · 0 Keyword Hits, Severe Stumbles!)</text>
+<rect x="68.0" y="420.0" width="816.0" height="106.0" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<rect x="69.0" y="421.0" width="814.0" height="43.5" fill="#ECFDF5" opacity="0.65"/>
+<line x1="68.0" y1="464.5" x2="884.0" y2="464.5" stroke="#10B981" stroke-width="1.0" stroke-dasharray="4,3"/>
+<text x="62.0" y="432.0" text-anchor="end" class="mn" font-size="8.2" fill="#059669">+0.4</text>
+<text x="62.0" y="467.5" text-anchor="end" class="mn" font-size="8.2" fill="#64748B"> 0.0</text>
+<text x="62.0" y="522.0" text-anchor="end" class="mn" font-size="8.2" fill="#E11D48">-1.2</text>
+<text x="26" y="473.0" text-anchor="middle" transform="rotate(-90 26 473.0)" class="h2" font-size="9.0" fill="#334155">Viewport Utility u_t</text>
+<line x1="106.0" y1="420.0" x2="106.0" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="106.0" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[0] (0–210c)</text>
+<line x1="211.7" y1="420.0" x2="211.7" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="211.7" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[1] (210–420c)</text>
+<line x1="317.4" y1="420.0" x2="317.4" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="317.4" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[2] (420–630c)</text>
+<line x1="423.1" y1="420.0" x2="423.1" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="423.1" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[3] (630–840c)</text>
+<line x1="528.9" y1="420.0" x2="528.9" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="528.9" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[4] (840–1050c)</text>
+<line x1="634.6" y1="420.0" x2="634.6" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="634.6" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[5] (1050–1260c)</text>
+<line x1="740.3" y1="420.0" x2="740.3" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="740.3" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[6] (1260–1470c)</text>
+<line x1="846.0" y1="420.0" x2="846.0" y2="526.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="846.0" y="541.0" text-anchor="middle" class="mn" font-size="8.4" fill="#334155">Win[7] (1470–1680c)</text>
+<polyline points="106.0,437.9 211.7,434.7 317.4,440.1 423.1,432.5 528.9,436.3 634.6,439.0 740.3,434.1 846.0,431.4" fill="none" stroke="#059669" stroke-width="2.4"/>
+<circle cx="106.0" cy="437.9" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<circle cx="211.7" cy="434.7" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<circle cx="317.4" cy="440.1" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<circle cx="423.1" cy="432.5" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<circle cx="528.9" cy="436.3" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<circle cx="634.6" cy="439.0" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<circle cx="740.3" cy="434.1" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<circle cx="846.0" cy="431.4" r="3.6" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<polyline points="106.0,492.3 211.7,456.4 317.4,452.6 423.1,459.7 528.9,485.8 634.6,489.0 740.3,460.8 846.0,458.1" fill="none" stroke="#D97706" stroke-width="2.4"/>
+<circle cx="106.0" cy="492.3" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<circle cx="211.7" cy="456.4" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<circle cx="317.4" cy="452.6" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<circle cx="423.1" cy="459.7" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<circle cx="528.9" cy="485.8" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<circle cx="634.6" cy="489.0" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<circle cx="740.3" cy="460.8" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<circle cx="846.0" cy="458.1" r="3.6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<polyline points="106.0,467.3 211.7,501.5 317.4,476.0 423.1,505.3 528.9,479.3 634.6,497.7 740.3,507.0 846.0,483.6" fill="none" stroke="#E11D48" stroke-width="2.4" stroke-dasharray="5,3"/>
+<circle cx="106.0" cy="467.3" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<circle cx="211.7" cy="501.5" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<circle cx="317.4" cy="476.0" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<circle cx="423.1" cy="505.3" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<circle cx="528.9" cy="479.3" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<circle cx="634.6" cy="497.7" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<circle cx="740.3" cy="507.0" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<circle cx="846.0" cy="483.6" r="3.6" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.0"/>
+<rect x="80.0" y="497.3" width="152" height="16" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.9"/>
+<text x="156.0" y="508.3" text-anchor="middle" class="h2" font-size="8.0" fill="#B45309">Win[0] AI Throat-Clearing Dip</text>
+<rect x="508.9" y="464.8" width="158" height="16" rx="4" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.9"/>
+<text x="587.9" y="475.8" text-anchor="middle" class="h2" font-size="8.0" fill="#B45309">Win[4–5] Cross-Para Echo Sag</text>
+<rect x="201.7" y="506.5" width="224" height="16" rx="4" fill="#FFF1F2" stroke="#FB7185" stroke-width="0.9"/>
+<text x="313.7" y="517.5" text-anchor="middle" class="h2" font-size="8.0" fill="#BE123C">Chopped Micro-Sentences &amp; Broken Bridges!</text>
+<rect x="616.6" y="512.0" width="196" height="16" rx="4" fill="#FFF1F2" stroke="#FB7185" stroke-width="0.9"/>
+<text x="714.6" y="523.0" text-anchor="middle" class="h2" font-size="8.0" fill="#BE123C">Forced Internet Slang Register Clash!</text>
+<rect x="912" y="374" width="438" height="176" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" filter="url(#sh2)"/>
+<text x="926" y="395" class="h1" font-size="12.4">(b) Dual-Axis Guardrail Synthesis &amp; Human Alignment</text>
+<rect x="924" y="404" width="414" height="58" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.1"/>
+<text x="934" y="420" class="h2" font-size="9.8" fill="#1D4ED8">Spatial-Span Factual &amp; Length Guardrails (Zero Plagiarism)</text>
+<text x="934" y="435" class="bd" font-size="8.9" fill="#1E293B">• Verifies 10 atomic facts distributed across document body (span ≥ 12%)</text>
+<text x="934" y="449" class="mn" font-size="8.8" fill="#1E3A8A">DSB = M_fact(≥85%) × M_len × Readability_100(ReaderSim)</text>
+<rect x="924" y="468" width="414" height="74" rx="6" fill="#FFFFFF" stroke="#10B981" stroke-width="1.2"/>
+<text x="934" y="483" class="h2" font-size="9.4" fill="#065F46">Meta-Evaluation Across 413 Docs (Human Blind Agreement &amp; Anti-Hack):</text>
+<text x="934" y="500.0" class="bd" font-size="8.5" font-weight="700" fill="#0F172A">Official ReaderSim (2B Frozen, $0)</text>
+<rect x="1118" y="491.5" width="99.8" height="10" rx="2.5" fill="#059669"/>
+<text x="1221.8" y="500.0" class="mn" font-size="8.2" fill="#059669">86.8% (Hack: 100% / 91.7%)</text>
+<text x="934" y="516.0" class="bd" font-size="8.5" font-weight="400" fill="#0F172A">GPT-6.1-Sol Judge (ACL&#x27;25 Clues)</text>
+<rect x="1118" y="507.5" width="75.7" height="10" rx="2.5" fill="#D97706"/>
+<text x="1197.7" y="516.0" class="mn" font-size="8.2" fill="#D97706">65.8% (Hack: 82.5% / 96.7%)</text>
+<text x="934" y="532.0" class="bd" font-size="8.5" font-weight="400" fill="#0F172A">Tree-of-Writing (HoWToBench &#x27;26)</text>
+<rect x="1118" y="523.5" width="51.4" height="10" rx="2.5" fill="#64748B"/>
+<text x="1173.4" y="532.0" class="mn" font-size="8.2" fill="#64748B">44.7% (Hack: 95.0% / 26.7%)</text>
 </svg>
