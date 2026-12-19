@@ -29,7 +29,7 @@
 <text x="74.0" y="98.7" text-anchor="end" class="num" font-size="17.0" fill="#64748B">60</text>
 <line x1="82.0" y1="53.8" x2="892.0" y2="53.8" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="2,4"/>
 <text x="74.0" y="59.8" text-anchor="end" class="num" font-size="17.0" fill="#64748B">80</text>
-<text x="34" y="118.0" text-anchor="middle" transform="rotate(-90 34 118.0)" class="ax" font-size="17.5">DSB Score ↑</text>
+<text x="34" y="118.0" text-anchor="middle" transform="rotate(-90 34 118.0)" class="ax" font-size="17.5">Score ↑</text>
 <line x1="82.0" y1="56.8" x2="892.0" y2="56.8" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5,3"/>
 <text x="888.0" y="51.8" text-anchor="end" class="lbl" font-size="17.2" fill="#B45309">Human Gold: 78.5</text>
 <path d="M 88.3,190.0 L 88.3,60.3 Q 88.3,56.8 91.8,56.8 L 108.0,56.8 Q 111.5,56.8 111.5,60.3 L 111.5,190.0 Z" fill="#D97706"/>
@@ -162,7 +162,7 @@
 <text x="74.0" y="414.7" text-anchor="end" class="num" font-size="17.0" fill="#64748B">60</text>
 <line x1="82.0" y1="369.8" x2="892.0" y2="369.8" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="2,4"/>
 <text x="74.0" y="375.8" text-anchor="end" class="num" font-size="17.0" fill="#64748B">80</text>
-<text x="34" y="434.0" text-anchor="middle" transform="rotate(-90 34 434.0)" class="ax" font-size="17.5">DSB Score ↑</text>
+<text x="34" y="434.0" text-anchor="middle" transform="rotate(-90 34 434.0)" class="ax" font-size="17.5">Score ↑</text>
 <line x1="82.0" y1="372.8" x2="892.0" y2="372.8" stroke="#D97706" stroke-width="1.6" stroke-dasharray="5,3"/>
 <text x="888.0" y="367.8" text-anchor="end" class="lbl" font-size="17.2" fill="#B45309">Human Gold: 78.5</text>
 <path d="M 90.2,506.0 L 90.2,437.9 Q 90.2,434.4 93.7,434.4 L 116.5,434.4 Q 120.0,434.4 120.0,437.9 L 120.0,506.0 Z" fill="#059669"/>
