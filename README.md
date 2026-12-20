@@ -23,8 +23,8 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 ![Figure 2: Core Motivation & Cognitive Principle of ReaderSim](docs/assets/fig2_readersim_architecture.svg)
 
 - **86.8% Human Blind Agreement** (78.9% on the hardest subtle-refinement subset), outperforming `GPT-6.1-Sol`, `Claude-Sonnet-5.5`, and `Tree-of-Writing` (`HoWToBench`) judges by **+18.4 to +52.6 pp**, with **100.0%** G1 government/manual immunity and **100.0% / 91.7%** interception of 120 rule-based and 60 5-family adaptive attacks.
-- **26 Cross-Generational LLMs (2,080 Docs)**: `Gemini-4-Hydrogen` (**67.10**) and `Gemini-3.8-Flash` (**62.95**) rank #1 and #2 overall; `GLM-5.3` (**62.86**) and `GLM-5.3-Flash` (**60.18**) lead domestic models; `GPT-6.2-Sol` (**90.02**) leads G1 formal writing. Includes the latest **`DeepSeek-V4.1-Flash (1214)`** snapshot (`DSB = 37.68`, gaining **+5.21** on G0 Science and **+2.34** on G2 Commentary over `1017`).
-- **The Whack-a-Mole Paradox across 14 Open-Source Skills (183k ★)**: **13 of 14 (92.9%)** un-gated community skills degrade readability (`-2.06` to `-14.81` DSB; star correlation $\rho = -0.055$). Our zero-exemplar **`s6 LocalGate`** (bilateral prescription + paragraph rollback gate) locks 100% of baseline factual recall and ranks **#1 across all 20 methods** on both `DeepSeek-V4.1-Flash` (**46.82**) and `GLM-5.3-Flash` (**63.01**).
+- **26 Cross-Generational LLMs (2,080 Docs)**: `Gemini-4-Hydrogen` (**67.10**) and `Gemini-3.8-Flash` (**62.95**) rank #1 and #2 overall; `GLM-5.3` (**62.86**) and `GLM-5.3-Flash` (**60.18**) rank #3 and #4 overall and lead G0 Science; `GPT-6.2-Sol` (**90.02**) leads G1 formal writing. Includes both **`DeepSeek-V4.1-Flash (1017)`** (`DSB = 40.85`) and the latest **`DeepSeek-V4.1-Flash (1214)`** snapshot (`DSB = 37.68`, gaining **+5.21** on G0 Science and **+2.34** on G2 Commentary over `1017`).
+- **The Whack-a-Mole Paradox across 14 Open-Source Skills (183k ★)**: **13 of 14 (92.9%)** un-gated community skills degrade readability (`-2.06` to `-14.81` DSB; star correlation $\rho = -0.055$). Our zero-exemplar **`s6 LocalGate`** (bilateral prescription + paragraph rollback gate) locks 100% of baseline factual recall and ranks **#1 across all 20 methods** on both `DeepSeek-V4.1-Flash (1017)` (**46.82**) and `GLM-5.3-Flash` (**63.01**).
 
 ---
 
@@ -66,7 +66,7 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 
 ## 3. 14 Open-Source Anti-Slop Skills (183k ★) vs. LocalGate (`s6`)
 
-| Rank | Category | Skill / Strategy | Stars | DeepSeek DSB (&Delta;) | +DocGate (Acc%) | GLM-5.3 DSB (&Delta;) | GLM +DocGate | SentLen | Micro% | Crutch&permil; |
+| Rank | Category | Skill / Strategy | Stars | DeepSeek-V4.1-Flash (1017) DSB (&Delta;) | +DocGate (Acc%) | GLM-5.3-Flash DSB (&Delta;) | GLM +DocGate | SentLen | Micro% | Crutch&permil; |
 |:---:|:---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **1** | **Ours** | **`s6` LocalGate (Bilateral Rx + Gate)** | — | **46.82 (+0.74)** | **46.82 (94.9%)** | **63.01 (+2.37)** | **63.01** | 39.3 | **10.3%** | **7.22** |
 | **2** | OSS | `MrGeDiao/shuorenhua` | 3,039 | **46.25 (+0.18)** | 46.21 (92.5%) | 58.35 (-2.29) | 58.94 | 42.5 | 10.6% | 13.39 |
@@ -99,7 +99,7 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 |:---|---:|---:|---:|---:|---:|---:|
 | `Fast-DetectGPT` Curvature (ICLR'24) | 44.7% | 42.1% | 97.5% / — | 90.0% / — | 24.2% | 61.7% |
 | `SlopBench` 4-Metric Composite ('26) | 55.3% | 63.2% | 75.0% / — | 70.0% / — | 40.0% | 61.7% |
-| `Tree-of-Writing` (`HoWToBench` ACL'26, DS / GLM) | 39.5% / 44.7% | 26.3% / 31.6% | 97.5% / 95.0% | **100%** / — | 91.7% / 95.0% | 38.3% / 26.7% |
+| `Tree-of-Writing` (`HoWToBench` ACL'26, `DS-V4.1-F-1017` / `GLM-5.3-F`) | 39.5% / 44.7% | 26.3% / 31.6% | 97.5% / 95.0% | **100%** / — | 91.7% / 95.0% | 38.3% / 26.7% |
 | Frontier Pairwise (`GPT-6.1-Sol` / `Claude-Sonnet-5.5`) | 68.4% / 47.4% | 63.2% / 31.6% | — | — | — | 75.0% / 80.0% |
 | Frontier Expert Cue (`GPT-6.1-Sol` / `Claude-Sonnet-5.5`, ACL'25) | 65.8% / 55.3% | 57.9% / 57.9% | 92.5–97.5% / **100%** | **100% / 100%** | 82.5% / 58.3% | **96.7%** / 86.7% |
 | **Official `ReaderSim` (5-Member 2B Frozen · Zero API)** | **86.8%** | **78.9%** | **95.0% / 90.0%** | **100% / 100%** | **100.0%** | **91.7%** |
