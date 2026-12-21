@@ -1077,6 +1077,195 @@ class OfficialCSlopBenchEvaluator:
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
             torch.save(self.chunk_cache, self.cache_path)
 
+    def _extract_concept_and_span_evidence(
+        self,
+        cks: List[str],
+        s14_np: np.ndarray,
+        mean_traj: List[float],
+        probes: Dict[str, float],
+        fact_info: Dict[str, Any],
+        reader_kb: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """提取视口级概念库盲区核验明细、病灶句定位与结构化自然语言诊断报告。"""
+        kb_known = {
+            str(x).strip().lower()
+            for x in (reader_kb or {}).get("known_concepts", [])
+            if str(x).strip()
+        }
+        kb_unfamiliar = {
+            str(x).strip().lower()
+            for x in (reader_kb or {}).get("unfamiliar_terms", [])
+            if str(x).strip()
+        }
+        freq_thresh = int((reader_kb or {}).get("freq_threshold", 25))
+        for _term in kb_known | kb_unfamiliar:
+            if len(_term) >= 2:
+                jieba.add_word(_term, tag="nz")
+        seen_rare: set[str] = set(kb_known)
+
+        unglossed_terms: List[Dict[str, Any]] = []
+        glossed_terms: List[Dict[str, Any]] = []
+        multi_de_examples: List[str] = []
+        choppy_examples: List[str] = []
+
+        for ci, ck in enumerate(cks):
+            cur_pos = 0
+            for w, f in pseg.cut(ck):
+                st_p, ed_p = cur_pos, cur_pos + len(w)
+                cur_pos = ed_p
+                ws = w.strip()
+                if not ws or "\n" in w or re.match(r"^[，。！？；：、\n,.;:!?—（）()]+$", w):
+                    continue
+                kl = ws.lower()
+                is_rare = False
+                if kl in kb_unfamiliar:
+                    is_rare = True
+                elif kl not in kb_known:
+                    if f in {"n", "nz", "nl", "ng", "vn"} and len(ws) >= 3 and jieba.dt.FREQ.get(ws, 0) < freq_thresh:
+                        is_rare = True
+                    elif re.match(r"^[A-Za-z]{5,}$", ws):
+                        prev_ch = ck[st_p - 1] if st_p > 0 else ""
+                        if not prev_ch.isdigit():
+                            is_rare = True
+                if is_rare and kl not in seen_rare:
+                    seen_rare.add(kl)
+                    win = ck[max(0, st_p - 28) : min(len(ck), ed_p + 36)]
+                    if SCAF_PUNCT_SYNTAX.search(win):
+                        glossed_terms.append({"term": ws, "viewport": ci + 1, "context": win.strip()})
+                    else:
+                        unglossed_terms.append({"term": ws, "viewport": ci + 1, "context": win.strip()})
+            for uterm in kb_unfamiliar:
+                if uterm not in seen_rare:
+                    pos_u = ck.lower().find(uterm)
+                    if pos_u != -1:
+                        seen_rare.add(uterm)
+                        win = ck[max(0, pos_u - 28) : min(len(ck), pos_u + len(uterm) + 36)]
+                        if SCAF_PUNCT_SYNTAX.search(win):
+                            glossed_terms.append({"term": uterm, "viewport": ci + 1, "context": win.strip()})
+                        else:
+                            unglossed_terms.append({"term": uterm, "viewport": ci + 1, "context": win.strip()})
+
+            clauses = [c.strip() for c in re.split(r"[，。！？；：、\n,.;:!?—]+", ck) if len(c.strip()) >= 2]
+            for cl in clauses:
+                if cl.count("的") >= 3 and len(multi_de_examples) < 2:
+                    multi_de_examples.append(cl)
+            sents = [s.strip() for s in re.findall(r"[^。！？!\?\n]+[。！？!\?]", ck) if s.strip()]
+            for si in range(len(sents) - 2):
+                if all(len(sents[si + k]) <= 12 for k in range(3)) and len(choppy_examples) < 2:
+                    choppy_examples.append("".join(sents[si : si + 3]))
+
+        worst_idx = int(np.argmin(mean_traj)) if mean_traj else 0
+        worst_score = float(mean_traj[worst_idx]) if mean_traj else 0.0
+        win0 = float(mean_traj[0]) if mean_traj else 0.0
+
+        evidence_tags: List[str] = []
+        reasons: List[str] = []
+
+        if win0 < -0.35:
+            first_sent = re.split(r"[。！？!\?\n]", cks[0])[0][:36] if cks else ""
+            evidence_tags.append(f"首屏套话铺垫（Win[0]={win0:+.2f}）")
+            reasons.append(f"首屏（Viewport 1）以“{first_sent}……”起手，存在宏大叙事寒暄或空泛导语（Win[0]={win0:+.2f}），未能直奔核心事实。")
+        elif win0 >= 0.25:
+            evidence_tags.append(f"首屏直奔主题（Win[0]={win0:+.2f}）")
+
+        if unglossed_terms:
+            tnames = "、".join(f"“{x['term']}”" for x in unglossed_terms[:4])
+            evidence_tags.append(f"读者盲区未释义术语{len(unglossed_terms)}处（{tnames}未加括号或类比解释）")
+            reasons.append(
+                f"第 {unglossed_terms[0]['viewport']} 视口直接抛出超出读者概念库（K_r）的术语 {tnames}，局部窗口 [-28, +36] 字内缺少括号释义、同位语或类比脚手架，易造成普通读者卡壳。"
+            )
+        elif glossed_terms:
+            gnames = "、".join(f"“{x['term']}”" for x in glossed_terms[:3])
+            evidence_tags.append(f"盲区术语已就地解释（{gnames}配有局部释义或类比）")
+
+        em_cnt = sum(ck.count("——") for ck in cks)
+        crutch_total = float(probes.get("M1_punct_crutch_total", 0.0))
+        if em_cnt >= 2 or crutch_total > 10.5:
+            evidence_tags.append(f"破折号/冒号补充拐杖偏多（拐杖密度={crutch_total:.1f}‰）")
+            reasons.append(f"全文高频依赖破折号（{em_cnt}处）或冒号键值提示充当逻辑拐杖（密度 {crutch_total:.1f}‰），呈现典型生成式解释腔。")
+
+        micro_rate = float(probes.get("C_micro_sent_rate", 0.0))
+        if choppy_examples or micro_rate > 0.105:
+            ex_str = f"（如“{choppy_examples[0]}”）" if choppy_examples else ""
+            evidence_tags.append(f"碎句率偏高（极短句占比={micro_rate*100:.1f}%）")
+            reasons.append(f"存在电报式连续短句切碎现象{ex_str}，打断了自然的汉语散文呼吸感与分句衔接。")
+
+        aphorism_rate = float(probes.get("P_cold_aphorism_rate", 0.0))
+        if aphorism_rate > 0.18 or any("不是" in ck and "而是" in ck for ck in cks):
+            evidence_tags.append("“不是……而是……”对比拔高金句")
+            reasons.append("夹杂“不是……而是……”二元对立排比或段尾拔高金句，说教感较重。")
+
+        if multi_de_examples or float(s14_np[:, 6].mean()) > 0.22:
+            ex_de = f"（如“{multi_de_examples[0][:32]}……”）" if multi_de_examples else ""
+            evidence_tags.append("多重“的”字长定语堆叠")
+            reasons.append(f"单分句内出现多重“的”字修饰语连缀{ex_de}，增加读者工作记忆挂起负荷。")
+
+        if float(fact_info.get("anchor_retention", 1.0)) < 0.85 and fact_info.get("missing_anchors"):
+            missing_str = "、".join(fact_info.get("missing_anchors", [])[:4])
+            reasons.append(f"事实锚点保留率未达 85% 红线（缺失锚点：{missing_str}）。")
+
+        if not reasons:
+            verdict = "阅读体验流畅自然（信息密度均匀、概念铺垫到位）"
+            reasons.append("开篇切入干脆，句长节奏与结构助词润滑度处于母语舒适带内，专业概念均配有顺滑的上下文铺垫。")
+        elif len(reasons) >= 3 or worst_score < -0.80:
+            verdict = "阅读体验欠佳（存在明显 AI 结构拐杖或未释义认知跳脱）"
+        else:
+            verdict = "阅读体验一般（局部视口存在句式生硬或概念铺垫不足）"
+
+        return {
+            "verdict": verdict,
+            "reasons": reasons,
+            "evidence_summary": "；".join(evidence_tags) if evidence_tags else "首屏直奔主题；句长节奏位于母语舒适带。",
+            "bottleneck_viewport": {
+                "viewport_index": worst_idx + 1,
+                "utility": round(worst_score, 4),
+                "excerpt": cks[worst_idx][:120] + ("..." if len(cks[worst_idx]) > 120 else "") if cks else "",
+            },
+            "concept_kb_audit": {
+                "unglossed_terms": unglossed_terms,
+                "glossed_terms": glossed_terms,
+            },
+        }
+
+    def generate_lm_reader_critique(self, viewport_text: str, evidence_summary: str) -> Dict[str, str]:
+        """调用本地 Qwen3.5-2B-Base 语言模型，基于 ReaderSim 定位的传感器与外挂概念库证据生成自然语言读者判断与原因。"""
+        self._ensure_backbone()
+        prompt = (
+            "以下是读者模拟器（ReaderSim）结合外挂读者概念库与14维认知传感器，对文章片段输出的【读者判断】与【具体原因】：\n\n"
+            "【示例1】\n"
+            "文本：随着人工智能技术的不断发展，深度学习在各个领域发挥着越来越重要的作用——不仅改变了传统搜索，更重塑了人机交互的未来。此外，Transformer的KV缓存量化压缩显著降低了显存占用。\n"
+            "命中证据：首屏套话铺垫（Win[0]=-0.85）；破折号补充拐杖偏多；读者盲区未释义术语1处（“KV缓存量化压缩”未加括号或类比解释）。\n"
+            "读者判断：阅读体验欠佳（开篇AI套话且专业术语裸甩跳脱）。\n"
+            "具体原因：开篇以“随着……不断发展”的空泛宏大叙事起手，并用破折号“不仅……更……”强行拔高，迟迟未进入核心事实；后半句直接抛出读者概念库外的“KV缓存量化压缩”而无任何通俗铺垫，导致普通读者阅读卡壳。\n\n"
+            "【示例2】\n"
+            "文本：传统方法很慢。显存完全不够。研究者改了架构。速度终于快了。这不是简单的参数裁剪，而是算力维度的彻底觉醒。该模块的动态路由门控矩阵的稀疏激活阈值的梯度裁剪系数被设为0.05。\n"
+            "命中证据：碎句率偏高（极短句占比=18.5%）；“不是……而是……”对比拔高金句；多重“的”字长定语堆叠。\n"
+            "读者判断：阅读体验生硬割裂（呼吸感断裂且长短句失衡）。\n"
+            "具体原因：前半段连续堆砌“传统方法很慢。显存完全不够。”等电报式极短句，打碎了正常的叙事气口，并夹杂“不是……而是……”的生硬拔高；末句又突然塞入“的……的……的……的”四重定语长句，令读者工作记忆严重过载。\n\n"
+            "【示例3】\n"
+            "文本：把KV缓存想象成模型的“短期草稿纸”：每次生成新词都要翻看前面的记录，长文里这张草稿纸会迅速撑爆显存。为此，研究者将16位浮点数压缩为4位整数，把显存占用直接砍掉75%。\n"
+            "命中证据：首屏直奔主题（Win[0]=+0.62）；盲区术语已就地解释（“KV缓存”配有局部释义或类比）；句长节奏位于母语舒适带。\n"
+            "读者判断：阅读体验流畅自然（信息密度均匀、概念铺垫到位）。\n"
+            "具体原因：开篇省去一切寒暄直奔显存痛点，用“短期草稿纸”的具象类比顺滑化解了“KV缓存”的认知门槛，配合16位转4位、砍掉75%的扎实数据对比，读起来轻松易懂。\n\n"
+            f"【待诊断片段】\n文本：{viewport_text.replace(chr(10), ' ').strip()[:320]}\n"
+            f"命中证据：{evidence_summary}\n"
+            "读者判断："
+        )
+        inputs = self._tok(prompt, return_tensors="pt").to(self._device)
+        with torch.no_grad():
+            out = self._lm.generate(**inputs, max_new_tokens=140, do_sample=False)
+        gen = self._tok.decode(out[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True).split("\n\n")[0].strip()
+        lines = [ln.strip() for ln in gen.split("\n") if ln.strip()]
+        lm_verdict = lines[0] if lines else gen
+        lm_reason = ""
+        for ln in lines[1:]:
+            if ln.startswith("具体原因："):
+                lm_reason = ln[len("具体原因：") :].strip()
+                break
+        if not lm_reason and len(lines) > 1:
+            lm_reason = " ".join(lines[1:])
+        return {"lm_verdict": lm_verdict, "lm_reason": lm_reason}
+
     def score_batch(
         self,
         raw_texts: List[str],
@@ -1085,6 +1274,8 @@ class OfficialCSlopBenchEvaluator:
         gids_list: Optional[List[int]] = None,
         reader_kb: Optional[Dict[str, Any]] = None,
         reader_kbs_list: Optional[List[Optional[Dict[str, Any]]]] = None,
+        reader_profile: Optional[List[float]] = None,
+        explain_with_lm: bool = False,
     ) -> List[Dict[str, Any]]:
         unified_texts = [unify_eval_raw_v2(t) for t in raw_texts]
         doc_chunks = [
@@ -1140,6 +1331,16 @@ class OfficialCSlopBenchEvaluator:
             fact_info = evaluate_factual_anchors(raw_texts[idx], req_anc)
             csb_score = round(fact_info["gate_mult"] * read_100, 2)
 
+            reader_expl = self._extract_concept_and_span_evidence(
+                cks, s14_np, mean_traj, probes, fact_info, reader_kb=cur_kb
+            )
+            if explain_with_lm and cks:
+                b_idx = reader_expl["bottleneck_viewport"]["viewport_index"] - 1
+                b_txt = cks[b_idx] if 0 <= b_idx < len(cks) else cks[0]
+                reader_expl["qwen_lm_critique"] = self.generate_lm_reader_critique(
+                    b_txt, reader_expl["evidence_summary"]
+                )
+
             results.append(
                 {
                     "readersim_raw": round(mean_raw, 4),
@@ -1154,6 +1355,7 @@ class OfficialCSlopBenchEvaluator:
                     "subterms": sub_mean,
                     "sensors_14d": sensors_mean,
                     "factual_audit": fact_info,
+                    "reader_explanation": reader_expl,
                 }
             )
         return results
@@ -1167,6 +1369,9 @@ def main() -> None:
     ap.add_argument("--text", default="", help="Single text string to score directly")
     ap.add_argument("--text-file", default="", help="Path to a single .txt/.md file to score")
     ap.add_argument("--anchors", default="", help="Optional comma-separated factual anchors for single-text scoring")
+    ap.add_argument("--unfamiliar-terms", default="", help="Optional comma-separated unfamiliar domain terms for External Reader Concept KB (K_r)")
+    ap.add_argument("--known-concepts", default="", help="Optional comma-separated known concepts for External Reader Concept KB (K_r)")
+    ap.add_argument("--explain-lm", action="store_true", help="Also invoke local Qwen3.5-2B-Base.generate() to produce natural-language reader verdict & reason")
     ap.add_argument("--qwen-base", default="", help="Local path or HuggingFace repo ID for Qwen3.5-2B-Base")
     ap.add_argument("--tasks", default="", help="Path to tasks_80.jsonl (for batch benchmark evaluation)")
     ap.add_argument("--raw-dir", default="", help="Directory containing per-model raw generation JSONL files")
@@ -1178,12 +1383,18 @@ def main() -> None:
     if args.text or args.text_file:
         raw_text = Path(args.text_file).read_text(encoding="utf-8") if args.text_file else args.text
         anc_list = [a.strip() for a in args.anchors.split(",") if a.strip()] if args.anchors else []
+        r_kb: Optional[Dict[str, Any]] = None
+        if args.unfamiliar_terms or args.known_concepts:
+            r_kb = {
+                "unfamiliar_terms": [t.strip() for t in args.unfamiliar_terms.split(",") if t.strip()],
+                "known_concepts": [t.strip() for t in args.known_concepts.split(",") if t.strip()],
+            }
         cache_p = Path(args.cache) if args.cache else None
         ev = OfficialCSlopBenchEvaluator(
             qwen_base_dir=args.qwen_base or None,
             cache_path=cache_p,
         )
-        res = ev.score_batch([raw_text], [anc_list])[0]
+        res = ev.score_batch([raw_text], [anc_list], reader_kb=r_kb, explain_with_lm=args.explain_lm)[0]
         if args.output:
             Path(args.output).parent.mkdir(parents=True, exist_ok=True)
             Path(args.output).write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")

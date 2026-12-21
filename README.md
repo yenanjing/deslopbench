@@ -113,8 +113,11 @@ The frozen 5-member `ReaderSim` weights (`evaluators/weights/frozen_v21_official
 ```bash
 pip install -r requirements.txt
 
-# 1. Score a single article (.txt / .md) with frozen ReaderSim
-python3 -m evaluators.readersim_official --text-file path/to/article.md
+# 1. Score a single article (.txt / .md) with frozen ReaderSim + natural-language explanation
+python3 -m evaluators.readersim_official \
+  --text-file path/to/article.md \
+  --unfamiliar-terms "正交去偏,软最小池化" \
+  --explain-lm
 
 # 2. Score a directory of benchmark model generations against the 80 tasks
 python3 -m evaluators.readersim_official \
@@ -123,15 +126,15 @@ python3 -m evaluators.readersim_official \
   --output results/my_eval_report.json
 ```
 
-**Python API (Default Benchmark Mode & Pluggable Reader Concept KB / Profile):**
+**Python API (Default Benchmark Mode, Pluggable Concept KB, & Natural-Language Reader Critique):**
 ```python
 from evaluators.readersim_official import OfficialDeSlopBenchEvaluator
 
 evaluator = OfficialDeSlopBenchEvaluator()  # auto-loads frozen 5-member weights + Qwen/Qwen3.5-2B-Base
 report = evaluator.score_batch(["Your long-form article text here..."])[0]
-print(report["csb_score"], report["readability_100"], report["router_probs"])
+print(report["csb_score"], report["readability_100"], report["reader_explanation"]["verdict"])
 
-# Optional: Mount an article/audience-specific Reader Concept KB (K_r) and custom profile (g_custom)
+# Optional: Mount an article/audience-specific Reader Concept KB (K_r) and generate Qwen3.5-2B-Base critique
 custom_kb = {
     "known_concepts": ["大模型", "微调"],
     "unfamiliar_terms": ["正交去偏", "软最小池化"],  # requires local gloss/analogy on first mention
@@ -140,7 +143,9 @@ report_custom = evaluator.score_batch(
     ["Your domain article text..."],
     reader_kb=custom_kb,
     reader_profile=[0.7, 0.0, 0.2, 0.1],  # custom persona blend across [G0, G1, G2, G3]
+    explain_with_lm=True,                 # invokes local Qwen3.5-2B-Base.generate() on grounded evidence
 )[0]
+print(report_custom["reader_explanation"]["qwen_lm_critique"])
 ```
 
 ## 6. Citation
