@@ -159,120 +159,123 @@
 <text x="88.7" y="484.5" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">47</text>
 <rect x="80.9" y="519.8" width="15.5" height="15.5" rx="3.2" fill="#059669"/><polyline points="84.9,527.8 87.7,530.8 92.7,524.7" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <g transform="translate(88.7,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">s6 LocalGate</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(Ours)</text></g>
-<path d="M 114.7,514.0 L 114.7,449.6 Q 114.7,446.1 118.2,446.1 L 141.7,446.1 Q 145.2,446.1 145.2,449.6 L 145.2,514.0 Z" fill="#10B981"/>
-<text x="129.9" y="485.1" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">46</text>
-<circle cx="129.9" cy="527.5" r="7.4" fill="#18181B"/><circle cx="129.9" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="126.4,525.8 127.2,522.2 129.5,524.2" fill="#FFFFFF"/><polygon points="133.5,525.8 132.7,522.2 130.4,524.2" fill="#FFFFFF"/><rect x="128.2" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(129.9,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">shuorenhua</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★3.0k)</text></g>
-<path d="M 156.0,514.0 L 156.0,450.0 Q 156.0,446.5 159.5,446.5 L 183.0,446.5 Q 186.5,446.5 186.5,450.0 L 186.5,514.0 Z" fill="#475569"/>
-<text x="171.2" y="485.2" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">46</text>
-<rect x="163.5" y="519.8" width="15.5" height="15.5" rx="3.0" fill="#D97706"/><rect x="168.0" y="524.2" width="6.5" height="6.5" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(171.2,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">s1 Vanilla</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">Baseline</text></g>
-<rect x="197.3" y="446.5" width="30.6" height="3.9" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 197.3,514.0 L 197.3,453.8 Q 197.3,450.3 200.8,450.3 L 224.3,450.3 Q 227.8,450.3 227.8,453.8 L 227.8,514.0 Z" fill="#E11D48"/>
-<line x1="212.5" y1="450.3" x2="212.5" y2="454.2" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="212.5" cy="449.4" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="212.5" y="487.2" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">44</text>
+<path d="M 114.7,514.0 L 114.7,450.0 Q 114.7,446.5 118.2,446.5 L 141.7,446.5 Q 145.2,446.5 145.2,450.0 L 145.2,514.0 Z" fill="#475569"/>
+<text x="129.9" y="485.2" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">46</text>
+<rect x="122.2" y="519.8" width="15.5" height="15.5" rx="3.0" fill="#D97706"/><rect x="126.7" y="524.2" width="6.5" height="6.5" rx="1.2" fill="#FFFFFF"/>
+<g transform="translate(129.9,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">s1 Vanilla</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">Baseline</text></g>
+<rect x="156.0" y="446.5" width="30.6" height="1.2" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 156.0,514.0 L 156.0,451.2 Q 156.0,447.7 159.5,447.7 L 183.0,447.7 Q 186.5,447.7 186.5,451.2 L 186.5,514.0 Z" fill="#E11D48"/>
+<line x1="171.2" y1="447.7" x2="171.2" y2="451.2" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="171.2" cy="446.4" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="171.2" y="485.8" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">45</text>
+<circle cx="171.2" cy="527.5" r="7.4" fill="#18181B"/><circle cx="171.2" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="167.7,525.8 168.5,522.2 170.8,524.2" fill="#FFFFFF"/><polygon points="174.8,525.8 174.0,522.2 171.7,524.2" fill="#FFFFFF"/><rect x="169.5" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
+<g transform="translate(171.2,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">lieflat-less-ai</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(★10.4k)</text></g>
+<rect x="197.3" y="446.5" width="30.6" height="5.2" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 197.3,514.0 L 197.3,455.2 Q 197.3,451.7 200.8,451.7 L 224.3,451.7 Q 227.8,451.7 227.8,455.2 L 227.8,514.0 Z" fill="#E11D48"/>
+<line x1="212.5" y1="451.7" x2="212.5" y2="451.3" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="212.5" cy="446.5" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="212.5" y="487.8" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">43</text>
 <circle cx="212.5" cy="527.5" r="7.4" fill="#18181B"/><circle cx="212.5" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="209.0,525.8 209.8,522.2 212.1,524.2" fill="#FFFFFF"/><polygon points="216.1,525.8 215.3,522.2 213.0,524.2" fill="#FFFFFF"/><rect x="210.8" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(212.5,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">Humanizer-zh</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★24.8k)</text></g>
-<rect x="238.6" y="446.5" width="30.6" height="4.2" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 238.6,514.0 L 238.6,454.2 Q 238.6,450.7 242.1,450.7 L 265.6,450.7 Q 269.1,450.7 269.1,454.2 L 269.1,514.0 Z" fill="#E11D48"/>
-<line x1="253.8" y1="450.7" x2="253.8" y2="452.8" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="253.8" cy="448.0" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="253.8" y="487.3" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">44</text>
-<circle cx="253.8" cy="527.5" r="7.4" fill="#18181B"/><circle cx="253.8" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="250.3,525.8 251.1,522.2 253.4,524.2" fill="#FFFFFF"/><polygon points="257.4,525.8 256.6,522.2 254.3,524.2" fill="#FFFFFF"/><rect x="252.1" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(253.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">lieflat-less-ai</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★10.4k)</text></g>
-<rect x="279.9" y="446.5" width="30.6" height="5.4" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 279.9,514.0 L 279.9,455.3 Q 279.9,451.8 283.4,451.8 L 306.9,451.8 Q 310.4,451.8 310.4,455.3 L 310.4,514.0 Z" fill="#D97706"/>
-<text x="295.1" y="487.9" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">43</text>
-<rect x="287.4" y="519.8" width="15.5" height="15.5" rx="3.0" fill="#D97706"/><rect x="291.9" y="524.2" width="6.5" height="6.5" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(295.1,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">s3 Human</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">Exemplar</text></g>
+<g transform="translate(212.5,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">shuorenhua</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★3.0k)</text></g>
+<rect x="238.6" y="446.5" width="30.6" height="5.4" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 238.6,514.0 L 238.6,455.3 Q 238.6,451.8 242.1,451.8 L 265.6,451.8 Q 269.1,451.8 269.1,455.3 L 269.1,514.0 Z" fill="#D97706"/>
+<text x="253.8" y="487.9" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">43</text>
+<rect x="246.1" y="519.8" width="15.5" height="15.5" rx="3.0" fill="#D97706"/><rect x="250.6" y="524.2" width="6.5" height="6.5" rx="1.2" fill="#FFFFFF"/>
+<g transform="translate(253.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">s3 Human</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">Exemplar</text></g>
+<rect x="279.9" y="446.5" width="30.6" height="7.0" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 279.9,514.0 L 279.9,456.9 Q 279.9,453.4 283.4,453.4 L 306.9,453.4 Q 310.4,453.4 310.4,456.9 L 310.4,514.0 Z" fill="#E11D48"/>
+<line x1="295.1" y1="453.4" x2="295.1" y2="451.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="295.1" cy="446.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="295.1" y="488.7" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">42</text>
+<circle cx="295.1" cy="527.5" r="7.4" fill="#18181B"/><circle cx="295.1" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="291.6,525.8 292.4,522.2 294.7,524.2" fill="#FFFFFF"/><polygon points="298.7,525.8 297.9,522.2 295.6,524.2" fill="#FFFFFF"/><rect x="293.4" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
+<g transform="translate(295.1,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">Humanizer-zh</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★24.8k)</text></g>
 <rect x="321.2" y="446.5" width="30.6" height="7.4" fill="#FFE4E6" opacity="0.70"/>
 <path d="M 321.2,514.0 L 321.2,457.4 Q 321.2,453.9 324.7,453.9 L 348.2,453.9 Q 351.7,453.9 351.7,457.4 L 351.7,514.0 Z" fill="#D97706"/>
 <text x="336.4" y="488.9" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">42</text>
 <rect x="328.7" y="519.8" width="15.5" height="15.5" rx="3.0" fill="#D97706"/><rect x="333.2" y="524.2" width="6.5" height="6.5" rx="1.2" fill="#FFFFFF"/>
 <g transform="translate(336.4,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">s5 2-Round</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">Self-Refine</text></g>
-<rect x="362.5" y="446.5" width="30.6" height="7.6" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 362.5,514.0 L 362.5,457.5 Q 362.5,454.0 366.0,454.0 L 389.5,454.0 Q 393.0,454.0 393.0,457.5 L 393.0,514.0 Z" fill="#E11D48"/>
-<line x1="377.8" y1="454.0" x2="377.8" y2="453.0" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="377.8" cy="448.2" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="377.8" y="489.0" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">42</text>
+<rect x="362.5" y="446.5" width="30.6" height="9.8" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 362.5,514.0 L 362.5,459.8 Q 362.5,456.3 366.0,456.3 L 389.5,456.3 Q 393.0,456.3 393.0,459.8 L 393.0,514.0 Z" fill="#E11D48"/>
+<line x1="377.8" y1="456.3" x2="377.8" y2="452.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="377.8" cy="447.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="377.8" y="490.1" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">41</text>
 <circle cx="377.8" cy="527.5" r="7.4" fill="#18181B"/><circle cx="377.8" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="374.2,525.8 375.0,522.2 377.3,524.2" fill="#FFFFFF"/><polygon points="381.3,525.8 380.5,522.2 378.2,524.2" fill="#FFFFFF"/><rect x="376.0" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(377.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">humanizer</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(★79.3k)</text></g>
-<rect x="403.8" y="446.5" width="30.6" height="7.9" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 403.8,514.0 L 403.8,457.9 Q 403.8,454.4 407.3,454.4 L 430.8,454.4 Q 434.3,454.4 434.3,457.9 L 434.3,514.0 Z" fill="#E11D48"/>
-<line x1="419.0" y1="454.4" x2="419.0" y2="452.8" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="419.0" cy="448.0" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="419.0" y="489.2" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">42</text>
+<g transform="translate(377.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">talk-normal</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.9k)</text></g>
+<rect x="403.8" y="446.5" width="30.6" height="11.4" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 403.8,514.0 L 403.8,461.4 Q 403.8,457.9 407.3,457.9 L 430.8,457.9 Q 434.3,457.9 434.3,461.4 L 434.3,514.0 Z" fill="#E11D48"/>
+<line x1="419.0" y1="457.9" x2="419.0" y2="452.3" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="419.0" cy="447.5" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="419.0" y="490.9" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">40</text>
 <circle cx="419.0" cy="527.5" r="7.4" fill="#18181B"/><circle cx="419.0" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="415.5,525.8 416.3,522.2 418.6,524.2" fill="#FFFFFF"/><polygon points="422.6,525.8 421.8,522.2 419.5,524.2" fill="#FFFFFF"/><rect x="417.3" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
 <g transform="translate(419.0,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">no-ai-slop</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★14.2k)</text></g>
-<rect x="445.1" y="446.5" width="30.6" height="9.3" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 445.1,514.0 L 445.1,459.2 Q 445.1,455.7 448.6,455.7 L 472.1,455.7 Q 475.6,455.7 475.6,459.2 L 475.6,514.0 Z" fill="#E11D48"/>
-<line x1="460.3" y1="455.7" x2="460.3" y2="452.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="460.3" cy="447.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="460.3" y="489.9" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">41</text>
+<rect x="445.1" y="446.5" width="30.6" height="17.6" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 445.1,514.0 L 445.1,467.6 Q 445.1,464.1 448.6,464.1 L 472.1,464.1 Q 475.6,464.1 475.6,467.6 L 475.6,514.0 Z" fill="#E11D48"/>
+<line x1="460.3" y1="464.1" x2="460.3" y2="454.3" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="460.3" cy="449.5" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="460.3" y="494.0" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">37</text>
 <circle cx="460.3" cy="527.5" r="7.4" fill="#18181B"/><circle cx="460.3" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="456.8,525.8 457.6,522.2 459.9,524.2" fill="#FFFFFF"/><polygon points="463.9,525.8 463.1,522.2 460.8,524.2" fill="#FFFFFF"/><rect x="458.6" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(460.3,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">talk-normal</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.9k)</text></g>
-<rect x="486.4" y="446.5" width="30.6" height="9.5" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 486.4,514.0 L 486.4,459.4 Q 486.4,455.9 489.9,455.9 L 513.4,455.9 Q 516.9,455.9 516.9,459.4 L 516.9,514.0 Z" fill="#E11D48"/>
-<line x1="501.6" y1="455.9" x2="501.6" y2="453.1" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="501.6" cy="448.3" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="501.6" y="490.0" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">41</text>
+<g transform="translate(460.3,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">qu-ai-wei</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.1k)</text></g>
+<rect x="486.4" y="446.5" width="30.6" height="17.8" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 486.4,514.0 L 486.4,467.7 Q 486.4,464.2 489.9,464.2 L 513.4,464.2 Q 516.9,464.2 516.9,467.7 L 516.9,514.0 Z" fill="#E11D48"/>
+<line x1="501.6" y1="464.2" x2="501.6" y2="453.0" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="501.6" cy="448.2" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="501.6" y="494.1" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">37</text>
 <circle cx="501.6" cy="527.5" r="7.4" fill="#18181B"/><circle cx="501.6" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="498.1,525.8 498.9,522.2 501.2,524.2" fill="#FFFFFF"/><polygon points="505.2,525.8 504.4,522.2 502.1,524.2" fill="#FFFFFF"/><rect x="499.9" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(501.6,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">qu-ai-wei</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.1k)</text></g>
-<rect x="527.7" y="446.5" width="30.6" height="10.1" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 527.7,514.0 L 527.7,460.0 Q 527.7,456.5 531.2,456.5 L 554.7,456.5 Q 558.2,456.5 558.2,460.0 L 558.2,514.0 Z" fill="#E11D48"/>
-<line x1="543.0" y1="456.5" x2="543.0" y2="452.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="543.0" cy="447.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="543.0" y="490.3" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">41</text>
+<g transform="translate(501.6,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">avoid-ai-writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★6.7k)</text></g>
+<rect x="527.7" y="446.5" width="30.6" height="18.9" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 527.7,514.0 L 527.7,468.9 Q 527.7,465.4 531.2,465.4 L 554.7,465.4 Q 558.2,465.4 558.2,468.9 L 558.2,514.0 Z" fill="#E11D48"/>
+<line x1="543.0" y1="465.4" x2="543.0" y2="452.6" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="543.0" cy="447.8" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="543.0" y="494.7" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">36</text>
 <circle cx="543.0" cy="527.5" r="7.4" fill="#18181B"/><circle cx="543.0" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="539.4,525.8 540.2,522.2 542.5,524.2" fill="#FFFFFF"/><polygon points="546.5,525.8 545.7,522.2 543.4,524.2" fill="#FFFFFF"/><rect x="541.2" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(543.0,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">renwei-writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.1k)</text></g>
-<rect x="569.0" y="446.5" width="30.6" height="14.1" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 569.0,514.0 L 569.0,464.0 Q 569.0,460.5 572.5,460.5 L 596.0,460.5 Q 599.5,460.5 599.5,464.0 L 599.5,514.0 Z" fill="#E11D48"/>
-<line x1="584.2" y1="460.5" x2="584.2" y2="452.9" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="584.2" cy="448.1" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="584.2" y="492.3" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">39</text>
+<g transform="translate(543.0,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">humanizer</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(★79.3k)</text></g>
+<rect x="569.0" y="446.5" width="30.6" height="19.9" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 569.0,514.0 L 569.0,469.9 Q 569.0,466.4 572.5,466.4 L 596.0,466.4 Q 599.5,466.4 599.5,469.9 L 599.5,514.0 Z" fill="#E11D48"/>
+<line x1="584.2" y1="466.4" x2="584.2" y2="451.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="584.2" cy="446.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="584.2" y="495.2" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">35</text>
 <circle cx="584.2" cy="527.5" r="7.4" fill="#18181B"/><circle cx="584.2" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="580.7,525.8 581.5,522.2 583.8,524.2" fill="#FFFFFF"/><polygon points="587.8,525.8 587.0,522.2 584.7,524.2" fill="#FFFFFF"/><rect x="582.5" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(584.2,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">avoid-ai-writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★6.7k)</text></g>
-<rect x="610.3" y="446.5" width="30.6" height="14.2" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 610.3,514.0 L 610.3,464.1 Q 610.3,460.6 613.8,460.6 L 637.3,460.6 Q 640.8,460.6 640.8,464.1 L 640.8,514.0 Z" fill="#E11D48"/>
-<line x1="625.5" y1="460.6" x2="625.5" y2="451.8" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="625.5" cy="447.0" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="625.5" y="492.3" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">39</text>
-<circle cx="625.5" cy="527.5" r="7.4" fill="#18181B"/><circle cx="625.5" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="622.0,525.8 622.8,522.2 625.1,524.2" fill="#FFFFFF"/><polygon points="629.1,525.8 628.3,522.2 626.0,524.2" fill="#FFFFFF"/><rect x="623.8" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(625.5,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">ai-flavor-remover</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.2k)</text></g>
-<rect x="651.6" y="446.5" width="30.6" height="18.0" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 651.6,514.0 L 651.6,468.0 Q 651.6,464.5 655.1,464.5 L 678.6,464.5 Q 682.1,464.5 682.1,468.0 L 682.1,514.0 Z" fill="#E11D48"/>
-<line x1="666.8" y1="464.5" x2="666.8" y2="452.1" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="666.8" cy="447.3" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="666.8" y="494.2" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">36</text>
+<g transform="translate(584.2,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">renwei-writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.1k)</text></g>
+<rect x="610.3" y="446.5" width="30.6" height="22.4" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 610.3,514.0 L 610.3,472.4 Q 610.3,468.9 613.8,468.9 L 637.3,468.9 Q 640.8,468.9 640.8,472.4 L 640.8,514.0 Z" fill="#D97706"/>
+<text x="625.5" y="496.4" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">34</text>
+<rect x="617.8" y="519.8" width="15.5" height="15.5" rx="3.0" fill="#D97706"/><rect x="622.3" y="524.2" width="6.5" height="6.5" rx="1.2" fill="#FFFFFF"/>
+<g transform="translate(625.5,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">s2 Lexical</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">Taboo Rule</text></g>
+<rect x="651.6" y="446.5" width="30.6" height="26.5" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 651.6,514.0 L 651.6,476.4 Q 651.6,472.9 655.1,472.9 L 678.6,472.9 Q 682.1,472.9 682.1,476.4 L 682.1,514.0 Z" fill="#E11D48"/>
+<line x1="666.8" y1="472.9" x2="666.8" y2="452.2" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="666.8" cy="447.4" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="666.8" y="498.5" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">32</text>
 <circle cx="666.8" cy="527.5" r="7.4" fill="#18181B"/><circle cx="666.8" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="663.3,525.8 664.1,522.2 666.4,524.2" fill="#FFFFFF"/><polygon points="670.4,525.8 669.6,522.2 667.3,524.2" fill="#FFFFFF"/><rect x="665.1" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(666.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">De-AI-Writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.0k)</text></g>
-<rect x="692.9" y="446.5" width="30.6" height="18.7" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 692.9,514.0 L 692.9,468.7 Q 692.9,465.2 696.4,465.2 L 719.9,465.2 Q 723.4,465.2 723.4,468.7 L 723.4,514.0 Z" fill="#E11D48"/>
-<line x1="708.1" y1="465.2" x2="708.1" y2="451.6" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="708.1" cy="446.8" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="708.1" y="494.6" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">36</text>
+<g transform="translate(666.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">stop-slop</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(★19.6k)</text></g>
+<rect x="692.9" y="446.5" width="30.6" height="27.8" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 692.9,514.0 L 692.9,477.7 Q 692.9,474.2 696.4,474.2 L 719.9,474.2 Q 723.4,474.2 723.4,477.7 L 723.4,514.0 Z" fill="#E11D48"/>
+<line x1="708.1" y1="474.2" x2="708.1" y2="450.1" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="708.1" cy="445.3" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="708.1" y="499.1" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">31</text>
 <circle cx="708.1" cy="527.5" r="7.4" fill="#18181B"/><circle cx="708.1" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="704.6,525.8 705.4,522.2 707.7,524.2" fill="#FFFFFF"/><polygon points="711.7,525.8 710.9,522.2 708.6,524.2" fill="#FFFFFF"/><rect x="706.4" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
 <g transform="translate(708.1,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">sepia</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★4.1k)</text></g>
-<rect x="734.2" y="446.5" width="30.6" height="20.4" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 734.2,514.0 L 734.2,470.3 Q 734.2,466.8 737.7,466.8 L 761.2,466.8 Q 764.7,466.8 764.7,470.3 L 764.7,514.0 Z" fill="#E11D48"/>
-<line x1="749.4" y1="466.8" x2="749.4" y2="451.4" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="749.4" cy="446.6" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="749.4" y="495.4" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">35</text>
+<rect x="734.2" y="446.5" width="30.6" height="28.6" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 734.2,514.0 L 734.2,478.5 Q 734.2,475.0 737.7,475.0 L 761.2,475.0 Q 764.7,475.0 764.7,478.5 L 764.7,514.0 Z" fill="#E11D48"/>
+<line x1="749.4" y1="475.0" x2="749.4" y2="454.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="749.4" cy="449.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="749.4" y="499.5" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">31</text>
 <circle cx="749.4" cy="527.5" r="7.4" fill="#18181B"/><circle cx="749.4" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="745.9,525.8 746.7,522.2 749.0,524.2" fill="#FFFFFF"/><polygon points="753.0,525.8 752.2,522.2 749.9,524.2" fill="#FFFFFF"/><rect x="747.7" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(749.4,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">human-writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(★4.9k)</text></g>
-<rect x="775.5" y="446.5" width="30.6" height="22.4" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 775.5,514.0 L 775.5,472.4 Q 775.5,468.9 779.0,468.9 L 802.5,468.9 Q 806.0,468.9 806.0,472.4 L 806.0,514.0 Z" fill="#D97706"/>
-<text x="790.8" y="496.4" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">34</text>
-<rect x="783.0" y="519.8" width="15.5" height="15.5" rx="3.0" fill="#D97706"/><rect x="787.5" y="524.2" width="6.5" height="6.5" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(790.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">s2 Lexical</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">Taboo Rule</text></g>
-<rect x="816.8" y="446.5" width="30.6" height="27.7" fill="#FFE4E6" opacity="0.70"/>
-<path d="M 816.8,514.0 L 816.8,477.7 Q 816.8,474.2 820.3,474.2 L 843.8,474.2 Q 847.3,474.2 847.3,477.7 L 847.3,514.0 Z" fill="#E11D48"/>
-<line x1="832.0" y1="474.2" x2="832.0" y2="452.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
-<circle cx="832.0" cy="447.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
-<text x="832.0" y="499.1" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">31</text>
+<g transform="translate(749.4,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">De-AI-Writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.0k)</text></g>
+<rect x="775.5" y="446.5" width="30.6" height="30.2" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 775.5,514.0 L 775.5,480.2 Q 775.5,476.7 779.0,476.7 L 802.5,476.7 Q 806.0,476.7 806.0,480.2 L 806.0,514.0 Z" fill="#E11D48"/>
+<line x1="790.8" y1="476.7" x2="790.8" y2="453.5" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="790.8" cy="448.7" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="790.8" y="500.3" text-anchor="middle" class="num" font-size="15.2" fill="#FFFFFF">30</text>
+<circle cx="790.8" cy="527.5" r="7.4" fill="#18181B"/><circle cx="790.8" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="787.2,525.8 788.0,522.2 790.3,524.2" fill="#FFFFFF"/><polygon points="794.3,525.8 793.5,522.2 791.2,524.2" fill="#FFFFFF"/><rect x="789.0" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
+<g transform="translate(790.8,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="12.2" fill="#334155">ai-flavor-remover</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="600" font-size="11.8" fill="#334155">(★1.2k)</text></g>
+<rect x="816.8" y="446.5" width="30.6" height="36.3" fill="#FFE4E6" opacity="0.70"/>
+<path d="M 816.8,514.0 L 816.8,486.3 Q 816.8,482.8 820.3,482.8 L 843.8,482.8 Q 847.3,482.8 847.3,486.3 L 847.3,514.0 Z" fill="#E11D48"/>
+<line x1="832.0" y1="482.8" x2="832.0" y2="452.3" stroke="#059669" stroke-width="1.6" stroke-dasharray="2.5,2.5"/>
+<circle cx="832.0" cy="447.5" r="4.5" fill="#FFFFFF" stroke="#059669" stroke-width="2.1"/>
+<text x="832.0" y="469.6" text-anchor="middle" class="num" font-size="15.2" fill="#991B1B">27</text>
 <circle cx="832.0" cy="527.5" r="7.4" fill="#18181B"/><circle cx="832.0" cy="527.1" r="3.9" fill="#FFFFFF"/><polygon points="828.5,525.8 829.3,522.2 831.6,524.2" fill="#FFFFFF"/><polygon points="835.6,525.8 834.8,522.2 832.5,524.2" fill="#FFFFFF"/><rect x="830.3" y="530.3" width="3.4" height="4.0" rx="1.2" fill="#FFFFFF"/>
-<g transform="translate(832.0,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">stop-slop</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(★19.6k)</text></g>
+<g transform="translate(832.0,544.0) rotate(-58.0)"><text x="0" y="-1.5" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="12.2" fill="#0F172A">human-writing</text><text x="0" y="9.9" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="11.8" fill="#0F172A">(★4.9k)</text></g>
 <rect x="858.1" y="446.5" width="30.6" height="52.2" fill="#FFE4E6" opacity="0.70"/>
 <path d="M 858.1,514.0 L 858.1,502.2 Q 858.1,498.7 861.6,498.7 L 885.1,498.7 Q 888.6,498.7 888.6,502.2 L 888.6,514.0 Z" fill="#D97706"/>
 <text x="873.3" y="477.6" text-anchor="middle" class="num" font-size="15.2" fill="#991B1B">18</text>

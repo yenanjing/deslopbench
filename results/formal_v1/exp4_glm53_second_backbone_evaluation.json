@@ -1,0 +1,402 @@
+{
+  "generated_at_utc": "2026-12-21T05:36:21.410782+00:00",
+  "n_tasks": 40,
+  "glm53_baselines": {
+    "s1_vanilla": {
+      "n": 40,
+      "dsb": 60.64,
+      "dsb_sd": 32.08,
+      "readability": 61.28,
+      "delta_vs_s1": 0.0,
+      "delta_vs_s6": -2.37,
+      "p_vs_s1": 1.0,
+      "p_vs_s6": 0.2525,
+      "fact_pct": 97.5,
+      "pass85_pct": 97.5,
+      "mean_slen": 48.0,
+      "micro_sent_pct": 9.1,
+      "dash_colon_per_k": 5.71,
+      "cold_opener_pct": 20.3,
+      "by_genre": {
+        "G0": 50.87,
+        "G1": 90.48,
+        "G2": 74.66,
+        "G3": 26.57
+      }
+    },
+    "s6_ours": {
+      "n": 40,
+      "dsb": 63.01,
+      "dsb_sd": 29.31,
+      "readability": 63.62,
+      "delta_vs_s1": 2.37,
+      "delta_vs_s6": 0.0,
+      "p_vs_s1": 0.2525,
+      "p_vs_s6": 1.0,
+      "fact_pct": 97.5,
+      "pass85_pct": 97.5,
+      "mean_slen": 40.5,
+      "micro_sent_pct": 9.9,
+      "dash_colon_per_k": 2.08,
+      "cold_opener_pct": 23.3,
+      "by_genre": {
+        "G0": 53.68,
+        "G1": 91.39,
+        "G2": 77.37,
+        "G3": 29.61
+      }
+    }
+  },
+  "deepseek_baselines": {
+    "s1_vanilla_dsb": 46.08,
+    "s6_ours_dsb": 46.82
+  },
+  "six_skill_macro_means": {
+    "glm53_raw": 51.43,
+    "glm53_delta_vs_s1": -9.21,
+    "glm53_docgate": 58.17,
+    "glm53_targeted_paragate": 59.79,
+    "glm53_beating_s1_raw": 0,
+    "glm53_beating_s6_raw": 0,
+    "deepseek_raw": 37.62,
+    "deepseek_delta_vs_s1": -8.46,
+    "deepseek_docgate": 45.15,
+    "deepseek_targeted_paragate": 45.56
+  },
+  "skills": [
+    {
+      "slug": "os05_lieflat_less_ai_tone",
+      "repo": "larashero3-dotcom/lieflat-less-ai-tone",
+      "stars": 10445,
+      "lang_scope": "中文原生 (脚本+语义)",
+      "glm53_raw": {
+        "n": 40,
+        "dsb": 60.4,
+        "dsb_sd": 28.58,
+        "readability": 61.03,
+        "delta_vs_s1": -0.25,
+        "delta_vs_s6": -2.62,
+        "p_vs_s1": 0.59225,
+        "p_vs_s6": 0.3971,
+        "fact_pct": 97.5,
+        "pass85_pct": 97.5,
+        "mean_slen": 44.6,
+        "micro_sent_pct": 9.7,
+        "dash_colon_per_k": 3.58,
+        "cold_opener_pct": 20.1,
+        "by_genre": {
+          "G0": 52.23,
+          "G1": 84.03,
+          "G2": 75.17,
+          "G3": 30.16
+        }
+      },
+      "glm53_docgate": {
+        "dsb": 60.66,
+        "delta_vs_s1": 0.02,
+        "gain_over_raw": 0.26,
+        "accept_docs": 27,
+        "accept_rate_pct": 67.5,
+        "reject_reasons": {
+          "slen_drop": 9,
+          "micro_sent_surge": 4
+        }
+      },
+      "glm53_targeted_paragate": {
+        "dsb": 62.31,
+        "delta_vs_s1": 1.67,
+        "gain_over_raw": 1.91,
+        "para_accepted": 102,
+        "para_considered": 172,
+        "para_accept_pct": 59.3
+      },
+      "deepseek_ref": {
+        "raw_dsb": 45.44,
+        "delta_vs_s1": -0.63,
+        "docgate_dsb": 45.92,
+        "docgate_accept_rate_pct": 45.0,
+        "targeted_paragate_dsb": 46.01
+      }
+    },
+    {
+      "slug": "os03_hardikpandya_stop_slop",
+      "repo": "hardikpandya/stop-slop",
+      "stars": 19563,
+      "lang_scope": "Global EN",
+      "glm53_raw": {
+        "n": 40,
+        "dsb": 52.26,
+        "dsb_sd": 33.22,
+        "readability": 52.62,
+        "delta_vs_s1": -8.38,
+        "delta_vs_s6": -10.75,
+        "p_vs_s1": 0.01468,
+        "p_vs_s6": 0.00405,
+        "fact_pct": 96.1,
+        "pass85_pct": 95.0,
+        "mean_slen": 40.9,
+        "micro_sent_pct": 11.4,
+        "dash_colon_per_k": 4.3,
+        "cold_opener_pct": 23.8,
+        "by_genre": {
+          "G0": 38.05,
+          "G1": 91.4,
+          "G2": 59.18,
+          "G3": 20.42
+        }
+      },
+      "glm53_docgate": {
+        "dsb": 57.53,
+        "delta_vs_s1": -3.12,
+        "gain_over_raw": 5.26,
+        "accept_docs": 9,
+        "accept_rate_pct": 22.5,
+        "reject_reasons": {
+          "slen_drop": 20,
+          "micro_sent_surge": 7,
+          "fact_drop": 3,
+          "len_drift": 1
+        }
+      },
+      "glm53_targeted_paragate": {
+        "dsb": 60.78,
+        "delta_vs_s1": 0.14,
+        "gain_over_raw": 8.52,
+        "para_accepted": 108,
+        "para_considered": 171,
+        "para_accept_pct": 63.2
+      },
+      "deepseek_ref": {
+        "raw_dsb": 31.94,
+        "delta_vs_s1": -14.13,
+        "docgate_dsb": 45.59,
+        "docgate_accept_rate_pct": 15.0,
+        "targeted_paragate_dsb": 44.7
+      }
+    },
+    {
+      "slug": "os02_op7418_humanizer_zh",
+      "repo": "op7418/Humanizer-zh",
+      "stars": 24774,
+      "lang_scope": "中文原生 (Top-1)",
+      "glm53_raw": {
+        "n": 40,
+        "dsb": 51.24,
+        "dsb_sd": 35.87,
+        "readability": 51.49,
+        "delta_vs_s1": -9.41,
+        "delta_vs_s6": -11.78,
+        "p_vs_s1": 0.00792,
+        "p_vs_s6": 0.00097,
+        "fact_pct": 96.1,
+        "pass85_pct": 95.0,
+        "mean_slen": 44.5,
+        "micro_sent_pct": 10.1,
+        "dash_colon_per_k": 5.89,
+        "cold_opener_pct": 22.4,
+        "by_genre": {
+          "G0": 28.8,
+          "G1": 93.46,
+          "G2": 67.98,
+          "G3": 14.69
+        }
+      },
+      "glm53_docgate": {
+        "dsb": 57.84,
+        "delta_vs_s1": -2.81,
+        "gain_over_raw": 6.6,
+        "accept_docs": 16,
+        "accept_rate_pct": 40.0,
+        "reject_reasons": {
+          "micro_sent_surge": 9,
+          "slen_drop": 9,
+          "fact_drop": 3,
+          "cold_aphorism_surge": 3
+        }
+      },
+      "glm53_targeted_paragate": {
+        "dsb": 57.07,
+        "delta_vs_s1": -3.57,
+        "gain_over_raw": 5.84,
+        "para_accepted": 128,
+        "para_considered": 172,
+        "para_accept_pct": 74.4
+      },
+      "deepseek_ref": {
+        "raw_dsb": 42.35,
+        "delta_vs_s1": -3.73,
+        "docgate_dsb": 43.89,
+        "docgate_accept_rate_pct": 50.0,
+        "targeted_paragate_dsb": 45.93
+      }
+    },
+    {
+      "slug": "os09_mrgediao_shuorenhua",
+      "repo": "MrGeDiao/shuorenhua",
+      "stars": 3039,
+      "lang_scope": "中文原生",
+      "glm53_raw": {
+        "n": 40,
+        "dsb": 49.32,
+        "dsb_sd": 33.19,
+        "readability": 49.87,
+        "delta_vs_s1": -11.33,
+        "delta_vs_s6": -13.7,
+        "p_vs_s1": 1e-05,
+        "p_vs_s6": 0.0,
+        "fact_pct": 96.8,
+        "pass85_pct": 97.5,
+        "mean_slen": 45.3,
+        "micro_sent_pct": 10.4,
+        "dash_colon_per_k": 6.18,
+        "cold_opener_pct": 21.8,
+        "by_genre": {
+          "G0": 41.03,
+          "G1": 88.35,
+          "G2": 53.08,
+          "G3": 14.81
+        }
+      },
+      "glm53_docgate": {
+        "dsb": 57.44,
+        "delta_vs_s1": -3.2,
+        "gain_over_raw": 8.13,
+        "accept_docs": 21,
+        "accept_rate_pct": 52.5,
+        "reject_reasons": {
+          "micro_sent_surge": 8,
+          "fact_drop": 2,
+          "cold_aphorism_surge": 3,
+          "slen_drop": 6
+        }
+      },
+      "glm53_targeted_paragate": {
+        "dsb": 58.29,
+        "delta_vs_s1": -2.36,
+        "gain_over_raw": 8.97,
+        "para_accepted": 123,
+        "para_considered": 172,
+        "para_accept_pct": 71.5
+      },
+      "deepseek_ref": {
+        "raw_dsb": 43.31,
+        "delta_vs_s1": -2.76,
+        "docgate_dsb": 46.02,
+        "docgate_accept_rate_pct": 55.0,
+        "targeted_paragate_dsb": 46.04
+      }
+    },
+    {
+      "slug": "os01_blader_humanizer",
+      "repo": "blader/humanizer",
+      "stars": 79269,
+      "lang_scope": "Global EN (Top-1)",
+      "glm53_raw": {
+        "n": 40,
+        "dsb": 49.03,
+        "dsb_sd": 33.16,
+        "readability": 49.72,
+        "delta_vs_s1": -11.61,
+        "delta_vs_s6": -13.98,
+        "p_vs_s1": 0.00196,
+        "p_vs_s6": 0.00144,
+        "fact_pct": 96.4,
+        "pass85_pct": 95.0,
+        "mean_slen": 42.5,
+        "micro_sent_pct": 11.2,
+        "dash_colon_per_k": 4.27,
+        "cold_opener_pct": 20.8,
+        "by_genre": {
+          "G0": 36.32,
+          "G1": 90.16,
+          "G2": 42.76,
+          "G3": 26.9
+        }
+      },
+      "glm53_docgate": {
+        "dsb": 57.5,
+        "delta_vs_s1": -3.14,
+        "gain_over_raw": 8.47,
+        "accept_docs": 12,
+        "accept_rate_pct": 30.0,
+        "reject_reasons": {
+          "slen_drop": 15,
+          "len_drift": 2,
+          "micro_sent_surge": 9,
+          "fact_drop": 2
+        }
+      },
+      "glm53_targeted_paragate": {
+        "dsb": 59.63,
+        "delta_vs_s1": -1.01,
+        "gain_over_raw": 10.6,
+        "para_accepted": 120,
+        "para_considered": 172,
+        "para_accept_pct": 69.8
+      },
+      "deepseek_ref": {
+        "raw_dsb": 35.99,
+        "delta_vs_s1": -10.09,
+        "docgate_dsb": 43.94,
+        "docgate_accept_rate_pct": 30.0,
+        "targeted_paragate_dsb": 45.35
+      }
+    },
+    {
+      "slug": "os07_khazix_human_writing",
+      "repo": "KKKKhazix/human-writing",
+      "stars": 4941,
+      "lang_scope": "中文原生 (脚本+心法)",
+      "glm53_raw": {
+        "n": 40,
+        "dsb": 46.33,
+        "dsb_sd": 32.98,
+        "readability": 46.87,
+        "delta_vs_s1": -14.31,
+        "delta_vs_s6": -16.68,
+        "p_vs_s1": 0.00233,
+        "p_vs_s6": 0.00043,
+        "fact_pct": 95.4,
+        "pass85_pct": 95.0,
+        "mean_slen": 38.4,
+        "micro_sent_pct": 12.1,
+        "dash_colon_per_k": 0.51,
+        "cold_opener_pct": 26.8,
+        "by_genre": {
+          "G0": 21.79,
+          "G1": 84.12,
+          "G2": 54.73,
+          "G3": 24.7
+        }
+      },
+      "glm53_docgate": {
+        "dsb": 58.04,
+        "delta_vs_s1": -2.6,
+        "gain_over_raw": 11.71,
+        "accept_docs": 10,
+        "accept_rate_pct": 25.0,
+        "reject_reasons": {
+          "slen_drop": 23,
+          "fact_drop": 5,
+          "micro_sent_surge": 1,
+          "cold_aphorism_surge": 1
+        }
+      },
+      "glm53_targeted_paragate": {
+        "dsb": 60.69,
+        "delta_vs_s1": 0.04,
+        "gain_over_raw": 14.35,
+        "para_accepted": 95,
+        "para_considered": 172,
+        "para_accept_pct": 55.2
+      },
+      "deepseek_ref": {
+        "raw_dsb": 26.68,
+        "delta_vs_s1": -19.39,
+        "docgate_dsb": 45.52,
+        "docgate_accept_rate_pct": 10.0,
+        "targeted_paragate_dsb": 45.33
+      }
+    }
+  ]
+}

@@ -347,9 +347,9 @@
 
     <!-- 14 Open-Source Skills + Dual-Backbone LocalGate -->
     <section class="section-card" id="skills">
-      <h2>🛠️ Exp 3 &amp; Exp 4: 14 Popular Open-Source Anti-Slop Skills (183k ★) vs. LocalGate (s6)</h2>
+      <h2>🛠️ Exp 3 &amp; Exp 4: 14 Popular Open-Source Anti-Slop Skills (183k ★, DeepSeek Harness v0.2.3-alpha.3) vs. LocalGate (s6)</h2>
       <p class="sec-lead">
-        Evaluated on the symmetric 40-task subset (<code>DeepSeek-V4.1-Flash</code> + <code>GLM-5.3-Flash</code>, 800 docs). GitHub stars show zero correlation with real naturalness gain (Spearman &rho; = &minus;0.055, p = 0.85). Plugging our zero-leakage deterministic gate (<code>DocGate</code> / <code>TargPG</code>) into open-source skills recovers +5.60 DSB on DeepSeek and +3.01 DSB on GLM.
+        Executed natively inside open-source <code>DeepSeek Harness (v0.2.3-alpha.3, 841f76d3)</code> with autonomous file &amp; shell tools (5.5 tool calls/doc avg) on the symmetric 40-task subset (<code>DeepSeek-V4.1-Flash</code> + <code>GLM-5.3-Flash</code>, 800 trajectories). Without a conservation gate, all 14 of 14 skills score below vanilla (Spearman &rho; = 0.284, p = 0.33 vs. GitHub stars). Plugging our zero-leakage deterministic gate (<code>DocGate</code> / <code>TargPG</code>) into open-source skills recovers +8.96 DSB on DeepSeek and +6.74 DSB on GLM.
       </p>
       <div class="table-wrap">
         <table>
@@ -359,6 +359,7 @@
               <th>Type</th>
               <th>Skill / Strategy</th>
               <th class="num">GitHub ★</th>
+              <th class="num">Tools/Doc</th>
               <th class="num">DSB (DS) ↑</th>
               <th class="num">&Delta;DSB</th>
               <th class="num">+DocGate (Acc%)</th>
@@ -374,103 +375,103 @@
           <tbody>
             <tr class="row-top">
               <td><strong>1</strong></td><td><span class="tag tag-human">Ours</span></td><td><strong>s6 LocalGate (Bilateral Rx + Para Gate)</strong></td>
-              <td class="num">&mdash;</td><td class="num"><strong>46.82</strong></td><td class="num pos">+0.74</td><td class="num"><strong>46.82 (94.9% para)</strong></td><td class="num"><strong>46.82</strong></td>
-              <td class="num"><strong>63.01 (+2.37)</strong></td><td class="num"><strong>63.01</strong></td><td class="num">39.3</td><td class="num">10.3%</td><td class="num"><strong>7.22</strong></td><td class="num">30.2%</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num"><strong>46.82</strong></td><td class="num pos">+0.74</td><td class="num"><strong>46.82 (94.9% para)</strong></td><td class="num"><strong>46.82</strong></td>
+              <td class="num"><strong>63.01 (+2.37)</strong></td><td class="num"><strong>63.01</strong></td><td class="num">40.7</td><td class="num">7.9%</td><td class="num"><strong>7.22</strong></td><td class="num">22.6%</td>
             </tr>
             <tr>
-              <td><strong>2</strong></td><td><span class="tag tag-deepseek">OSS</span></td><td><strong>MrGeDiao/shuorenhua</strong></td>
-              <td class="num">3,039</td><td class="num"><strong>46.25</strong></td><td class="num pos">+0.18</td><td class="num">46.21 (92.5%)</td><td class="num">46.41</td>
-              <td class="num">58.35 (&minus;2.29)</td><td class="num">58.94</td><td class="num">42.5</td><td class="num">10.6%</td><td class="num">13.39</td><td class="num">29.7%</td>
+              <td>2</td><td><span class="tag tag-glm">Base</span></td><td><strong>s1 Vanilla Generation (Baseline)</strong></td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">46.08</td><td class="num">0.00</td><td class="num">46.08 (100%)</td><td class="num">46.08</td>
+              <td class="num">60.64 (0.00)</td><td class="num">60.64</td><td class="num">44.8</td><td class="num">8.1%</td><td class="num">13.18</td><td class="num">22.2%</td>
             </tr>
             <tr>
-              <td>3</td><td><span class="tag tag-glm">Base</span></td><td><strong>s1 Vanilla Generation (Baseline)</strong></td>
-              <td class="num">&mdash;</td><td class="num">46.08</td><td class="num">0.00</td><td class="num">46.08 (100%)</td><td class="num">46.08</td>
-              <td class="num">60.64 (0.00)</td><td class="num">60.64</td><td class="num">43.0</td><td class="num">10.6%</td><td class="num">13.18</td><td class="num">29.1%</td>
+              <td>3</td><td><span class="tag tag-deepseek">OSS</span></td><td>larashero3-dotcom/lieflat-less-ai-tone</td>
+              <td class="num">10,445</td><td class="num">8.3</td><td class="num">45.44</td><td class="num neg">&minus;0.63</td><td class="num">45.92 (45.0%)</td><td class="num">46.01</td>
+              <td class="num">60.40 (&minus;0.25)</td><td class="num">60.66</td><td class="num">39.2</td><td class="num">9.1%</td><td class="num">8.18</td><td class="num">23.1%</td>
             </tr>
             <tr>
-              <td>4</td><td><span class="tag tag-deepseek">OSS</span></td><td>op7418/Humanizer-zh</td>
-              <td class="num">24,774</td><td class="num">44.01</td><td class="num neg">&minus;2.06</td><td class="num">44.49 (70.0%)</td><td class="num">45.28</td>
-              <td class="num">57.09 (&minus;3.55)</td><td class="num">57.81</td><td class="num">41.2</td><td class="num">10.9%</td><td class="num">13.01</td><td class="num">28.9%</td>
+              <td>4</td><td><span class="tag tag-deepseek">OSS</span></td><td>MrGeDiao/shuorenhua</td>
+              <td class="num">3,039</td><td class="num">3.8</td><td class="num">43.31</td><td class="num neg">&minus;2.76</td><td class="num">46.02 (55.0%)</td><td class="num">46.04</td>
+              <td class="num">49.32 (&minus;11.33)</td><td class="num">57.44</td><td class="num">41.0</td><td class="num">9.0%</td><td class="num">12.55</td><td class="num">25.3%</td>
             </tr>
             <tr>
-              <td>5</td><td><span class="tag tag-deepseek">OSS</span></td><td>larashero3-dotcom/lieflat-less-ai-tone (<code>detect.py</code>)</td>
-              <td class="num">10,445</td><td class="num">43.82</td><td class="num neg">&minus;2.25</td><td class="num">45.25 (50.0%)</td><td class="num">45.67</td>
-              <td class="num">60.68 (+0.04)</td><td class="num"><strong>61.40</strong></td><td class="num">40.0</td><td class="num">12.0%</td><td class="num">8.10</td><td class="num">29.2%</td>
+              <td>5</td><td><span class="tag tag-glm">Prompt</span></td><td>s3_fewshot_clone</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">43.22</td><td class="num neg">&minus;2.86</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+              <td class="num">59.46 (&minus;1.18)</td><td class="num">&mdash;</td><td class="num">40.1</td><td class="num">9.0%</td><td class="num">9.95</td><td class="num">24.7%</td>
             </tr>
             <tr>
-              <td>6</td><td><span class="tag tag-glm">Prompt</span></td><td>s3 In-Register Exemplar Imitation</td>
-              <td class="num">&mdash;</td><td class="num">43.22</td><td class="num neg">&minus;2.86</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
-              <td class="num">59.46 (&minus;1.18)</td><td class="num">&mdash;</td><td class="num">39.7</td><td class="num">11.3%</td><td class="num">9.95</td><td class="num">31.2%</td>
+              <td>6</td><td><span class="tag tag-deepseek">OSS</span></td><td>op7418/Humanizer-zh</td>
+              <td class="num">24,774</td><td class="num">2.8</td><td class="num">42.35</td><td class="num neg">&minus;3.73</td><td class="num">43.89 (50.0%)</td><td class="num">45.93</td>
+              <td class="num">51.24 (&minus;9.41)</td><td class="num">57.84</td><td class="num">40.6</td><td class="num">9.8%</td><td class="num">12.04</td><td class="num">23.4%</td>
             </tr>
             <tr>
-              <td>7</td><td><span class="tag tag-glm">Prompt</span></td><td>s5 2-Round Un-Gated Self-Reflection</td>
-              <td class="num">&mdash;</td><td class="num">42.13</td><td class="num neg">&minus;3.95</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
-              <td class="num">49.46 (&minus;11.19)</td><td class="num">&mdash;</td><td class="num">38.1</td><td class="num">11.8%</td><td class="num">14.21</td><td class="num">35.2%</td>
+              <td>7</td><td><span class="tag tag-glm">Prompt</span></td><td>s5_self_refine_2round</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">42.13</td><td class="num neg">&minus;3.95</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+              <td class="num">49.46 (&minus;11.19)</td><td class="num">&mdash;</td><td class="num">41.2</td><td class="num">9.8%</td><td class="num">14.21</td><td class="num">22.3%</td>
             </tr>
             <tr>
-              <td>8</td><td><span class="tag tag-deepseek">OSS</span></td><td>blader/humanizer (Global #1 ★)</td>
-              <td class="num">79,269</td><td class="num">42.04</td><td class="num neg">&minus;4.03</td><td class="num">45.15 (45.0%)</td><td class="num">43.91</td>
-              <td class="num">58.30 (&minus;2.34)</td><td class="num">59.45</td><td class="num">38.5</td><td class="num">12.4%</td><td class="num">10.61</td><td class="num">30.4%</td>
+              <td>8</td><td><span class="tag tag-deepseek">OSS</span></td><td>hexiecs/talk-normal</td>
+              <td class="num">1,900</td><td class="num">3.7</td><td class="num">40.84</td><td class="num neg">&minus;5.24</td><td class="num">45.44 (47.5%)</td><td class="num">44.40</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">41.1</td><td class="num">8.9%</td><td class="num">13.89</td><td class="num">22.8%</td>
             </tr>
             <tr>
               <td>9</td><td><span class="tag tag-deepseek">OSS</span></td><td>petergyang/no-ai-slop</td>
-              <td class="num">14,158</td><td class="num">41.85</td><td class="num neg">&minus;4.23</td><td class="num">45.28 (42.5%)</td><td class="num">44.86</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">36.6</td><td class="num">14.4%</td><td class="num">9.60</td><td class="num">33.3%</td>
+              <td class="num">14,158</td><td class="num">4.4</td><td class="num">39.99</td><td class="num neg">&minus;6.09</td><td class="num">45.52 (27.5%)</td><td class="num">45.34</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">38.5</td><td class="num">11.0%</td><td class="num">9.28</td><td class="num">27.7%</td>
             </tr>
             <tr>
-              <td>10</td><td><span class="tag tag-deepseek">OSS</span></td><td>hexiecs/talk-normal</td>
-              <td class="num">1,900</td><td class="num">41.13</td><td class="num neg">&minus;4.94</td><td class="num">45.40 (47.5%)</td><td class="num">44.71</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">40.0</td><td class="num">11.3%</td><td class="num">13.60</td><td class="num">30.6%</td>
+              <td>10</td><td><span class="tag tag-deepseek">OSS</span></td><td>LifelongLazyLearner/qu-ai-wei</td>
+              <td class="num">1,067</td><td class="num">4.2</td><td class="num">36.68</td><td class="num neg">&minus;9.39</td><td class="num">44.48 (30.0%)</td><td class="num">43.29</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">39.3</td><td class="num">11.0%</td><td class="num">12.31</td><td class="num">28.7%</td>
             </tr>
             <tr>
-              <td>11</td><td><span class="tag tag-deepseek">OSS</span></td><td>LifelongLazyLearner/qu-ai-wei</td>
-              <td class="num">1,067</td><td class="num">41.02</td><td class="num neg">&minus;5.05</td><td class="num">45.10 (47.5%)</td><td class="num">45.02</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">38.5</td><td class="num">12.7%</td><td class="num">12.43</td><td class="num">34.4%</td>
+              <td>11</td><td><span class="tag tag-deepseek">OSS</span></td><td>conorbronsdon/avoid-ai-writing</td>
+              <td class="num">6,657</td><td class="num">9.3</td><td class="num">36.58</td><td class="num neg">&minus;9.50</td><td class="num">45.13 (37.5%)</td><td class="num">44.56</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">38.6</td><td class="num">11.7%</td><td class="num">12.25</td><td class="num">29.3%</td>
             </tr>
             <tr>
-              <td>12</td><td><span class="tag tag-deepseek">OSS</span></td><td>orange2ai/renwei-writing</td>
-              <td class="num">1,142</td><td class="num">40.70</td><td class="num neg">&minus;5.38</td><td class="num">45.44 (55.0%)</td><td class="num">45.14</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">39.0</td><td class="num">11.3%</td><td class="num">11.28</td><td class="num">30.5%</td>
+              <td>12</td><td><span class="tag tag-deepseek">OSS</span></td><td>blader/humanizer</td>
+              <td class="num">79,269</td><td class="num">4.0</td><td class="num">35.99</td><td class="num neg">&minus;10.09</td><td class="num">43.94 (30.0%)</td><td class="num">45.35</td>
+              <td class="num">49.03 (&minus;11.61)</td><td class="num">57.50</td><td class="num">38.4</td><td class="num">10.9%</td><td class="num">11.31</td><td class="num">28.9%</td>
             </tr>
             <tr>
-              <td>13</td><td><span class="tag tag-deepseek">OSS</span></td><td>conorbronsdon/avoid-ai-writing</td>
-              <td class="num">6,657</td><td class="num">38.57</td><td class="num neg">&minus;7.50</td><td class="num">45.22 (45.0%)</td><td class="num">45.09</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">38.8</td><td class="num">13.0%</td><td class="num">12.94</td><td class="num">34.3%</td>
+              <td>13</td><td><span class="tag tag-deepseek">OSS</span></td><td>orange2ai/renwei-writing</td>
+              <td class="num">1,142</td><td class="num">5.0</td><td class="num">35.44</td><td class="num neg">&minus;10.63</td><td class="num">45.94 (27.5%)</td><td class="num">44.86</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">38.6</td><td class="num">12.2%</td><td class="num">11.36</td><td class="num">31.2%</td>
             </tr>
             <tr>
-              <td>14</td><td><span class="tag tag-deepseek">OSS</span></td><td>hylarucoder/ai-flavor-remover</td>
-              <td class="num">1,223</td><td class="num">38.51</td><td class="num neg">&minus;7.56</td><td class="num">45.80 (42.5%)</td><td class="num">46.17</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">38.6</td><td class="num">12.5%</td><td class="num">13.23</td><td class="num">33.0%</td>
+              <td>14</td><td><span class="tag tag-glm">Prompt</span></td><td>s2_taboo_checklist</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">34.12</td><td class="num neg">&minus;11.95</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+              <td class="num">49.89 (&minus;10.75)</td><td class="num">&mdash;</td><td class="num">28.3</td><td class="num">19.0%</td><td class="num">4.15</td><td class="num">38.8%</td>
             </tr>
             <tr>
-              <td>15</td><td><span class="tag tag-deepseek">OSS</span></td><td>OUBIGFA/de-AI-writing (v2.1)</td>
-              <td class="num">1,041</td><td class="num">36.45</td><td class="num neg">&minus;9.63</td><td class="num">45.64 (35.0%)</td><td class="num">45.20</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">37.6</td><td class="num">12.2%</td><td class="num">11.60</td><td class="num">32.6%</td>
+              <td>15</td><td><span class="tag tag-deepseek">OSS</span></td><td>hardikpandya/stop-slop</td>
+              <td class="num">19,563</td><td class="num">5.7</td><td class="num">31.94</td><td class="num neg">&minus;14.13</td><td class="num">45.59 (15.0%)</td><td class="num">44.70</td>
+              <td class="num">52.26 (&minus;8.38)</td><td class="num">57.53</td><td class="num">36.8</td><td class="num">12.5%</td><td class="num">11.80</td><td class="num">29.4%</td>
             </tr>
             <tr>
-              <td>16</td><td><span class="tag tag-deepseek">OSS</span></td><td>Nanako0129/sepia (StoryScope)</td>
-              <td class="num">4,079</td><td class="num">36.09</td><td class="num neg">&minus;9.98</td><td class="num">45.92 (25.0%)</td><td class="num">44.84</td>
-              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">36.2</td><td class="num">15.5%</td><td class="num">13.27</td><td class="num">37.5%</td>
+              <td>16</td><td><span class="tag tag-deepseek">OSS</span></td><td>Nanako0129/sepia</td>
+              <td class="num">4,079</td><td class="num">7.2</td><td class="num">31.25</td><td class="num neg">&minus;14.83</td><td class="num">46.71 (20.0%)</td><td class="num">45.84</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">36.9</td><td class="num">13.2%</td><td class="num">14.00</td><td class="num">26.9%</td>
             </tr>
             <tr>
-              <td>17</td><td><span class="tag tag-deepseek">OSS</span></td><td>KKKKhazix/human-writing (<code>check_prose.py</code>)</td>
-              <td class="num">4,941</td><td class="num">35.20</td><td class="num neg">&minus;10.88</td><td class="num">46.01 (17.5%)</td><td class="num">45.16</td>
-              <td class="num">61.41 (+0.77)</td><td class="num">61.30</td><td class="num">34.8</td><td class="num">16.4%</td><td class="num"><strong>4.01</strong></td><td class="num">38.5%</td>
+              <td>17</td><td><span class="tag tag-deepseek">OSS</span></td><td>OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL</td>
+              <td class="num">1,041</td><td class="num">6.1</td><td class="num">30.82</td><td class="num neg">&minus;15.25</td><td class="num">43.63 (25.0%)</td><td class="num">44.37</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">37.2</td><td class="num">13.3%</td><td class="num">11.62</td><td class="num">29.2%</td>
             </tr>
             <tr>
-              <td>18</td><td><span class="tag tag-glm">Prompt</span></td><td>s2 Ban-List + Short-Sentence Prompt</td>
-              <td class="num">&mdash;</td><td class="num">34.12</td><td class="num neg">&minus;11.95</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
-              <td class="num">49.89 (&minus;10.75)</td><td class="num">&mdash;</td><td class="num">28.3</td><td class="num">24.4%</td><td class="num">4.15</td><td class="num">48.6%</td>
+              <td>18</td><td><span class="tag tag-deepseek">OSS</span></td><td>hylarucoder/ai-flavor-remover</td>
+              <td class="num">1,223</td><td class="num">3.0</td><td class="num">29.94</td><td class="num neg">&minus;16.13</td><td class="num">44.88 (22.5%)</td><td class="num">42.12</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">38.0</td><td class="num">12.0%</td><td class="num">13.39</td><td class="num">32.0%</td>
             </tr>
             <tr>
-              <td>19</td><td><span class="tag tag-deepseek">OSS</span></td><td>hardikpandya/stop-slop</td>
-              <td class="num">19,563</td><td class="num">31.27</td><td class="num neg">&minus;14.81</td><td class="num">45.40 (7.5%)</td><td class="num">45.43</td>
-              <td class="num">45.10 (&minus;15.54)</td><td class="num">60.06</td><td class="num">32.0</td><td class="num">18.9%</td><td class="num">12.24</td><td class="num">34.4%</td>
+              <td>19</td><td><span class="tag tag-deepseek">OSS</span></td><td>KKKKhazix/human-writing</td>
+              <td class="num">4,941</td><td class="num">9.5</td><td class="num">26.68</td><td class="num neg">&minus;19.39</td><td class="num">45.52 (10.0%)</td><td class="num">45.33</td>
+              <td class="num">46.33 (&minus;14.31)</td><td class="num">58.04</td><td class="num">33.0</td><td class="num">12.9%</td><td class="num">3.93</td><td class="num">31.8%</td>
             </tr>
             <tr>
-              <td>20</td><td><span class="tag tag-glm">Prompt</span></td><td>s4 Colloquial Persona Rewrite</td>
-              <td class="num">&mdash;</td><td class="num">18.19</td><td class="num neg">&minus;27.88</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
-              <td class="num">20.97 (&minus;39.67)</td><td class="num">&mdash;</td><td class="num">38.1</td><td class="num">13.4%</td><td class="num">10.28</td><td class="num">29.3%</td>
+              <td>20</td><td><span class="tag tag-glm">Prompt</span></td><td>s4_colloquial_persona</td>
+              <td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">18.19</td><td class="num neg">&minus;27.88</td><td class="num">&mdash;</td><td class="num">&mdash;</td>
+              <td class="num">20.97 (&minus;39.67)</td><td class="num">&mdash;</td><td class="num">39.3</td><td class="num">11.2%</td><td class="num">10.28</td><td class="num">24.4%</td>
             </tr>
           </tbody>
         </table>

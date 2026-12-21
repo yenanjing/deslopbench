@@ -23,8 +23,8 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 ![Figure 2: Core Motivation & Cognitive Principle of ReaderSim](docs/assets/fig2_readersim_architecture.svg)
 
 - **86.8% Human Blind Agreement** (78.9% on the hardest subtle-refinement subset), outperforming `GPT-6.1-Sol`, `Claude-Sonnet-5.5`, and `Tree-of-Writing` (`HoWToBench`) judges by **+18.4 to +52.6 pp**, with **100.0%** G1 government/manual immunity and **100.0% / 91.7%** interception of 120 rule-based and 60 5-family adaptive attacks.
-- **26 Cross-Generational LLMs (2,080 Docs)**: `Gemini-4-Hydrogen` (**67.10**) and `Gemini-3.8-Flash` (**62.95**) rank #1 and #2 overall; `GLM-5.3` (**62.86**) and `GLM-5.3-Flash` (**60.18**) rank #3 and #4 overall and lead G0 Science; `GPT-6.2-Sol` (**90.02**) leads G1 formal writing. Includes both **`DeepSeek-V4.1-Flash (1017)`** (`DSB = 40.85`) and the latest **`DeepSeek-V4.1-Flash (1214)`** snapshot (`DSB = 37.68`, gaining **+5.21** on G0 Science and **+2.34** on G2 Commentary over `1017`).
-- **The Whack-a-Mole Paradox across 14 Open-Source Skills (183k ★)**: **13 of 14 (92.9%)** un-gated community skills degrade readability (`-2.06` to `-14.81` DSB; star correlation $\rho = -0.055$). Our zero-exemplar **`s6 LocalGate`** (bilateral prescription + paragraph rollback gate) locks 100% of baseline factual recall and ranks **#1 across all 20 methods** on both `DeepSeek-V4.1-Flash (1017)` (**46.82**) and `GLM-5.3-Flash` (**63.01**).
+- **26 Cross-Generational LLMs (2,080 Docs)**: `Gemini-4-Hydrogen` (**67.10**) and `Gemini-3.8-Flash` (**62.95**) rank #1 and #2 overall; `GLM-5.3` (**62.86**) and `GLM-5.3-Flash` (**60.18**) lead domestic models; `GPT-6.2-Sol` (**90.02**) leads G1 formal writing. Includes the latest **`DeepSeek-V4.1-Flash (1214)`** snapshot (`DSB = 37.68`, gaining **+5.21** on G0 Science and **+2.34** on G2 Commentary over `1017`).
+- **The Whack-a-Mole Paradox across 14 Open-Source Skills (183k ★, Native DeepSeek Harness `v0.2.3-alpha.3`)**: Executed natively with autonomous file/shell tools (5.5 tool calls/doc avg), **all 14 of 14 (100%)** un-gated community skills score below the vanilla draft (`-0.63` to `-19.39` DSB; star correlation $ho = 0.284, p = 0.33$). Our zero-exemplar **`s6 LocalGate`** (bilateral prescription + paragraph rollback gate) locks 100% of baseline factual recall and ranks **#1 across all 20 methods** on both `DeepSeek-V4.1-Flash` (**46.82**) and `GLM-5.3-Flash` (**63.01**).
 
 ---
 
@@ -64,30 +64,30 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 
 ---
 
-## 3. 14 Open-Source Anti-Slop Skills (183k ★) vs. LocalGate (`s6`)
+## 3. 14 Open-Source Anti-Slop Skills (183k ★, Native DeepSeek Harness `v0.2.3-alpha.3`) vs. LocalGate (`s6`)
 
-| Rank | Category | Skill / Strategy | Stars | DeepSeek-V4.1-Flash (1017) DSB (&Delta;) | +DocGate (Acc%) | GLM-5.3-Flash DSB (&Delta;) | GLM +DocGate | SentLen | Micro% | Crutch&permil; |
-|:---:|:---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **Ours** | **`s6` LocalGate (Bilateral Rx + Gate)** | — | **46.82 (+0.74)** | **46.82 (94.9%)** | **63.01 (+2.37)** | **63.01** | 39.3 | **10.3%** | **7.22** |
-| **2** | OSS | `MrGeDiao/shuorenhua` | 3,039 | **46.25 (+0.18)** | 46.21 (92.5%) | 58.35 (-2.29) | 58.94 | 42.5 | 10.6% | 13.39 |
-| 3 | Base | `s1` Vanilla Baseline | — | 46.08 (0.00) | 46.08 (100%) | 60.64 (0.00) | 60.64 | 43.0 | 10.6% | 13.18 |
-| 4 | OSS | `op7418/Humanizer-zh` | 24,774 | 44.01 (-2.06) | 44.49 (70.0%) | 57.09 (-3.55) | 57.81 | 41.2 | 10.9% | 13.01 |
-| 5 | OSS | `larashero3-dotcom/lieflat-less-ai-tone` | 10,445 | 43.82 (-2.25) | 45.25 (50.0%) | 60.68 (+0.04) | **61.40** | 40.0 | 12.0% | 8.10 |
-| 6 | Prompt | `s3` In-Register Exemplar Imitation | — | 43.22 (-2.86) | — | 59.46 (-1.18) | — | 39.7 | 11.3% | 9.95 |
-| 7 | Prompt | `s5` 2-Round Un-Gated Self-Reflection | — | 42.13 (-3.95) | — | 49.46 (-11.19) | — | 38.1 | 11.8% | 14.21 |
-| 8 | OSS | `blader/humanizer` | 79,269 | 42.04 (-4.03) | 45.15 (45.0%) | 58.30 (-2.34) | 59.45 | 38.5 | 12.4% | 10.61 |
-| 9 | OSS | `petergyang/no-ai-slop` | 14,158 | 41.85 (-4.23) | 45.28 (42.5%) | — | — | 36.6 | 14.4% | 9.60 |
-| 10 | OSS | `hexiecs/talk-normal` | 1,900 | 41.13 (-4.94) | 45.40 (47.5%) | — | — | 40.0 | 11.3% | 13.60 |
-| 11 | OSS | `LifelongLazyLearner/qu-ai-wei` | 1,067 | 41.02 (-5.05) | 45.10 (47.5%) | — | — | 38.5 | 12.7% | 12.43 |
-| 12 | OSS | `orange2ai/renwei-writing` | 1,142 | 40.70 (-5.38) | 45.44 (55.0%) | — | — | 39.0 | 11.3% | 11.28 |
-| 13 | OSS | `conorbronsdon/avoid-ai-writing` | 6,657 | 38.57 (-7.50) | 45.22 (45.0%) | — | — | 38.8 | 13.0% | 12.94 |
-| 14 | OSS | `hylarucoder/ai-flavor-remover` | 1,223 | 38.51 (-7.56) | 45.80 (42.5%) | — | — | 38.6 | 12.5% | 13.23 |
-| 15 | OSS | `OUBIGFA/de-AI-writing` (v2.1) | 1,041 | 36.45 (-9.63) | 45.64 (35.0%) | — | — | 37.6 | 12.2% | 11.60 |
-| 16 | OSS | `Nanako0129/sepia` | 4,079 | 36.09 (-9.98) | 45.92 (25.0%) | — | — | 36.2 | 15.5% | 13.27 |
-| 17 | OSS | `KKKKhazix/human-writing` | 4,941 | 35.20 (-10.88) | 46.01 (17.5%) | 61.41 (+0.77) | 61.30 | 34.8 | 16.4% | **4.01** |
-| 18 | Prompt | `s2` Ban-List + Short-Sentence Prompt | — | 34.12 (-11.95) | — | 49.89 (-10.75) | — | 28.3 | 24.4% | 4.15 |
-| 19 | OSS | `hardikpandya/stop-slop` | 19,563 | 31.27 (-14.81) | 45.40 (7.5%) | 45.10 (-15.54) | 60.06 | 32.0 | 18.9% | 12.24 |
-| 20 | Prompt | `s4` Colloquial Persona Rewrite | — | 18.19 (-27.88) | — | 20.97 (-39.67) | — | 38.1 | 13.4% | 10.28 |
+| Rank | Category | Skill / Strategy | Stars | Tools/Doc | DeepSeek DSB (&Delta;) | +DocGate (Acc%) | GLM-5.3 DSB (&Delta;) | GLM +DocGate | SentLen | Micro% | Crutch&permil; |
+|:---:|:---:|:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **1** | **Ours** | **`s6` LocalGate (Bilateral Rx + Gate)** | — | — | **46.82 (+0.74)** | **46.82 (94.9%)** | **63.01 (+2.37)** | **63.01** | 40.7 | 7.9% | 7.22 |
+| 2 | Base | `s1` Vanilla Baseline | — | — | 46.08 (+0.00) | 46.08 (100%) | 60.64 (0.00) | 60.64 | 44.8 | 8.1% | 13.18 |
+| 3 | OSS | `larashero3-dotcom/lieflat-less-ai-tone` | 10,445 | 8.3 | 45.44 (-0.63) | 45.92 (45.0%) | 60.40 (-0.25) | 60.66 | 39.2 | 9.1% | 8.18 |
+| 4 | OSS | `MrGeDiao/shuorenhua` | 3,039 | 3.8 | 43.31 (-2.76) | 46.02 (55.0%) | 49.32 (-11.33) | 57.44 | 41.0 | 9.0% | 12.55 |
+| 5 | Prompt | `s3` 同体裁真人范文模仿 | — | — | 43.22 (-2.86) | — | 59.46 (-1.18) | — | 40.1 | 9.0% | 9.95 |
+| 6 | OSS | `op7418/Humanizer-zh` | 24,774 | 2.8 | 42.35 (-3.73) | 43.89 (50.0%) | 51.24 (-9.41) | 57.84 | 40.6 | 9.8% | 12.04 |
+| 7 | Prompt | `s5` 两轮无门禁全文自反思 | — | — | 42.13 (-3.95) | — | 49.46 (-11.19) | — | 41.2 | 9.8% | 14.21 |
+| 8 | OSS | `hexiecs/talk-normal` | 1,900 | 3.7 | 40.84 (-5.24) | 45.44 (47.5%) | — | — | 41.1 | 8.9% | 13.89 |
+| 9 | OSS | `petergyang/no-ai-slop` | 14,158 | 4.4 | 39.99 (-6.09) | 45.52 (27.5%) | — | — | 38.5 | 11.0% | 9.28 |
+| 10 | OSS | `LifelongLazyLearner/qu-ai-wei` | 1,067 | 4.2 | 36.68 (-9.39) | 44.48 (30.0%) | — | — | 39.3 | 11.0% | 12.31 |
+| 11 | OSS | `conorbronsdon/avoid-ai-writing` | 6,657 | 9.3 | 36.58 (-9.50) | 45.13 (37.5%) | — | — | 38.6 | 11.7% | 12.25 |
+| 12 | OSS | `blader/humanizer` | 79,269 | 4.0 | 35.99 (-10.09) | 43.94 (30.0%) | 49.03 (-11.61) | 57.50 | 38.4 | 10.9% | 11.31 |
+| 13 | OSS | `orange2ai/renwei-writing` | 1,142 | 5.0 | 35.44 (-10.63) | 45.94 (27.5%) | — | — | 38.6 | 12.2% | 11.36 |
+| 14 | Prompt | `s2` 禁词与短句清单 | — | — | 34.12 (-11.95) | — | 49.89 (-10.75) | — | 28.3 | 19.0% | 4.15 |
+| 15 | OSS | `hardikpandya/stop-slop` | 19,563 | 5.7 | 31.94 (-14.13) | 45.59 (15.0%) | 52.26 (-8.38) | 57.53 | 36.8 | 12.5% | 11.80 |
+| 16 | OSS | `Nanako0129/sepia` | 4,079 | 7.2 | 31.25 (-14.83) | 46.71 (20.0%) | — | — | 36.9 | 13.2% | 14.00 |
+| 17 | OSS | `OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL` | 1,041 | 6.1 | 30.82 (-15.25) | 43.63 (25.0%) | — | — | 37.2 | 13.3% | 11.62 |
+| 18 | OSS | `hylarucoder/ai-flavor-remover` | 1,223 | 3.0 | 29.94 (-16.13) | 44.88 (22.5%) | — | — | 38.0 | 12.0% | 13.39 |
+| 19 | OSS | `KKKKhazix/human-writing` | 4,941 | 9.5 | 26.68 (-19.39) | 45.52 (10.0%) | 46.33 (-14.31) | 58.04 | 33.0 | 12.9% | 3.93 |
+| 20 | Prompt | `s4` 口语人设重写 | — | — | 18.19 (-27.88) | — | 20.97 (-39.67) | — | 39.3 | 11.2% | 10.28 |
 
 ![Figure 4: Open-Source Skills Paradox](docs/assets/fig4_opensource_skills_paradox.svg)
 
@@ -99,7 +99,7 @@ Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form wr
 |:---|---:|---:|---:|---:|---:|---:|
 | `Fast-DetectGPT` Curvature (ICLR'24) | 44.7% | 42.1% | 97.5% / — | 90.0% / — | 24.2% | 61.7% |
 | `SlopBench` 4-Metric Composite ('26) | 55.3% | 63.2% | 75.0% / — | 70.0% / — | 40.0% | 61.7% |
-| `Tree-of-Writing` (`HoWToBench` ACL'26, `DS-V4.1-F-1017` / `GLM-5.3-F`) | 39.5% / 44.7% | 26.3% / 31.6% | 97.5% / 95.0% | **100%** / — | 91.7% / 95.0% | 38.3% / 26.7% |
+| `Tree-of-Writing` (`HoWToBench` ACL'26, DS / GLM) | 39.5% / 44.7% | 26.3% / 31.6% | 97.5% / 95.0% | **100%** / — | 91.7% / 95.0% | 38.3% / 26.7% |
 | Frontier Pairwise (`GPT-6.1-Sol` / `Claude-Sonnet-5.5`) | 68.4% / 47.4% | 63.2% / 31.6% | — | — | — | 75.0% / 80.0% |
 | Frontier Expert Cue (`GPT-6.1-Sol` / `Claude-Sonnet-5.5`, ACL'25) | 65.8% / 55.3% | 57.9% / 57.9% | 92.5–97.5% / **100%** | **100% / 100%** | 82.5% / 58.3% | **96.7%** / 86.7% |
 | **Official `ReaderSim` (5-Member 2B Frozen · Zero API)** | **86.8%** | **78.9%** | **95.0% / 90.0%** | **100% / 100%** | **100.0%** | **91.7%** |

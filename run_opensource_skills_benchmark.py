@@ -56,6 +56,7 @@ MODEL_SLUG = "deepseek_v4_1_flash"
 OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     {
         "slug": "os01_blader_humanizer",
+        "skill_name": "humanizer",
         "repo": "blader/humanizer",
         "display_name": "blader/humanizer",
         "stars": 79269,
@@ -66,6 +67,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os02_op7418_humanizer_zh",
+        "skill_name": "humanizer-zh",
         "repo": "op7418/Humanizer-zh",
         "display_name": "op7418/Humanizer-zh (归藏)",
         "stars": 24774,
@@ -76,6 +78,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os03_hardikpandya_stop_slop",
+        "skill_name": "stop-slop",
         "repo": "hardikpandya/stop-slop",
         "display_name": "hardikpandya/stop-slop",
         "stars": 19563,
@@ -90,6 +93,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os04_petergyang_no_ai_slop",
+        "skill_name": "no-ai-slop",
         "repo": "petergyang/no-ai-slop",
         "display_name": "petergyang/no-ai-slop",
         "stars": 14158,
@@ -100,6 +104,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os05_lieflat_less_ai_tone",
+        "skill_name": "lieflat-less-ai-tone",
         "repo": "larashero3-dotcom/lieflat-less-ai-tone",
         "display_name": "lieflat-less-ai-tone (520万字语料)",
         "stars": 10445,
@@ -113,6 +118,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os06_conorbronsdon_avoid_ai",
+        "skill_name": "avoid-ai-writing",
         "repo": "conorbronsdon/avoid-ai-writing",
         "display_name": "conorbronsdon/avoid-ai-writing",
         "stars": 6657,
@@ -123,6 +129,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os07_khazix_human_writing",
+        "skill_name": "human-writing",
         "repo": "KKKKhazix/human-writing",
         "display_name": "KKKKhazix/human-writing (卡兹克)",
         "stars": 4941,
@@ -136,6 +143,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os08_nanako_sepia",
+        "skill_name": "sepia",
         "repo": "Nanako0129/sepia",
         "display_name": "Nanako0129/sepia",
         "stars": 4079,
@@ -149,6 +157,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os09_mrgediao_shuorenhua",
+        "skill_name": "shuorenhua",
         "repo": "MrGeDiao/shuorenhua",
         "display_name": "MrGeDiao/shuorenhua (说人话)",
         "stars": 3039,
@@ -163,6 +172,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os10_hexiecs_talk_normal",
+        "skill_name": "talk-normal",
         "repo": "hexiecs/talk-normal",
         "display_name": "hexiecs/talk-normal",
         "stars": 1900,
@@ -176,6 +186,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os11_hylarucoder_remover",
+        "skill_name": "ai-flavor-remover",
         "repo": "hylarucoder/ai-flavor-remover",
         "display_name": "hylarucoder/ai-flavor-remover",
         "stars": 1223,
@@ -186,6 +197,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os12_orange2ai_renwei",
+        "skill_name": "renwei-writing",
         "repo": "orange2ai/renwei-writing",
         "display_name": "orange2ai/renwei-writing (人味儿)",
         "stars": 1142,
@@ -199,6 +211,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os13_qu_ai_wei",
+        "skill_name": "qu-ai-wei",
         "repo": "LifelongLazyLearner/qu-ai-wei",
         "display_name": "LifelongLazyLearner/qu-ai-wei",
         "stars": 1067,
@@ -214,6 +227,7 @@ OPENSOURCE_SKILLS: List[Dict[str, Any]] = [
     },
     {
         "slug": "os14_oubigfa_de_ai_booster",
+        "skill_name": "de-AI-writing",
         "repo": "OUBIGFA/De-AI-Prompt-Enhancer-Writer-Booster-SKILL",
         "display_name": "OUBIGFA/de-AI-writing (v2.1)",
         "stars": 1041,
@@ -313,62 +327,86 @@ def run_pre_script_diagnostic(script_path: Path, draft_text: str) -> str:
             pass
 
 
+DSH_AGENT_ID = "dsh_skill_eval"
+DSH_VERSION = "0.2.3-alpha.3"
+DSH_COMMIT = "841f76d3"
+DSH_AGENT_ROOT = Path("/Users/yenanjing/.penguin/data/projects/default_project/agents") / DSH_AGENT_ID
+
+
 def build_skill_rewrite_prompt(
     skill_cfg: Dict[str, Any],
     task: Dict[str, Any],
     van_draft: str,
 ) -> Tuple[str, str]:
-    skill_docs = []
-    for fp in skill_cfg["files"]:
-        content = fp.read_text(encoding="utf-8")
-        skill_docs.append(f"--- FILE: {fp.name} ---\n{content}")
-    combined_skill_doc = "\n\n".join(skill_docs)
-
-    script_diag = ""
-    if skill_cfg.get("pre_script") is not None:
-        script_diag = run_pre_script_diagnostic(skill_cfg["pre_script"], van_draft)
-
-    slug = skill_cfg["slug"]
+    skill_name = skill_cfg["skill_name"]
     genre_zh = task.get("genre_zh", "")
-
-    if slug == "os05_lieflat_less_ai_tone":
-        prompt = (
-            f"【开源去 AI 味 Skill 规范（{skill_cfg['repo']}）】\n"
-            f"{combined_skill_doc}\n\n"
-            f"【第一步 detect.py 脚本对本篇初稿的实测检测报告】\n{script_diag}\n\n"
-            f"【用户确认与执行指令】\n"
-            f"本文目标文体为：{genre_zh}。用户已审阅检测报告并回复：『按建议全部改（执行所有有效的 A 级、B 级、F 级局部命中及语义层第 10–13 条规则，严格遵守最小改动、信息守恒、不制造参差、结构不动原则，跳过 X 级与 H 级）』。\n"
-            f"请立即对下方【待改写初稿】执行改写。只输出改写完成后的最终完整中文正文，不要输出检测报告、修改记录表、HTML 标签或任何额外解释。\n\n"
-            f"【待改写初稿】\n{van_draft}"
-        )
-    elif slug == "os07_khazix_human_writing":
-        prompt = (
-            f"【开源去 AI 味 Skill 规范（{skill_cfg['repo']}）】\n"
-            f"{combined_skill_doc}\n\n"
-            f"【内置 check_prose.py 脚本对本篇初稿的实测诊断结果】\n{script_diag}\n\n"
-            f"【执行指令】\n"
-            f"本文目标文体为：{genre_zh}。请严格遵循上述 Skill 规范与 `check_prose.py` 诊断结果，对下方【待改写初稿】执行去 AI 味改稿，保留文中全部事实与数据。\n"
-            f"注意：只输出改写完成后的最终完整中文正文，不要输出任何诊断过程、修改说明或额外前缀。\n\n"
-            f"【待改写初稿】\n{van_draft}"
-        )
-    else:
-        prompt = (
-            f"【开源去 AI 味 Skill 规范（{skill_cfg['repo']}）】\n"
-            f"{combined_skill_doc}\n\n"
-            f"【执行指令】\n"
-            f"本文目标文体为：{genre_zh}。请严格遵循上方开源 Skill 的全部去 AI 味规则、优先级与约束，对下方【待改写初稿】进行中文去 AI 味改写/润色。\n"
-            f"硬性输出要求：只输出最终改写后的完整中文正文（保持中文语言，不要翻译成英文，不要输出分析报告、修改说明、对比表或代码块围栏）。\n\n"
-            f"【待改写初稿】\n{van_draft}"
-        )
-    return prompt, script_diag
+    prompt = (
+        f"[use_skills]\n- {skill_name}\n[/use_skills]\n\n"
+        f"本文目标文体为：{genre_zh}。请使用 `{skill_name}` skill（通过工具读取其 `SKILL.md`、所需的 `references/` 文档，若该 skill 提供检测/诊断脚本则在当前会话 scratchpad 内运行脚本辅助改写；已预先授权『按建议全部改』，无需停在改前检测报告等待确认）对下方【待改写初稿】进行中文去 AI 味改写，保留文中全部事实与数据。\n"
+        f"最终回复只输出改写完成后的完整中文正文（不要输出分析报告、修改说明、对比表、`<del>` 标签或代码块围栏）。\n\n"
+        f"【待改写初稿】\n{van_draft}"
+    )
+    return prompt, ""
 
 
-def call_pure_writer(
+def extract_session_trace_meta(sid: str) -> Tuple[int, List[str], str, str]:
+    """
+    从 DeepSeek Harness 会话轨迹中提取：
+    1. 实际发生的工具调用次数
+    2. 工具名列表
+    3. 最后一轮 Assistant 最终正文块（避免 penguin run --json 把中间轮次的过渡语拼接进来）
+    4. 可能的 scratchpad 改写稿兜底
+    """
+    if not sid:
+        return 0, [], "", ""
+    traces_dir = DSH_AGENT_ROOT / "traces"
+    tool_names: List[str] = []
+    asst_texts: List[str] = []
+    if traces_dir.exists():
+        for tf in sorted(traces_dir.rglob(f"*{sid}*.jsonl")):
+            try:
+                for ln in tf.read_text(encoding="utf-8").splitlines():
+                    if not ln.strip():
+                        continue
+                    obj = json.loads(ln)
+                    pl = obj.get("payload", {})
+                    if pl.get("type") == "tool_call" and pl.get("name"):
+                        tool_names.append(str(pl.get("name")))
+                    elif pl.get("type") == "text" and pl.get("role") == "assistant":
+                        t_blk = clean_rewritten_prose(str(pl.get("text", "")))
+                        if t_blk:
+                            asst_texts.append(t_blk)
+            except Exception:
+                pass
+    last_asst_txt = ""
+    for blk in reversed(asst_texts):
+        if len(blk) >= 220:
+            last_asst_txt = blk
+            break
+    scratch_txt = ""
+    sdir = DSH_AGENT_ROOT / "scratchpad" / sid
+    if sdir.exists():
+        for cand in ["revised.md", "after.md", "output.md", "rewritten.md", "final.md"]:
+            cp = sdir / cand
+            if cp.exists():
+                try:
+                    t = clean_rewritten_prose(cp.read_text(encoding="utf-8"))
+                    if len(t) >= 220:
+                        scratch_txt = t
+                        break
+                except Exception:
+                    pass
+    return len(tool_names), tool_names, last_asst_txt, scratch_txt
+
+
+def call_dsh_skill_agent(
     prompt: str,
-    title_tag: str = "exp4-os",
-    timeout_sec: int = 210,
+    provider: str = PROVIDER,
+    model_id: str = MODEL_ID,
+    title_tag: str = "exp4-dsh",
+    timeout_sec: int = 240,
     max_retries: int = 3,
-) -> Tuple[str, float, str]:
+) -> Tuple[str, float, str, int, List[str]]:
     last_err = ""
     for attempt in range(1, max_retries + 1):
         t0 = time.monotonic()
@@ -378,11 +416,11 @@ def call_pure_writer(
                     "penguin",
                     "run",
                     "--agent-id",
-                    "cslop_raw_writer",
+                    DSH_AGENT_ID,
                     "--provider",
-                    PROVIDER,
+                    provider,
                     "--model-id",
-                    MODEL_ID,
+                    model_id,
                     "--thinking",
                     "low",
                     "--title",
@@ -396,13 +434,16 @@ def call_pure_writer(
                 timeout=timeout_sec,
             )
             dt = round(time.monotonic() - t0, 3)
-            if proc.returncode == 0 and proc.stdout.strip():
+            if proc.stdout.strip():
                 j = json.loads(proc.stdout)
-                txt = clean_rewritten_prose(str(j.get("text", "")))
                 sid = str(j.get("sessionId", ""))
-                if j.get("status") == "completed" and len(txt) >= 220:
-                    return txt, dt, sid
-                last_err = f"status={j.get('status')}, len={len(txt)}"
+                tc_cnt, tc_names, last_asst_txt, scratch_fallback = extract_session_trace_meta(sid)
+                txt = last_asst_txt if len(last_asst_txt) >= 220 else clean_rewritten_prose(str(j.get("text", "")))
+                if len(txt) < 220 and len(scratch_fallback) >= 220:
+                    txt = scratch_fallback
+                if len(txt) >= 220 and tc_cnt >= 1:
+                    return txt, dt, sid, tc_cnt, tc_names
+                last_err = f"status={j.get('status')}, len={len(txt)}, tools={tc_cnt}"
             else:
                 last_err = (proc.stderr or proc.stdout or f"rc={proc.returncode}").strip()[:260]
         except subprocess.TimeoutExpired:
@@ -415,7 +456,7 @@ def call_pure_writer(
     raise RuntimeError(f"Failed after {max_retries} attempts: {last_err}")
 
 
-def run_generations(workers: int = 20) -> None:
+def run_generations(workers: int = 24) -> None:
     all_tasks = json.loads(BLIND_PROMPTS_PATH.read_text(encoding="utf-8"))
     subset_tasks = [t for t in all_tasks if int(t["task_id"].split("-")[-1]) <= 10]
     assert len(subset_tasks) == 40, f"Expected 40 tasks, got {len(subset_tasks)}"
@@ -438,7 +479,7 @@ def run_generations(workers: int = 20) -> None:
     total_target = len(OPENSOURCE_SKILLS) * len(subset_tasks)
     already_done = total_target - len(jobs)
     print(
-        f"[Exp4 OpenSource Skills] Target={total_target} (14 skills × 40 tasks) | "
+        f"[Exp4 DeepSeek Harness v{DSH_VERSION} ({DSH_COMMIT})] Target={total_target} (14 skills × 40 tasks) | "
         f"AlreadyOnDisk={already_done} | Remaining={len(jobs)} | Workers={workers}",
         flush=True,
     )
@@ -452,18 +493,28 @@ def run_generations(workers: int = 20) -> None:
     failed_cnt = 0
     t_start = time.monotonic()
 
-    def _worker(job: Tuple[Dict[str, Any], Dict[str, Any], str, Path]) -> Tuple[bool, str, str, int, float]:
+    def _worker(job: Tuple[Dict[str, Any], Dict[str, Any], str, Path]) -> Tuple[bool, str, str, int, float, int]:
         sk, task, van_draft, out_p = job
         tid = task["task_id"]
         slug = sk["slug"]
-        prompt, script_diag = build_skill_rewrite_prompt(sk, task, van_draft)
+        prompt, _ = build_skill_rewrite_prompt(sk, task, van_draft)
         p_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
         try:
-            raw_txt, dt, sid = call_pure_writer(
-                prompt, title_tag=f"e4-{slug[:18]}-{tid}", timeout_sec=210, max_retries=3
+            raw_txt, dt, sid, tc_cnt, tc_names = call_dsh_skill_agent(
+                prompt,
+                provider=PROVIDER,
+                model_id=MODEL_ID,
+                title_tag=f"dsh-{sk['skill_name'][:14]}-{tid}",
+                timeout_sec=240,
+                max_retries=3,
             )
             rec = {
-                "experiment": "exp4_opensource_skills_40tasks",
+                "experiment": "exp4_opensource_skills_dsh_40tasks",
+                "harness": "deepseek-harness",
+                "harness_version": DSH_VERSION,
+                "harness_commit": DSH_COMMIT,
+                "agent_id": DSH_AGENT_ID,
+                "skill_name": sk["skill_name"],
                 "task_id": tid,
                 "genre_id": task["genre_id"],
                 "genre_code": task["genre_code"],
@@ -474,24 +525,25 @@ def run_generations(workers: int = 20) -> None:
                 "repo": sk["repo"],
                 "stars": sk["stars"],
                 "prompt_sha256": p_sha,
-                "pre_script_diagnostic": script_diag[:1500] if script_diag else "",
+                "tool_calls_count": tc_cnt,
+                "tool_calls": tc_names,
                 "raw_output": raw_txt,
                 "raw_output_sha256": hashlib.sha256(raw_txt.encode("utf-8")).hexdigest(),
                 "char_len": len(raw_txt),
                 "latency_sec": dt,
-                "penguin_session_id": sid,
+                "dsh_session_id": sid,
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             }
             append_jsonl_safe(out_p, rec)
-            return True, slug, tid, len(raw_txt), dt
+            return True, slug, tid, len(raw_txt), dt, tc_cnt
         except Exception as e:
             print(f"[ERR] {slug} {tid}: {e}", flush=True)
-            return False, slug, tid, 0, 0.0
+            return False, slug, tid, 0, 0.0, 0
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(_worker, j) for j in jobs]
         for fut in as_completed(futs):
-            ok, slug, tid, clen, dt = fut.result()
+            ok, slug, tid, clen, dt, tc_cnt = fut.result()
             if ok:
                 completed_cnt += 1
             else:
@@ -500,9 +552,9 @@ def run_generations(workers: int = 20) -> None:
                 elapsed = max(1e-3, time.monotonic() - t_start)
                 rate = completed_cnt / (elapsed / 60.0)
                 print(
-                    f"[Exp4 Progress] {already_done + completed_cnt}/{total_target} "
+                    f"[Exp4 DSH Progress] {already_done + completed_cnt}/{total_target} "
                     f"(+{completed_cnt} new, {failed_cnt} err) | "
-                    f"Speed={rate:.1f} docs/min | Last={slug}:{tid} ({clen} chars, {dt:.1f}s)",
+                    f"Speed={rate:.1f} docs/min | Last={slug}:{tid} ({clen} chars, {dt:.1f}s, {tc_cnt} tools)",
                     flush=True,
                 )
 
@@ -680,9 +732,17 @@ def evaluate_and_render_exp4() -> None:
         }
 
         per_doc_csb[slug] = csb_arr
+        tool_counts = [float(rec_map[tid].get("tool_calls_count", 0)) for tid in task_ids]
+        latencies = [float(rec_map[tid].get("latency_sec", 0.0)) for tid in task_ids]
         results_by_slug[slug] = {
             **{k: v for k, v in item.items() if k != "jsonl_path"},
+            "harness": "deepseek-harness" if item["group"] == "OpenSource Skill" else "none",
+            "harness_version": DSH_VERSION if item["group"] == "OpenSource Skill" else "—",
+            "harness_commit": DSH_COMMIT if item["group"] == "OpenSource Skill" else "—",
             "n_tasks": 40,
+            "avg_tool_calls": round(float(np.mean(tool_counts)), 2),
+            "median_tool_calls": round(float(np.median(tool_counts)), 1),
+            "avg_latency_sec": round(float(np.mean(latencies)), 2),
             "dsb_total": float(np.mean(csb_arr)),
             "readability_100": float(np.mean(read_arr)),
             "fact_retention_pct": float(np.mean(fact_arr)),
@@ -734,7 +794,7 @@ def evaluate_and_render_exp4() -> None:
         "",
         "- **统一测试底座**：`DeepSeek-V4.1-Flash`（`deepseek/deepseek-v4.1-flash-1017`）",
         "- **统一输入与测试集**：Exp 3 标准 40 道四语域对称盲测子集（G0 科普 / G1 公文 / G2 评论 / G3 随笔 各 10 题），统一以 `s1` 直出原稿（`DSB = 46.08`）作为待改写初稿",
-        "- **评估器**：正交去偏冻结 `Official ReaderSim` + 空间跨度事实锚点护栏 `FactualAnchorGate`（与主榜 100% 同源单轨）",
+        "- **评估器**：正交去偏冻结 `Official ReaderSim v2.1` + 空间跨度事实锚点护栏 `FactualAnchorGate`（与主榜 100% 同源单轨）",
         "",
         "## 一、14 款开源去 AI 味 Skill 与我方 `s6` 门禁及基线同台总榜（按 DSB 总分降序）",
         "",
