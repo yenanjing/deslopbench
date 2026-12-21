@@ -244,14 +244,40 @@ def line_shape_sig(ln: str) -> str:
     return "PROSE"
 
 
-def compute_doc_14d_sensors(chunks: List[str], raw_text: str, lm4_seq: np.ndarray) -> np.ndarray:
+def compute_doc_14d_sensors(
+    chunks: List[str],
+    raw_text: str,
+    lm4_seq: np.ndarray,
+    reader_kb: Optional[Dict[str, Any]] = None,
+) -> np.ndarray:
+    """
+    提取 14 维视口级传感器，并结合外挂读者概念知识库 `reader_kb` (K_reader) 核验术语铺垫：
+    - 预训练 LLM (Qwen3.5-2B-Base) 在互联网与学术语料上预训练至截止日期，往往“认识”大量人类普通读者不了解的专业术语（对其因果困惑度很低），因此不能直接拿 LLM 先验代替人类读者的知识边界；
+    - `reader_kb` 显式定义目标读者的概念边界 `K_reader = {known_concepts, unfamiliar_terms, freq_threshold}`：
+      * 默认大众读者模式 (`reader_kb=None`)：以现代汉语日常高频词表 (`jieba.dt.FREQ >= 25`) 为读者已知概念集；
+      * 文章级 / 受众级外挂概念库模式：凡属于 `unfamiliar_terms` 或超出读者已知词表 `known_concepts` 的专业术语，首次在视口出场时 (`kl not in seen_rare`) 必须在 `[-28, +36]` 字窗口内提供同位语、括号释义或类比脚手架 (`SCAF_PUNCT_SYNTAX`)，解释后即进入动态已习得概念集 `seen_rare` (`M_seen`)；若直接裸甩术语则计入 `unglossed_rare`。
+    """
     T = len(chunks)
     raw_lines = [
         ln.strip()
         for ln in str(raw_text).split("\n")
         if ln.strip() and not ln.strip().startswith(("|", "---", "***", "___"))
     ]
-    seen_rare: set[str] = set()
+    kb_known = {
+        str(x).strip().lower()
+        for x in (reader_kb or {}).get("known_concepts", [])
+        if str(x).strip()
+    }
+    kb_unfamiliar = {
+        str(x).strip().lower()
+        for x in (reader_kb or {}).get("unfamiliar_terms", [])
+        if str(x).strip()
+    }
+    freq_thresh = int((reader_kb or {}).get("freq_threshold", 25))
+    for _term in kb_known | kb_unfamiliar:
+        if len(_term) >= 2:
+            jieba.add_word(_term, tag="nz")
+    seen_rare: set[str] = set(kb_known)
     rows: List[np.ndarray] = []
 
     for ci, ck in enumerate(chunks):
@@ -319,17 +345,29 @@ def compute_doc_14d_sensors(chunks: List[str], raw_text: str, lm4_seq: np.ndarra
                 cr += len(ws)
 
             is_rare = False
-            if f in {"n", "nz", "nl", "ng", "vn"} and len(ws) >= 3 and jieba.dt.FREQ.get(ws, 0) < 25:
+            kl = ws.lower()
+            if kl in kb_unfamiliar:
                 is_rare = True
-            elif re.match(r"^[A-Za-z]{5,}$", ws):
-                prev_ch = ck[st_p - 1] if st_p > 0 else ""
-                if not prev_ch.isdigit():
+            elif kl not in kb_known:
+                if f in {"n", "nz", "nl", "ng", "vn"} and len(ws) >= 3 and jieba.dt.FREQ.get(ws, 0) < freq_thresh:
                     is_rare = True
+                elif re.match(r"^[A-Za-z]{5,}$", ws):
+                    prev_ch = ck[st_p - 1] if st_p > 0 else ""
+                    if not prev_ch.isdigit():
+                        is_rare = True
             if is_rare:
-                kl = ws.lower()
                 if kl not in seen_rare:
                     seen_rare.add(kl)
                     win = ck[max(0, st_p - 28) : min(len(ck), ed_p + 36)]
+                    if not SCAF_PUNCT_SYNTAX.search(win):
+                        rare_cnt += 1
+        # 补充扫描未分词拆散的文章级外挂专业术语 (`unfamiliar_terms`)
+        for uterm in kb_unfamiliar:
+            if uterm not in seen_rare:
+                pos_u = ck.lower().find(uterm)
+                if pos_u != -1:
+                    seen_rare.add(uterm)
+                    win = ck[max(0, pos_u - 28) : min(len(ck), pos_u + len(uterm) + 36)]
                     if not SCAF_PUNCT_SYNTAX.search(win):
                         rare_cnt += 1
         if cr > 0:
@@ -1045,6 +1083,8 @@ class OfficialCSlopBenchEvaluator:
         anchors_list: Optional[List[List[Any]]] = None,
         gid: Optional[int] = None,
         gids_list: Optional[List[int]] = None,
+        reader_kb: Optional[Dict[str, Any]] = None,
+        reader_kbs_list: Optional[List[Optional[Dict[str, Any]]]] = None,
     ) -> List[Dict[str, Any]]:
         unified_texts = [unify_eval_raw_v2(t) for t in raw_texts]
         doc_chunks = [
@@ -1058,7 +1098,8 @@ class OfficialCSlopBenchEvaluator:
         for idx, (ut, cks) in enumerate(zip(unified_texts, doc_chunks)):
             h_seq = torch.stack([self.chunk_cache[ck][0] for ck in cks], dim=0)
             lm4_seq = torch.stack([self.chunk_cache[ck][1] for ck in cks], dim=0).numpy()
-            s14_np = compute_doc_14d_sensors(cks, ut, lm4_seq)
+            cur_kb = reader_kbs_list[idx] if reader_kbs_list is not None else reader_kb
+            s14_np = compute_doc_14d_sensors(cks, ut, lm4_seq, reader_kb=cur_kb)
             doc_tensor = {"h": h_seq, "s": torch.from_numpy(s14_np)}
 
             m_scores, m_probs, m_trajs, m_subs = [], [], [], []

@@ -16,7 +16,7 @@
 
 Modern LLMs achieve near-ceiling factual recall (95.4%–100.0%) in long-form writing, yet native readers immediately perceive **"AI Slop"**—grandiose throat-clearing openers, em-dash explanatory crutches, monotonous sentence cadence, and cross-paragraph structural echoes.
 
-**DeSlopBench** introduces **Progressive Reader Simulation (`ReaderSim`)**, a frozen local 5-member ensemble (`Qwen3.5-2B-Base`, zero online API cost, contributing **98.87%** of cross-model score variance) that models human reading across **210-character viewports**, a **32-D working-memory bottleneck (GRU)**, and **endogenous 4-register expectations** (`G0 Science`, `G1 Gov/Manual`, `G2 Commentary`, `G3 Personal Essay`, `Lang: CN`), coupled with a spatial-span factual retention guardrail.
+**DeSlopBench** introduces **Progressive Reader Simulation (`ReaderSim`)**, a frozen local 5-member ensemble (`Qwen3.5-2B-Base`, zero online API cost, contributing **98.87%** of cross-model score variance) that models sequential human reading across **210-character viewports**, an **external pluggable Reader Concept Knowledge Base ($\mathcal{K}_r$)** with 14-D scaffolding & pacing sensors, a **32-D working-memory bottleneck (GRU)**, and **multi-persona reader criteria** (`G0 Science`, `G1 Gov/Manual`, `G2 Commentary`, `G3 Personal Essay`, `Lang: CN`), coupled with a spatial-span factual retention guardrail.
 
 ![Figure 1: Flagship Benchmark Overview across 26 LLMs and 20 De-Slop Methods](docs/assets/fig1_teaser_paradox.svg)
 
@@ -123,13 +123,24 @@ python3 -m evaluators.readersim_official \
   --output results/my_eval_report.json
 ```
 
-**Python API:**
+**Python API (Default Benchmark Mode & Pluggable Reader Concept KB / Profile):**
 ```python
 from evaluators.readersim_official import OfficialDeSlopBenchEvaluator
 
 evaluator = OfficialDeSlopBenchEvaluator()  # auto-loads frozen 5-member weights + Qwen/Qwen3.5-2B-Base
 report = evaluator.score_batch(["Your long-form article text here..."])[0]
 print(report["csb_score"], report["readability_100"], report["router_probs"])
+
+# Optional: Mount an article/audience-specific Reader Concept KB (K_r) and custom profile (g_custom)
+custom_kb = {
+    "known_concepts": ["大模型", "微调"],
+    "unfamiliar_terms": ["正交去偏", "软最小池化"],  # requires local gloss/analogy on first mention
+}
+report_custom = evaluator.score_batch(
+    ["Your domain article text..."],
+    reader_kb=custom_kb,
+    reader_profile=[0.7, 0.0, 0.2, 0.1],  # custom persona blend across [G0, G1, G2, G3]
+)[0]
 ```
 
 ## 6. Citation
