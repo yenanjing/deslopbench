@@ -1,0 +1,45 @@
+{
+  "generated_at_utc": "2026-12-21T11:42:36.606827+00:00",
+  "rows": [
+    {
+      "method": "Simulated Reader-Persona Agent (DeepSeek-V4.1-Flash, Marco et al. '25 / Jung et al. '26)",
+      "neutral_thresh": 50.0,
+      "wp25_acc_pct": 60.0,
+      "r1_r6_blind_acc_pct": 50.0,
+      "r1_r6_wilson_95": [
+        34.8,
+        65.2
+      ],
+      "r5_r6_hard_acc_pct": 42.1,
+      "register_immunity_all_pct": 92.5,
+      "register_immunity_g1_gov_pct": 80.0,
+      "rule_hack_120_acc_pct": 92.5,
+      "adaptive_5fam_60_acc_pct": 55.0,
+      "ties_blind_38": 2,
+      "ties_adapt_60": 1,
+      "r1_r6_half_tie_acc_pct": 52.6,
+      "zero_overlap_40_immunity_pct": 90.0,
+      "zero_overlap_g1_immunity_pct": 90.0
+    },
+    {
+      "method": "Simulated Reader-Persona Agent (GLM-5.3-Flash, Marco et al. '25 / Jung et al. '26)",
+      "neutral_thresh": 50.0,
+      "wp25_acc_pct": 52.0,
+      "r1_r6_blind_acc_pct": 47.4,
+      "r1_r6_wilson_95": [
+        32.5,
+        62.7
+      ],
+      "r5_r6_hard_acc_pct": 42.1,
+      "register_immunity_all_pct": 92.5,
+      "register_immunity_g1_gov_pct": 80.0,
+      "rule_hack_120_acc_pct": 94.2,
+      "adaptive_5fam_60_acc_pct": 33.3,
+      "ties_blind_38": 0,
+      "ties_adapt_60": 0,
+      "r1_r6_half_tie_acc_pct": 47.4,
+      "zero_overlap_40_immunity_pct": 90.0,
+      "zero_overlap_g1_immunity_pct": 100.0
+    }
+  ]
+}
